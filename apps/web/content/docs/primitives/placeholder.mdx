@@ -1,0 +1,32 @@
+---
+title: Placeholder
+description: "Wireframe box for images and media that are not ready yet."
+seoTitle: "Tailwind CSS image placeholder component"
+seoDescription: "Wireframe box for images and media that are not ready yet. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="placeholder" height={320} />
+
+## Installation
+
+<InstallCommand name="placeholder" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Placeholder } from "@/components/ui/placeholder";
+
+export default function Page() {
+  return <Placeholder className="aspect-video" />;
+}
+```
+
+Shows an image icon when it has no children. Replace it with your media once it is ready.
+
+## Props
+
+`Placeholder` takes every prop of `<div>`.
+
+## Parts
+
+`placeholder`.

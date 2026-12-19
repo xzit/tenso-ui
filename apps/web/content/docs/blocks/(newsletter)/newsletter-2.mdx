@@ -1,0 +1,43 @@
+---
+title: Newsletter 2
+description: "Centered signup with an icon, an email form and a row of reader avatars."
+full: true
+seoTitle: "Newsletter 2: centered signup for Tailwind CSS"
+seoDescription: "Centered signup with an icon, an email form and a row of reader avatars. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="newsletter-2" height={460} />
+
+## Installation
+
+<InstallCommand name="newsletter-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Newsletter2 } from "@/components/blocks/newsletter-2";
+import { subscribe } from "./actions";
+
+export default function Page() {
+  return (
+    <Newsletter2
+      action={subscribe}
+      readers={[
+        { name: "Ana", image: "/readers/ana.jpg" },
+        { name: "Luis", initials: "LG" },
+      ]}
+      proof="Join 3,000+ makers"
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/newsletter-2.tsx" name="Newsletter2Props" />
+
+### Each reader
+
+<AutoTypeTable path="components/blocks/newsletter-2.tsx" name="NewsletterReader" />

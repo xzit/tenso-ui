@@ -1,0 +1,49 @@
+---
+title: Blog post 2
+description: "Centered article with a wide cover, tags and an author box at the end."
+full: true
+seoTitle: "Blog post 2: centered article for Tailwind CSS"
+seoDescription: "Centered article with a wide cover, tags and an author box at the end. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="blog-post-2" height={1600} />
+
+## Installation
+
+<InstallCommand name="blog-post-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { BlogPost2 } from "@/components/blocks/blog-post-2";
+import Content from "./post.mdx";
+
+export default function Page() {
+  return (
+    <BlogPost2
+      title="How we opened our second store"
+      category="Stories"
+      author={{ name: "Ana López", role: "Founder", image: "/team/ana.jpg" }}
+      date="Jan 15, 2027"
+      tags={[{ label: "Retail", href: "/blog/tags/retail" }]}
+    >
+      <Content />
+    </BlogPost2>
+  );
+}
+```
+
+The body in `children` is styled through the `prose` part, with no typography plugin. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/blog-post-2.tsx" name="BlogPost2Props" />
+
+### Author
+
+<AutoTypeTable path="components/blocks/blog-post-2.tsx" name="PostAuthor" />
+
+## Parts
+
+`blog-post` (the section) and `prose` (the article body).
+

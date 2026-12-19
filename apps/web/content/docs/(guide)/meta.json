@@ -1,0 +1,17 @@
+{
+  "title": "Documentation",
+  "description": "Install, CLI and configuration",
+  "icon": "BookOpen",
+  "root": true,
+  "pages": [
+    "index",
+    "installation",
+    "cli",
+    "theming",
+    "pages",
+    "mcp",
+    "wireframe-json",
+    "contract",
+    "[RotateCcwClock][Changelog](/docs/changelog)"
+  ]
+}

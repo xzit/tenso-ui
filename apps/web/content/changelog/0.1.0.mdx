@@ -1,0 +1,43 @@
+---
+title: 0.1.0
+description: First public release of the tenso CLI, the registry and the docs site.
+date: 2026-12-20
+---
+
+tenso/ui is a CLI that copies wireframe primitives and website blocks into your React project, so the code is yours. Start a project with:
+
+<CliCommand args="create my-site" />
+
+### Components
+
+- 20 [primitives](/docs/primitives) (actions, forms, layout, display and overlays) built on native HTML such as `<details>` and `<dialog>`, with no UI library to install.
+- 60 [blocks](/docs/blocks) in 20 categories, from navbars and heroes to pricing, blog posts, product pages and footers.
+- `tenso add`, `list`, `view` and `diff` install, browse and compare items. `tenso diff` shows what you changed before you take a new version.
+- Icons are inline SVG. Pass your own through props such as `menuIcon` or `featureIcon`.
+- Works in Next.js, React Router, TanStack Start, Astro and Vite with Tailwind CSS v4. `tenso create` starts a new project; `tenso init` sets up one you have.
+
+### Pages
+
+- `tenso add page <route> <code>` adds a whole page from a short [preset code](/docs/pages), and `tenso add layout <code>` the navbar and footer every page shares.
+- Blocks are written with their sample content as props, so you edit the copy in the page.
+- Codes hold permanent block numbers, so they keep working in later versions. `tenso preset` shows what a code holds.
+- [Builder](/builder) puts pages together in the browser and gives you the commands.
+
+### Themes
+
+- A theme is ten picks: base gray, theme color, body and heading fonts, radius, fields, heading weight, tracking and size, and card shadow. Its short id resolves offline.
+- Colors are [Radix Colors](https://www.radix-ui.com/colors): six grays and 25 theme colors, or any hex color with a scale from Radix's own generator.
+- 60 self-hosted Fontsource fonts, installed for you.
+- Pick one on [/themes](/themes) and apply it with `tenso theme use <id>`, or build one with `tenso theme create`.
+- Components only read color roles, so a section can switch to a surface, dark or primary band with a class. See [Theming](/docs/theming).
+
+### AI agents
+
+- `tenso mcp` starts a local [MCP server](/docs/mcp) with eleven tools for Claude Code, Cursor, VS Code and other clients: agents can search, read and add items, build pages and design the theme.
+- `--yes` skips every prompt, and `list`, `view`, `diff`, `preset`, `add layout` and `add page` take `--json` for machine-readable output.
+- [`/llms.txt`](/llms.txt) lists the docs for language models.
+
+### Site
+
+- Docs with live previews at desktop, tablet and mobile widths, install commands and props tables generated from each item's types.
+- Screenshots of every block in light and dark mode.

@@ -1,0 +1,41 @@
+---
+title: Footer 1
+description: "Footer with logo, tagline, three link columns and a legal row."
+full: true
+seoTitle: "Footer 1: multi-column footer for Tailwind CSS"
+seoDescription: "Footer with logo, tagline, three link columns and a legal row. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="footer-1" height={420} />
+
+## Installation
+
+<InstallCommand name="footer-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Footer1 } from "@/components/blocks/footer-1";
+
+export default function Page() {
+  return (
+    <Footer1
+      tagline="Websites for local businesses."
+      columns={[
+        { title: "Product", links: [{ label: "Pricing", href: "/pricing" }] },
+        { title: "Company", links: [{ label: "About", href: "/about" }] },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/footer-1.tsx" name="Footer1Props" />
+
+### Each column
+
+<AutoTypeTable path="components/blocks/footer-1.tsx" name="FooterColumn" />

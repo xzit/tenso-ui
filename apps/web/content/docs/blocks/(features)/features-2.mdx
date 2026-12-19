@@ -1,0 +1,45 @@
+---
+title: Features 2
+description: "Alternating rows of text, points and a link next to a media slot."
+full: true
+seoTitle: "Features 2: alternating features for Tailwind CSS"
+seoDescription: "Alternating rows of text, points and a link next to a media slot. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="features-2" height={1100} />
+
+## Installation
+
+<InstallCommand name="features-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Features2 } from "@/components/blocks/features-2";
+
+export default function Page() {
+  return (
+    <Features2
+      rows={[
+        {
+          title: "Sell in person and online",
+          description: "One catalog for your shop and your website.",
+          points: ["Shared stock", "One dashboard"],
+          link: { label: "See how", href: "/pos" },
+          media: <img src="/pos.png" alt="" className="rounded-lg" />,
+        },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/features-2.tsx" name="Features2Props" />
+
+### Each row
+
+<AutoTypeTable path="components/blocks/features-2.tsx" name="FeatureRow" />

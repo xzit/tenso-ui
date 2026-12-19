@@ -1,0 +1,40 @@
+---
+title: FAQ 1
+description: "Centered list of questions using the accordion."
+full: true
+seoTitle: "FAQ 1: accordion FAQ section for Tailwind CSS"
+seoDescription: "Centered list of questions using the accordion. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="faq-1" height={560} />
+
+## Installation
+
+<InstallCommand name="faq-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Faq1 } from "@/components/blocks/faq-1";
+
+export default function Page() {
+  return (
+    <Faq1
+      items={[
+        { question: "Do I need an account?", answer: "No." },
+        { question: "Can I cancel anytime?", answer: "Yes." },
+      ]}
+    />
+  );
+}
+```
+
+Built on the [Accordion](/docs/primitives/accordion) primitive, so it works without JavaScript. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/faq-1.tsx" name="Faq1Props" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/faq-1.tsx" name="FaqItem" />

@@ -1,0 +1,39 @@
+---
+title: Blog post 1
+description: "Single article layout with metadata, cover image and styled body content."
+full: true
+seoTitle: "Blog post 1: article layout for Tailwind CSS"
+seoDescription: "Single article layout with metadata, cover image and styled body content. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="blog-post-1" height={900} />
+
+## Installation
+
+<InstallCommand name="blog-post-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { BlogPost1 } from "@/components/blocks/blog-post-1";
+import Content from "./post.mdx";
+
+export default function Page() {
+  return (
+    <BlogPost1 title="How we opened our second store" date="Jan 15, 2027" author="Ana López">
+      <Content />
+    </BlogPost1>
+  );
+}
+```
+
+The body in `children` is styled through the `prose` part, with no typography plugin. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/blog-post-1.tsx" name="BlogPost1Props" />
+
+## Parts
+
+`blog-post` (the section) and `prose` (the article body).
+

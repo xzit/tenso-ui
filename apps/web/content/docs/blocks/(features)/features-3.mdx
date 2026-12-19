@@ -1,0 +1,43 @@
+---
+title: Features 3
+description: "Numbered steps joined by a line, with a heading and an optional button."
+full: true
+seoTitle: "Features 3: numbered steps for Tailwind CSS"
+seoDescription: "Numbered steps joined by a line, with a heading and an optional button. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="features-3" height={520} />
+
+## Installation
+
+<InstallCommand name="features-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Features3 } from "@/components/blocks/features-3";
+
+export default function Page() {
+  return (
+    <Features3
+      title="Start selling in three steps"
+      steps={[
+        { title: "Sign up", description: "Create your account in a minute." },
+        { title: "Add your products", description: "Upload photos and set prices." },
+        { title: "Share your link", description: "Send buyers straight to checkout." },
+      ]}
+      cta={{ label: "Get started", href: "/signup" }}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/features-3.tsx" name="Features3Props" />
+
+### Each step
+
+<AutoTypeTable path="components/blocks/features-3.tsx" name="FeatureStep" />

@@ -1,0 +1,41 @@
+---
+title: Accordion
+description: "Collapsible items built on native <details>. Items with the same name open one at a time."
+seoTitle: "Tailwind CSS accordion component"
+seoDescription: "Collapsible items built on native <details>. Items with the same name open one at a time. A free Tailwind CSS component."
+---
+
+<ComponentPreview name="accordion" height={300} />
+
+## Installation
+
+<InstallCommand name="accordion" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+export default function Page() {
+  return (
+    <Accordion>
+      <AccordionItem name="faq">
+        <AccordionTrigger>Question</AccordionTrigger>
+        <AccordionContent>Answer</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+Built on `<details>` and `<summary>`, so it works without JavaScript and is a server component. Items that share a `name` open one at a time.
+
+## Props
+
+`AccordionTrigger` takes these, plus every prop of `<summary>`:
+
+<AutoTypeTable path="components/ui/accordion.tsx" name="AccordionTriggerOwnProps" />
+
+## Parts
+
+`accordion`, `accordion-item`, `accordion-trigger`, `accordion-content`, `accordion-indicator`.

@@ -1,0 +1,42 @@
+---
+title: Long-form 1
+description: "Long-form page such as a privacy policy, terms or a guide, in one readable column."
+full: true
+seoTitle: "Long-form 1: legal page for Tailwind CSS"
+seoDescription: "Long-form page such as a privacy policy, terms or a guide, in one readable column. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="long-form-1" height={1100} />
+
+## Installation
+
+<InstallCommand name="long-form-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { LongForm1 } from "@/components/blocks/long-form-1";
+
+export default function Page() {
+  return (
+    <LongForm1
+      title="Terms of service"
+      updated="Last updated: March 2, 2027"
+      sections={[
+        { title: "Using our service", content: <p>Your terms go here.</p> },
+        { title: "Payments", content: <p>Your terms go here.</p> },
+      ]}
+    />
+  );
+}
+```
+
+Each section gets an anchor from its title, such as `#your-rights`, so you can link straight to it. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/long-form-1.tsx" name="LongForm1Props" />
+
+### Each section
+
+<AutoTypeTable path="components/blocks/long-form-1.tsx" name="LongFormSection" />

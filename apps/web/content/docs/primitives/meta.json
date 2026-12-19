@@ -1,0 +1,30 @@
+{
+  "title": "Primitives",
+  "description": "Building blocks for every section",
+  "icon": "Component",
+  "root": true,
+  "pages": [
+    "[LayoutGrid][Overview](/docs/primitives)",
+    "---Components---",
+    "accordion",
+    "avatar",
+    "badge",
+    "breadcrumb",
+    "button",
+    "card",
+    "checkbox",
+    "container",
+    "dialog",
+    "heading",
+    "icon-box",
+    "input",
+    "label",
+    "pagination",
+    "placeholder",
+    "select",
+    "separator",
+    "tabs",
+    "textarea",
+    "toggle-group"
+  ]
+}

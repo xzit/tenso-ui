@@ -1,0 +1,153 @@
+---
+title: MCP server
+description: Let AI agents search, read and add tenso/ui items through the Model Context Protocol.
+icon: Bot
+seoTitle: "MCP server for AI coding agents"
+seoDescription: "Let Claude Code, Cursor and VS Code search, read and add Tailwind CSS blocks to your project through the tenso MCP server. Setup for each client."
+---
+
+`tenso mcp` starts a local [Model Context Protocol](https://modelcontextprotocol.io) server, so agents in Claude Code, Cursor, VS Code and other clients can find primitives and blocks, read their source and add them to your project. It runs on your machine over stdio and writes files the same way `tenso add` does.
+
+## Before you start
+
+Set up the project once, so the server knows where files go:
+
+<CliCommand args="init" />
+
+Or ask the agent: `get_project_config` tells it when `wireframe.json` is missing.
+
+## Set it up in your editor
+
+Every client runs `npx -y tenso-ui mcp` from a project-level config file, so the server starts at the project root.
+
+<Tabs items={["Claude Code", "Cursor", "VS Code", "Other clients"]}>
+<Tab value="Claude Code">
+
+```bash
+claude mcp add tenso --scope project -- npx -y tenso-ui mcp
+```
+
+That writes `.mcp.json` at the root of your project, so everyone who opens the repo gets it:
+
+```json title=".mcp.json"
+{
+  "mcpServers": {
+    "tenso": {
+      "command": "npx",
+      "args": ["-y", "tenso-ui", "mcp"]
+    }
+  }
+}
+```
+
+Run `/mcp` inside Claude Code to check that `tenso` is connected.
+
+</Tab>
+<Tab value="Cursor">
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "tenso": {
+      "command": "npx",
+      "args": ["-y", "tenso-ui", "mcp"]
+    }
+  }
+}
+```
+
+Then check that `tenso` is turned on in Cursor's MCP settings.
+
+</Tab>
+<Tab value="VS Code">
+
+VS Code uses `servers` instead of `mcpServers`:
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "tenso": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "tenso-ui", "mcp", "--cwd", "${workspaceFolder}"]
+    }
+  }
+}
+```
+
+Start it from the **Start** button above the server in the file, then use it from Copilot Chat in agent mode.
+
+</Tab>
+<Tab value="Other clients">
+
+Any client that runs stdio servers works: use `npx` as the command and `-y tenso-ui mcp` as the arguments (`pnpm dlx tenso-ui mcp` works too). For a client with one global config, such as Claude Desktop or Windsurf, add `--cwd /path/to/your/project`.
+
+</Tab>
+</Tabs>
+
+If `tenso-ui` is [installed in the project](/docs/cli#install), `npx -y tenso-ui mcp` runs that copy and starts faster, with no download.
+
+## Tools
+
+| Tool | What it does | Writes |
+| --- | --- | --- |
+| `get_project_config` | Reads `wireframe.json`: `ui`, `app`, CSS file, aliases and their folders, package manager. Says when the project isn't set up. | No |
+| `list_items` | Lists the registry, filtered by `type` (`ui`, `block`, `lib`, `hook`, `component`) or `category` (`hero`, `pricing`…). | No |
+| `search_items` | Finds items by name, category, title or description, best match first. | No |
+| `view_item` | Returns items with their dependencies and source, with aliases resolved for your project. | No |
+| `add_items` | Like [`tenso add`](/docs/cli#add): writes items and what they need, and installs npm packages. | Yes |
+| `view_preset` | Like [`tenso preset`](/docs/cli#preset): the blocks in a preset code. | No |
+| `add_layout` | Like [`tenso add layout`](/docs/pages#layouts): installs a layout code's navbar and footer and writes the shared layout. | Yes |
+| `add_page` | Like [`tenso add page`](/docs/pages): installs a preset's blocks and writes the page. | Yes |
+| `list_theme_options` | Like `tenso theme options`: the styles and every value of each [pick](/docs/theming#picks). | No |
+| `apply_theme` | Like `tenso theme use` or `create`: takes an `id`, or a `style` and picks. Returns the id, its /themes link and the changes. | Yes |
+| `get_theme_css` | A theme's id, picks and CSS variables, without touching the project. | No |
+
+The tools that write take `dryRun` and `skipInstall`, and `add_items`, `add_layout` and `add_page` take `overwrite`, with the same rules as the CLI. `content: false` in `add_layout` and `add_page` is `--no-content`. A dry run of `add_page` reports an existing page or route in `blocked` instead of failing. Every tool that reads or writes the project takes an optional `cwd`, so in a monorepo the agent can point at `apps/web` without restarting the server. Most clients ask you before running a tool that writes.
+
+## Examples
+
+Ask the agent in plain words:
+
+- "Build a landing page with a navbar, a hero with an image, pricing and a footer using tenso/ui."
+- "Which tenso/ui blocks are there for testimonials? Show me the source of the first one."
+- "Add the contact block to `app/contact/page.tsx`."
+- "Create the /pricing page from the preset GpU5c2, with the layout KA5YQe."
+- "Give the site a calm, rounded look for a physiotherapy clinic, with a blue accent."
+
+For the last one, the agent calls `list_theme_options`, picks the closest style (Care), changes the picks you named and calls `apply_theme`. It can share the /themes link, so you can keep adjusting the theme there.
+
+<Accordions>
+<Accordion title="A typical add_items run">
+
+The agent calls `get_project_config`, then `search_items` with `"pricing"`, then `add_items`:
+
+```json title="add_items input"
+{ "names": ["navbar-1", "hero-2", "pricing-1", "footer-1"] }
+```
+
+```json title="add_items result (shortened)"
+{
+  "installCwd": "/Users/you/my-site",
+  "items": [
+    { "name": "navbar-1", "written": ["src/components/blocks/navbar-1.tsx"], "skipped": [] },
+    { "name": "button", "written": ["src/components/ui/button.tsx"], "skipped": [] },
+    { "name": "utils", "written": ["src/lib/utils.ts"], "skipped": [] }
+  ],
+  "addedDependencies": ["button", "utils", "container", "dialog", "placeholder", "badge", "card", "separator"],
+  "locked": [],
+  "npm": { "required": ["cn"], "installed": ["cn"], "alreadyInstalled": [], "skipped": false }
+}
+```
+
+Paths are relative to `installCwd`. `locked` lists Pro items your account can't read; the rest are still added. In a dry run, files already in the project are listed under `existing`.
+
+</Accordion>
+</Accordions>
+
+## Troubleshooting
+
+- **The client shows no tools.** Run `npx -y tenso-ui mcp` in a terminal. It should wait silently; press Ctrl+C to stop it. If it prints an error, fix that first.
+- **Files land in the wrong folder.** Ask the agent to call `get_project_config` and check `cwd`. Add `--cwd` to the server arguments, or have the agent pass `cwd`.
+- **The agent says the project isn't set up.** Run [`init`](/docs/cli#init) in the project (`npx tenso-ui init`), or ask the agent for the command.
+- **Testing against a local registry.** Set `TENSO_REGISTRY_URL` in the server's `env`, as for the CLI.

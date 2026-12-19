@@ -1,0 +1,43 @@
+---
+title: Stats 2
+description: "Band of four large numbers with labels, divided by lines, under a short heading."
+full: true
+seoTitle: "Stats 2: band of numbers for Tailwind CSS"
+seoDescription: "Band of four large numbers with labels, divided by lines, under a short heading. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="stats-2" height={320} />
+
+## Installation
+
+<InstallCommand name="stats-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Stats2 } from "@/components/blocks/stats-2";
+
+export default function Page() {
+  return (
+    <Stats2
+      title="Trusted by shops across the country"
+      stats={[
+        { value: "12k", label: "Orders a month" },
+        { value: "98%", label: "On-time delivery" },
+        { value: "4.9", label: "Average rating" },
+        { value: "24/7", label: "Support" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/stats-2.tsx" name="Stats2Props" />
+
+### Each stat
+
+<AutoTypeTable path="components/blocks/stats-2.tsx" name="Stat" />

@@ -1,0 +1,36 @@
+---
+title: Hero 2
+description: "Centered hero with headline, description, two buttons and a wide media slot below."
+full: true
+seoTitle: "Hero 2: centered hero section for Tailwind CSS"
+seoDescription: "Centered hero with headline, description, two buttons and a wide media slot below. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="hero-2" height={900} />
+
+## Installation
+
+<InstallCommand name="hero-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Hero2 } from "@/components/blocks/hero-2";
+
+export default function Page() {
+  return (
+    <Hero2
+      title="Everything your store needs, in one place"
+      primaryCta={{ label: "Start free", href: "/signup" }}
+      media={<img src="/dashboard.png" alt="" className="rounded-lg border" />}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/hero-2.tsx" name="Hero2Props" />
+

@@ -1,0 +1,41 @@
+---
+title: Logos 2
+description: "Logos in a grid of bordered cells under a short line of text."
+full: true
+seoTitle: "Logos 2: logo grid section for Tailwind CSS"
+seoDescription: "Logos in a grid of bordered cells under a short line of text. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="logos-2" height={360} />
+
+## Installation
+
+<InstallCommand name="logos-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Logos2 } from "@/components/blocks/logos-2";
+
+export default function Page() {
+  return (
+    <Logos2
+      title="Stocked by shops across the country"
+      logos={[
+        { name: "Acme", logo: <img src="/logos/acme.svg" alt="Acme" className="h-8" /> },
+        { name: "Globex", logo: <img src="/logos/globex.svg" alt="Globex" className="h-8" />, href: "https://example.com" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/logos-2.tsx" name="Logos2Props" />
+
+### Each logo
+
+<AutoTypeTable path="components/blocks/logos-2.tsx" name="Logo" />

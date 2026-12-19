@@ -1,0 +1,42 @@
+---
+title: Stats 3
+description: "Heading, text and an image next to a two by two grid of number cards."
+full: true
+seoTitle: "Stats 3: stat cards with image for Tailwind CSS"
+seoDescription: "Heading, text and an image next to a two by two grid of number cards. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="stats-3" height={640} />
+
+## Installation
+
+<InstallCommand name="stats-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Stats3 } from "@/components/blocks/stats-3";
+
+export default function Page() {
+  return (
+    <Stats3
+      title="Growing with our makers"
+      media={<img src="/stats.jpg" alt="" className="aspect-video w-full rounded-lg object-cover" />}
+      stats={[
+        { value: "500+", label: "Shops", description: "Selling every day." },
+        { value: "40k", label: "Customers" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/stats-3.tsx" name="Stats3Props" />
+
+### Each stat
+
+<AutoTypeTable path="components/blocks/stats-3.tsx" name="Stat" />

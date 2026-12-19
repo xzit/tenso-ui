@@ -1,0 +1,77 @@
+---
+title: wireframe.json
+description: The configuration file that tells the CLI where things go.
+icon: FileBraces
+seoTitle: "wireframe.json configuration"
+seoDescription: "The tenso/ui config file: the framework, the CSS file with the tokens, import aliases and extra registries."
+---
+
+`tenso init` creates this file at the root of your project.
+
+```json title="wireframe.json"
+{
+  "$schema": "https://ui.tenso.co/schema/wireframe.json",
+  "ui": "react",
+  "app": "next",
+  "tailwind": {
+    "css": "app/globals.css"
+  },
+  "aliases": {
+    "components": "@/components",
+    "ui": "@/components/ui",
+    "blocks": "@/components/blocks",
+    "utils": "@/lib/utils",
+    "hooks": "@/hooks"
+  },
+  "registries": {
+    "@tenso-ui": "https://ui.tenso.co/r/{name}.json"
+  }
+}
+```
+
+## ui and app
+
+`ui` is the component library the registry files are written for. `app` is the framework that serves your pages, and decides which files [`add layout` and `add page`](/docs/pages) write.
+
+| Field | Values | Default |
+| --- | --- | --- |
+| `ui` | `react` | `react`, or set by `create --ui` |
+| `app` | `next`, `react-router`, `tanstack`, `astro`, `spa` | detected by `init`, or set by `create --app` |
+
+- `tanstack` is TanStack Start, or TanStack Router with file routes (its Vite plugin). Both place pages the same way.
+- `spa` is a single-page app with no router, such as Vite + React. [`create`](/docs/cli#create) calls it `vite` in `--app`, and stores `spa`. TanStack Router with routes in code, without the plugin, is a `spa` too.
+- Astro projects use React components through `@astrojs/react` for now.
+- Other `ui` values (Vue, Svelte, Solid, native Astro) are reserved for later. The CLI refuses to install React files into a project that sets one.
+
+## tailwind
+
+`tailwind.css` is the CSS file with the token layer, where `init` writes it and `theme use` changes it.
+
+## Aliases
+
+Registry files import each other through placeholders such as `{{ui}}` and `{{blocks}}`. When you add an item, the CLI replaces them with your aliases and writes each file into the matching folder. If you set `"ui": "@/ui"`, primitives go to `ui/` and blocks import them from `@/ui/button`.
+
+| Alias | For | Default |
+| --- | --- | --- |
+| `components` | Your components folder | `@/components` |
+| `ui` | Primitives | `@/components/ui` |
+| `blocks` | Blocks | `@/components/blocks` |
+| `utils` | `cn()` and other helpers | `@/lib/utils` |
+| `hooks` | Hooks | `@/hooks` |
+
+Aliases are import paths, not folders. The CLI maps them to folders with the `paths` in your `tsconfig.json` (or `jsconfig.json`, or a config it extends or references). `init` picks up your prefix (`@/`, `~/` or another) and prints where files will go.
+
+| Alias | `paths` in tsconfig | Writes to |
+| --- | --- | --- |
+| `@/components/ui` | `"@/*": ["./src/*"]` | `src/components/ui` |
+| `@/components/ui`, `components/ui`, `@acme/ui/components`, `#components` | No match | Nothing: `add` stops before writing and says what to add |
+
+### Monorepos
+
+The CLI writes into the project it runs in and doesn't install across packages yet. To keep primitives in a shared package such as `packages/ui`, run `tenso init` and `tenso add` inside that package, and import the components from your apps through the package.
+
+## Registries
+
+`registries` maps a namespace to a URL template. `{name}` is replaced by the item name. `file://` templates work too, which is handy when developing the registry locally.
+
+To point the `@tenso-ui` registry somewhere else for one run without editing this file, set `TENSO_REGISTRY_URL`, for example `TENSO_REGISTRY_URL=http://localhost:3000/r/{name}.json`.

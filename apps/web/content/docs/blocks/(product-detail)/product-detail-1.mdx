@@ -1,0 +1,48 @@
+---
+title: Product detail 1
+description: "Product page with an image gallery, options, quantity and an add to cart button."
+full: true
+seoTitle: "Product detail 1 with gallery for Tailwind CSS"
+seoDescription: "Product page with an image gallery, options, quantity and an add to cart button. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="product-detail-1" height={900} />
+
+## Installation
+
+<InstallCommand name="product-detail-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ProductDetail1 } from "@/components/blocks/product-detail-1";
+import { addToCart } from "./actions";
+
+export default function Page() {
+  return (
+    <ProductDetail1
+      name="Linen shirt"
+      price="$48.00"
+      productId="linen-shirt"
+      action={addToCart}
+      images={[<img key="front" src="/shirt-front.jpg" alt="Front" />, <img key="back" src="/shirt-back.jpg" alt="Back" />]}
+      options={[{ label: "Size", name: "size", values: ["S", "M", "L"] }]}
+    />
+  );
+}
+```
+
+The options, the quantity and the button are one form that sends `product`, each option by its `name` and `quantity` to `action`. The thumbnails switch the large image, so this block is a client component. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/product-detail-1.tsx" name="ProductDetail1Props" />
+
+### Each option
+
+<AutoTypeTable path="components/blocks/product-detail-1.tsx" name="ProductOption" />
+
+## Parts
+
+`product-detail` (the section) and `product-gallery` (the images).
+

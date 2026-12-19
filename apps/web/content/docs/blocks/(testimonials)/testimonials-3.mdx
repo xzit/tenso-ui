@@ -1,0 +1,41 @@
+---
+title: Testimonials 3
+description: "Wall of quote cards in columns of different heights, each with an avatar."
+full: true
+seoTitle: "Testimonials 3: wall of quotes for Tailwind CSS"
+seoDescription: "Wall of quote cards in columns of different heights, each with an avatar. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="testimonials-3" height={1100} />
+
+## Installation
+
+<InstallCommand name="testimonials-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Testimonials3 } from "@/components/blocks/testimonials-3";
+
+export default function Page() {
+  return (
+    <Testimonials3
+      title="Loved by makers"
+      testimonials={[
+        { quote: "Setting up took one afternoon.", name: "Ana López", role: "Founder, Acme", image: "/team/ana.jpg" },
+        { quote: "Our customers love the checkout.", name: "Luis García", initials: "LG" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/testimonials-3.tsx" name="Testimonials3Props" />
+
+### Each testimonial
+
+<AutoTypeTable path="components/blocks/testimonials-3.tsx" name="Testimonial" />

@@ -1,0 +1,41 @@
+---
+title: FAQ 2
+description: "Heading and a contact link on one side, questions in an accordion on the other."
+full: true
+seoTitle: "FAQ 2: two column FAQ section for Tailwind CSS"
+seoDescription: "Heading and a contact link on one side, questions in an accordion on the other. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="faq-2" height={600} />
+
+## Installation
+
+<InstallCommand name="faq-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Faq2 } from "@/components/blocks/faq-2";
+
+export default function Page() {
+  return (
+    <Faq2
+      contact={{ label: "Write to us", href: "/contact" }}
+      items={[
+        { question: "Do I need an account?", answer: "No." },
+        { question: "Can I cancel anytime?", answer: "Yes." },
+      ]}
+    />
+  );
+}
+```
+
+Built on the [Accordion](/docs/primitives/accordion) primitive, so it works without JavaScript. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/faq-2.tsx" name="Faq2Props" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/faq-2.tsx" name="FaqItem" />

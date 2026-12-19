@@ -1,0 +1,35 @@
+---
+title: Not found 1
+description: "Centered 404 page with a large code, a message and two buttons."
+full: true
+seoTitle: "Not found 1: centered 404 page for Tailwind CSS"
+seoDescription: "Centered 404 page with a large code, a message and two buttons. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="not-found-1" height={520} />
+
+## Installation
+
+<InstallCommand name="not-found-1" />
+
+## Usage
+
+```tsx title="app/not-found.tsx"
+import { NotFound1 } from "@/components/blocks/not-found-1";
+
+export default function NotFound() {
+  return (
+    <NotFound1
+      description="This page may have moved. Head back home or write to us."
+      secondaryCta={{ label: "Write to us", href: "/contact" }}
+    />
+  );
+}
+```
+
+In Next.js, return it from `app/not-found.tsx`, so your layout keeps the navbar and footer around it. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/not-found-1.tsx" name="NotFound1Props" />
+

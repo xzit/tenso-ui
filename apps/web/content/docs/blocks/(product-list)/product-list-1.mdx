@@ -1,0 +1,42 @@
+---
+title: Product list 1
+description: "Product grid with a sort menu and page links."
+full: true
+seoTitle: "Product list 1: product grid for Tailwind CSS"
+seoDescription: "Product grid with a sort menu and page links. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="product-list-1" height={1100} />
+
+## Installation
+
+<InstallCommand name="product-list-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ProductList1 } from "@/components/blocks/product-list-1";
+
+export default function Page() {
+  return (
+    <ProductList1
+      title="Shirts"
+      products={[
+        { name: "Linen shirt", href: "/shop/linen-shirt", price: "$48.00", subtitle: "Sand" },
+        { name: "Oxford shirt", href: "/shop/oxford-shirt", price: "$36.00", compareAtPrice: "$52.00", badge: "Sale" },
+      ]}
+      pagination={false}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/product-list-1.tsx" name="ProductList1Props" />
+
+### Each product
+
+<AutoTypeTable path="components/blocks/product-list-1.tsx" name="ProductSummary" />

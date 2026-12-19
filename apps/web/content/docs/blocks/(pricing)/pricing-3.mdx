@@ -1,0 +1,39 @@
+---
+title: Pricing 3
+description: "Single offer card with what is included, a price with the old price, a button and a guarantee."
+full: true
+seoTitle: "Pricing 3: single offer pricing for Tailwind CSS"
+seoDescription: "Single offer card with what is included, a price with the old price, a button and a guarantee. Built with Tailwind CSS."
+---
+
+<ComponentPreview name="pricing-3" height={640} />
+
+## Installation
+
+<InstallCommand name="pricing-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Pricing3 } from "@/components/blocks/pricing-3";
+
+export default function Page() {
+  return (
+    <Pricing3
+      title="Learn to sell online"
+      name="The complete course"
+      includes={["12 video lessons", "Templates to copy", "Lifetime updates"]}
+      price="$149"
+      compareAtPrice="$249"
+      cta={{ label: "Get instant access", href: "/checkout" }}
+    />
+  );
+}
+```
+
+Made for one product, such as a course or a digital download. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/pricing-3.tsx" name="Pricing3Props" />
+

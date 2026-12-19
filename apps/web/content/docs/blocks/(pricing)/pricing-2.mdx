@@ -1,0 +1,59 @@
+---
+title: Pricing 2
+description: "Plans with a monthly or yearly switch that works without JavaScript, side by side in one panel."
+full: true
+seoTitle: "Pricing 2: monthly/yearly plans for Tailwind CSS"
+seoDescription: "Plans with a monthly or yearly switch that works without JavaScript, side by side in one panel. Built with Tailwind CSS."
+---
+
+<ComponentPreview name="pricing-2" height={820} />
+
+## Installation
+
+<InstallCommand name="pricing-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Pricing2 } from "@/components/blocks/pricing-2";
+
+export default function Page() {
+  return (
+    <Pricing2
+      plans={[
+        {
+          name: "Starter",
+          monthlyPrice: "$12",
+          yearlyPrice: "$120",
+          features: ["One store", "Email support"],
+          cta: { label: "Start free", href: "/signup" },
+        },
+        {
+          name: "Pro",
+          monthlyPrice: "$29",
+          yearlyPrice: "$290",
+          features: ["Three stores", "Priority support"],
+          cta: { label: "Choose Pro", href: "/signup?plan=pro" },
+          featured: true,
+          badge: "Popular",
+        },
+      ]}
+    />
+  );
+}
+```
+
+The monthly and yearly switch is a [Toggle Group](/docs/primitives/toggle-group): two radio buttons and CSS, so it works without JavaScript. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/pricing-2.tsx" name="Pricing2Props" />
+
+### Each plan
+
+<AutoTypeTable path="components/blocks/pricing-2.tsx" name="BillingPlan" />
+
+## Parts
+
+`pricing` (the section), with the [Toggle Group](/docs/primitives/toggle-group#parts) parts for the switch. The featured plan has `data-featured`.
+

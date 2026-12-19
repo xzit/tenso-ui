@@ -1,0 +1,40 @@
+---
+title: Header 2
+description: "Left-aligned page heading with breadcrumbs, description and action buttons."
+full: true
+seoTitle: "Header 2 with breadcrumbs for Tailwind CSS"
+seoDescription: "Left-aligned page heading with breadcrumbs, description and action buttons. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="header-2" height={360} />
+
+## Installation
+
+<InstallCommand name="header-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Header2 } from "@/components/blocks/header-2";
+
+export default function Page() {
+  return (
+    <Header2
+      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Help", href: "/help" }, { label: "Orders" }]}
+      title="Orders"
+      description="Track, change or return an order."
+      actions={[{ label: "Contact support", href: "/contact" }]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/header-2.tsx" name="Header2Props" />
+
+### Each breadcrumb
+
+<AutoTypeTable path="components/blocks/header-2.tsx" name="HeaderLink" />

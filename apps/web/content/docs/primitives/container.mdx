@@ -1,0 +1,32 @@
+---
+title: Container
+description: "Centered page-width wrapper with responsive padding."
+seoTitle: "Tailwind CSS container component"
+seoDescription: "Centered page-width wrapper with responsive padding. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="container" height={220} />
+
+## Installation
+
+<InstallCommand name="container" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Container } from "@/components/ui/container";
+
+export default function Page() {
+  return <Container size="lg">…</Container>;
+}
+```
+
+## Props
+
+<AutoTypeTable path="components/ui/container.tsx" name="ContainerStyleProps" />
+
+It also takes every prop of `<div>`.
+
+## Parts
+
+`container`.

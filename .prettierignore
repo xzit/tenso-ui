@@ -1,0 +1,13 @@
+# Generated
+dist/
+.next/
+.source/
+next-env.d.ts
+apps/web/public/r/
+apps/web/public/schema/
+apps/web/public/fonts/
+styles/tokens.css
+pnpm-lock.yaml
+
+# Prettier's MDX support stops at MDX 1 and can break the docs' JSX
+*.mdx

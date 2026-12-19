@@ -1,0 +1,38 @@
+---
+title: Newsletter 3
+description: "Signup card with a list of benefits, an email form and an image."
+full: true
+seoTitle: "Newsletter 3: signup card for Tailwind CSS"
+seoDescription: "Signup card with a list of benefits, an email form and an image. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="newsletter-3" height={560} />
+
+## Installation
+
+<InstallCommand name="newsletter-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Newsletter3 } from "@/components/blocks/newsletter-3";
+import { subscribe } from "./actions";
+
+export default function Page() {
+  return (
+    <Newsletter3
+      title="The course notes, free"
+      benefits={["A lesson every week", "Templates you can copy"]}
+      action={subscribe}
+      media={<img src="/newsletter.jpg" alt="" className="size-full object-cover" />}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/newsletter-3.tsx" name="Newsletter3Props" />
+

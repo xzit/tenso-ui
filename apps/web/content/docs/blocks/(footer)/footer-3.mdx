@@ -1,0 +1,50 @@
+---
+title: Footer 3
+description: "Footer with link columns, a newsletter form, and social icons in the bottom row."
+full: true
+seoTitle: "Footer 3: footer with newsletter for Tailwind CSS"
+seoDescription: "Footer with link columns, a newsletter form, and social icons in the bottom row. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="footer-3" height={420} />
+
+## Installation
+
+<InstallCommand name="footer-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Footer3 } from "@/components/blocks/footer-3";
+import { subscribe } from "./actions";
+import { InstagramIcon } from "./icons";
+
+export default function Page() {
+  return (
+    <Footer3
+      newsletter={{ title: "Stay in the loop", action: subscribe }}
+      social={[
+        { label: "Instagram", href: "https://instagram.com/yourshop", icon: <InstagramIcon className="size-5" /> },
+      ]}
+    />
+  );
+}
+```
+
+Until you pass an `icon`, each social link shows a dashed circle. Use an inline SVG that draws with `currentColor`, such as one from [Simple Icons](https://simpleicons.org), so it takes the link's color on hover. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/footer-3.tsx" name="Footer3Props" />
+
+### Each column
+
+<AutoTypeTable path="components/blocks/footer-3.tsx" name="FooterColumn" />
+
+### Newsletter
+
+<AutoTypeTable path="components/blocks/footer-3.tsx" name="FooterNewsletter" />
+
+### Each social link
+
+<AutoTypeTable path="components/blocks/footer-3.tsx" name="SocialLink" />

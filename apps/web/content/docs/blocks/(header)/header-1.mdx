@@ -1,0 +1,36 @@
+---
+title: Header 1
+description: "Centered page heading on a muted band, with a tagline and description."
+full: true
+seoTitle: "Header 1: centered heading for Tailwind CSS"
+seoDescription: "Centered page heading on a muted band, with a tagline and description. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="header-1" height={360} />
+
+## Installation
+
+<InstallCommand name="header-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Header1 } from "@/components/blocks/header-1";
+
+export default function Page() {
+  return (
+    <Header1
+      eyebrow="Company"
+      title="About us"
+      description="Who we are and what we make."
+    />
+  );
+}
+```
+
+For the top of inner pages such as About, Blog or Shop, right under the navbar. It sits on a muted band (`bg-surface`); pass `className="bg-background"` for the page color. See [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/header-1.tsx" name="Header1Props" />
+

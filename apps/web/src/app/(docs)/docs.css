@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "@fumadocs/base-ui/css/shadcn.css";
+@import "@fumadocs/base-ui/css/preset.css";
+
+@source "../../components";
+
+/*
+ * shadcn/ui neutral theme. @fumadocs/base-ui/css/shadcn.css maps the docs colors to
+ * these variables, so the site follows the same tokens a shadcn project uses.
+ */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  /* The docs sidebar sits on the page background, set apart by its border only. */
+  --sidebar: var(--background);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: var(--background);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/*
+ * The editors' bottom sheets are Base UI Drawers: they slide up from under the tab bar,
+ * follow the finger while it swipes them down (--drawer-swipe-movement-y) and slide back
+ * out; the backdrop fades with the swipe.
+ */
+[data-sheet] {
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  transition: transform 200ms ease-out;
+}
+[data-sheet][data-starting-style],
+[data-sheet][data-ending-style] {
+  transform: translateY(100%);
+}
+[data-sheet][data-swiping],
+[data-sheet-backdrop][data-swiping] {
+  transition-duration: 0s;
+}
+[data-sheet-backdrop] {
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  transition: opacity 200ms ease-out;
+}
+[data-sheet-backdrop][data-starting-style],
+[data-sheet-backdrop][data-ending-style] {
+  opacity: 0;
+}
+
+/*
+ * Popovers and dialogs in the editors (components/editor/controls.tsx) grow in from a bit
+ * smaller and shrink back out. Fumadocs' own search dialog keeps its animate-fd-dialog-*.
+ */
+@theme {
+  --animate-pop-in: pop-in 150ms ease-out;
+  --animate-pop-out: pop-out 100ms ease-in;
+  --animate-dialog-in: pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-dialog-out: pop-out 150ms ease-in;
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Fade only, no scaling. */
+  :root {
+    --animate-pop-in: fd-fade-in 150ms ease-out;
+    --animate-pop-out: fd-fade-out 100ms ease-in;
+    --animate-dialog-in: fd-fade-in 200ms ease-out;
+    --animate-dialog-out: fd-fade-out 150ms ease-in;
+  }
+  [data-sheet],
+  [data-sheet-backdrop] {
+    transition-duration: 0s;
+  }
+}
+
+/* Home page AI agents tile (components/agent-terminal.tsx). */
+@keyframes beam-fall {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes file-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+@keyframes logo-ping {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes logo-pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/*
+ * Horizontal scroll fade for the page tabs of /builder and /themes, adapted from the
+ * scroll-fade-x and no-scrollbar utilities of shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+ * The edges dissolve with a mask that tracks the scroll position through a scroll-driven
+ * animation: the start edge fades once you scroll away from it and the end edge sharpens
+ * at the end. With no overflow, or in a browser without scroll-driven animations, there
+ * is no fade, so the first tab never looks dimmed.
+ */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@property --scroll-fade-s {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-e {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes scroll-fade-reveal-s {
+  from {
+    --scroll-fade-s: 0px;
+  }
+  to {
+    --scroll-fade-s: var(--scroll-fade-size);
+  }
+}
+
+@keyframes scroll-fade-reveal-e {
+  from {
+    --scroll-fade-e: var(--scroll-fade-size);
+  }
+  to {
+    --scroll-fade-e: 0px;
+  }
+}
+
+@utility scroll-fade-x {
+  --scroll-fade-size: min(12%, calc(var(--spacing) * 10));
+
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--scroll-fade-s),
+      #000 calc(100% - var(--scroll-fade-e)),
+      transparent 100%
+    );
+    mask-repeat: no-repeat;
+    animation:
+      scroll-fade-reveal-s 1ms ease-in-out,
+      scroll-fade-reveal-e 1ms ease-in-out;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range:
+      0 calc(var(--spacing) * 24),
+      calc(100% - calc(var(--spacing) * 24)) 100%;
+    animation-fill-mode: both;
+  }
+}

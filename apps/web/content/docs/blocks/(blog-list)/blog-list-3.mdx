@@ -1,0 +1,43 @@
+---
+title: Blog list 3
+description: "Category links above a list of posts with the image beside the text."
+full: true
+seoTitle: "Blog list 3: posts by category for Tailwind CSS"
+seoDescription: "Category links above a list of posts with the image beside the text. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="blog-list-3" height={1100} />
+
+## Installation
+
+<InstallCommand name="blog-list-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { BlogList3 } from "@/components/blocks/blog-list-3";
+
+export default function Page() {
+  return (
+    <BlogList3
+      categories={[
+        { label: "All", href: "/blog", current: true },
+        { label: "Guides", href: "/blog/guides" },
+      ]}
+      posts={[
+        { title: "Five tips for product photos", href: "/blog/photos", category: "Guides", date: "Jan 8, 2027", readingTime: "4 min read" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/blog-list-3.tsx" name="BlogList3Props" />
+
+### Each post
+
+<AutoTypeTable path="components/blocks/blog-list-3.tsx" name="BlogPostSummary" />

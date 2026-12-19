@@ -1,0 +1,61 @@
+name: Previews
+
+on:
+  workflow_dispatch:
+    inputs:
+      blocks:
+        description: "Blocks or templates to capture, separated by spaces (e.g. navbar-1 template-home). Leave empty for all of them."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: previews
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+
+      - run: pnpm build:web
+
+      - name: Capture screenshots
+        env:
+          BLOCKS: ${{ inputs.blocks }}
+        run: pnpm --filter web previews $BLOCKS
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git add -A apps/web/public/previews
+          if git diff --cached --quiet; then
+            echo "The screenshots didn't change."
+            exit 0
+          fi
+          branch="chore/previews-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "chore(web): update preview screenshots"
+          git push origin "$branch"
+          gh pr create --base "${{ github.ref_name }}" --head "$branch" \
+            --title "chore(web): update preview screenshots" \
+            --body "Screenshots taken by the Previews workflow: $RUN_URL"

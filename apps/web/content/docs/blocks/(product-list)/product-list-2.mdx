@@ -1,0 +1,58 @@
+---
+title: Product list 2
+description: "Product grid with a sidebar of filters, a sort menu and page links."
+full: true
+seoTitle: "Product list 2 with filters for Tailwind CSS"
+seoDescription: "Product grid with a sidebar of filters, a sort menu and page links. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="product-list-2" height={1200} />
+
+## Installation
+
+<InstallCommand name="product-list-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ProductList2 } from "@/components/blocks/product-list-2";
+
+export default function Page() {
+  return (
+    <ProductList2
+      title="Shirts"
+      resultCount="12 products"
+      filters={[
+        {
+          title: "Size",
+          name: "size",
+          open: true,
+          options: [
+            { label: "Small", value: "s" },
+            { label: "Medium", value: "m", checked: true },
+          ],
+        },
+      ]}
+    />
+  );
+}
+```
+
+The filters and the sort menu are one GET form, so your page receives them as URL parameters, such as `?size=m&sort=newest`. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/product-list-2.tsx" name="ProductList2Props" />
+
+### Each filter group
+
+<AutoTypeTable path="components/blocks/product-list-2.tsx" name="ProductFilter" />
+
+### Each product
+
+<AutoTypeTable path="components/blocks/product-list-2.tsx" name="ProductSummary" />
+
+## Parts
+
+`product-list` (the section) and `product-filters` (the filters sidebar).
+

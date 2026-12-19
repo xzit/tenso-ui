@@ -1,0 +1,40 @@
+---
+title: Avatar
+description: "Round picture of a person, with initials or an icon when there is no photo, and a group of overlapping avatars."
+seoTitle: "Tailwind CSS avatar component"
+seoDescription: "Round picture of a person, with initials or an icon when there is no photo. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="avatar" height={160} />
+
+## Installation
+
+<InstallCommand name="avatar" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Avatar, AvatarGroup } from "@/components/ui/avatar";
+
+export default function Page() {
+  return (
+    <AvatarGroup>
+      <Avatar src="/team/ana.jpg" alt="Ana López" />
+      <Avatar fallback="LG" />
+      <Avatar size="sm" />
+    </AvatarGroup>
+  );
+}
+```
+
+Shows the photo in `src`, or `fallback` when there is none, or a person icon when both are left out. `AvatarGroup` overlaps its avatars.
+
+## Props
+
+`Avatar` takes these, plus every prop of `<span>`:
+
+<AutoTypeTable path="components/ui/avatar.tsx" name="AvatarOwnProps" />
+
+## Parts
+
+`avatar`, `avatar-image`, `avatar-fallback`, `avatar-group`.

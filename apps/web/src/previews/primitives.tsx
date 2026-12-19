@@ -1,0 +1,304 @@
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Avatar, AvatarGroup } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Container } from "@/components/ui/container";
+import { Heading } from "@/components/ui/heading";
+import { IconBox } from "@/components/ui/icon-box";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+import { Placeholder } from "@/components/ui/placeholder";
+import { Select } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { DialogDemo } from "./dialog-demo";
+import { TabsDemo } from "./tabs-demo";
+
+export function ButtonDemo() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <ButtonLink href="#" variant="link">
+        Link
+      </ButtonLink>
+      <Button size="sm">Small</Button>
+      <Button size="lg">Large</Button>
+    </div>
+  );
+}
+
+export function InputDemo() {
+  return (
+    <div className="mx-auto max-w-sm">
+      <Input placeholder="Email address" />
+    </div>
+  );
+}
+
+export function TextareaDemo() {
+  return (
+    <div className="mx-auto max-w-sm">
+      <Textarea placeholder="Your message" />
+    </div>
+  );
+}
+
+export function LabelDemo() {
+  return (
+    <div className="mx-auto grid max-w-sm gap-2">
+      <Label htmlFor="label-demo">Email</Label>
+      <Input id="label-demo" type="email" placeholder="you@example.com" />
+    </div>
+  );
+}
+
+export function BadgeDemo() {
+  return (
+    <div className="flex flex-wrap justify-center gap-2">
+      <Badge>Primary muted</Badge>
+      <Badge variant="primary">Primary</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="outline">Outline</Badge>
+    </div>
+  );
+}
+
+export function HeadingDemo() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Heading as="h1" size="display">
+        Display heading
+      </Heading>
+      <Heading>Title heading</Heading>
+      <Heading as="h3" size="subtitle">
+        Subtitle heading
+      </Heading>
+    </div>
+  );
+}
+
+const demoIcon = (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z" />
+  </svg>
+);
+
+export function IconBoxDemo() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-4">
+      <IconBox>{demoIcon}</IconBox>
+      <IconBox variant="solid">{demoIcon}</IconBox>
+      <IconBox variant="outline">{demoIcon}</IconBox>
+      <IconBox variant="ghost">{demoIcon}</IconBox>
+      <IconBox size="lg" shape="circle">
+        {demoIcon}
+      </IconBox>
+    </div>
+  );
+}
+
+export function CardDemo() {
+  return (
+    <Card className="mx-auto max-w-sm">
+      <CardHeader>
+        <CardTitle>Card title</CardTitle>
+        <CardDescription>A short description of what this card is about.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Placeholder className="aspect-video" />
+      </CardContent>
+      <CardFooter>
+        <Button size="sm">Action</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+export function SeparatorDemo() {
+  return (
+    <div className="mx-auto max-w-sm">
+      <p className="text-sm font-medium">Section title</p>
+      <Separator className="my-4" />
+      <div className="flex h-5 items-center gap-4 text-sm">
+        <span>Docs</span>
+        <Separator orientation="vertical" />
+        <span>Blog</span>
+        <Separator orientation="vertical" />
+        <span>Pricing</span>
+      </div>
+    </div>
+  );
+}
+
+export function ContainerDemo() {
+  return (
+    <Container size="md">
+      <Placeholder className="h-32">Container md</Placeholder>
+    </Container>
+  );
+}
+
+export function PlaceholderDemo() {
+  return <Placeholder className="mx-auto aspect-video max-w-md" />;
+}
+
+export function AccordionDemo() {
+  return (
+    <Accordion className="mx-auto max-w-md">
+      {["What is tenso/ui?", "Does it need dependencies?", "Can I change the styles?"].map((question) => (
+        <AccordionItem key={question} name="accordion-demo">
+          <AccordionTrigger>{question}</AccordionTrigger>
+          <AccordionContent>The answer goes here. Items that share a name open one at a time.</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}
+
+export { DialogDemo };
+
+export function BreadcrumbDemo() {
+  return (
+    <Breadcrumb className="flex justify-center">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Shop</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Product name</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+
+export function CheckboxDemo() {
+  return (
+    <div className="mx-auto flex w-fit flex-col gap-3 text-sm text-foreground">
+      <label className="flex items-center gap-3">
+        <Checkbox name="checkbox-demo" defaultChecked />
+        Send me product news
+      </label>
+      <label className="flex items-center gap-3">
+        <Checkbox name="checkbox-demo" />
+        Remember me
+      </label>
+      <label className="flex items-center gap-3 text-muted-foreground">
+        <Checkbox name="checkbox-demo" disabled />
+        Disabled
+      </label>
+    </div>
+  );
+}
+
+export function SelectDemo() {
+  return (
+    <div className="mx-auto grid max-w-xs gap-2">
+      <Label htmlFor="select-demo">Sort by</Label>
+      <Select id="select-demo" defaultValue="newest">
+        <option value="featured">Featured</option>
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </Select>
+    </div>
+  );
+}
+
+export { TabsDemo };
+
+export function PaginationDemo() {
+  return (
+    <Pagination>
+      <PaginationList>
+        <PaginationItem>
+          <PaginationPrevious href="#" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#">1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#" active>
+            2
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#">3</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="#" />
+        </PaginationItem>
+      </PaginationList>
+    </Pagination>
+  );
+}
+
+export function AvatarDemo() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-6">
+      <Avatar size="sm" fallback="AL" />
+      <Avatar fallback="MR" />
+      <Avatar size="lg" />
+      <AvatarGroup>
+        <Avatar fallback="AL" />
+        <Avatar fallback="MR" />
+        <Avatar fallback="JK" />
+        <Avatar fallback="+5" />
+      </AvatarGroup>
+    </div>
+  );
+}
+
+export function ToggleGroupDemo() {
+  return (
+    <fieldset className="mx-auto w-fit">
+      <legend className="mb-3 text-sm font-medium text-foreground">Size</legend>
+      <ToggleGroup name="size" defaultValue="M">
+        {["XS", "S", "M", "L", "XL"].map((size) => (
+          <ToggleGroupItem key={size} value={size} disabled={size === "XL"}>
+            {size}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </fieldset>
+  );
+}

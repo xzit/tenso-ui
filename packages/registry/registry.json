@@ -1,0 +1,655 @@
+{
+  "name": "tenso-ui",
+  "homepage": "https://ui.tenso.co",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn() helper that joins class names and resolves Tailwind conflicts, using the cn package.",
+      "category": "lib",
+      "dependencies": ["cn"],
+      "files": ["src/lib/utils.ts"]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button and ButtonLink with primary, secondary, outline, ghost and link variants.",
+      "category": "actions",
+      "files": ["src/components/ui/button.tsx"]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Native text input styled with tokens.",
+      "category": "forms",
+      "files": ["src/components/ui/input.tsx"]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Native multi-line text field styled with tokens.",
+      "category": "forms",
+      "files": ["src/components/ui/textarea.tsx"]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A row of buttons where one is selected, built on native radio inputs.",
+      "category": "forms",
+      "files": ["src/components/ui/toggle-group.tsx"]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form label.",
+      "category": "forms",
+      "files": ["src/components/ui/label.tsx"]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small status or category label.",
+      "category": "display",
+      "files": ["src/components/ui/badge.tsx"]
+    },
+    {
+      "name": "heading",
+      "type": "registry:ui",
+      "title": "Heading",
+      "description": "Section and page heading that follows the theme's heading font, weight, letter spacing and size.",
+      "category": "display",
+      "files": ["src/components/ui/heading.tsx"]
+    },
+    {
+      "name": "icon-box",
+      "type": "registry:ui",
+      "title": "Icon Box",
+      "description": "Box around an icon in the theme color, with soft, solid, outline and ghost looks.",
+      "category": "display",
+      "files": ["src/components/ui/icon-box.tsx"]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card with header, title, description, content and footer parts.",
+      "category": "layout",
+      "files": ["src/components/ui/card.tsx"]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Horizontal or vertical divider line.",
+      "category": "layout",
+      "files": ["src/components/ui/separator.tsx"]
+    },
+    {
+      "name": "container",
+      "type": "registry:ui",
+      "title": "Container",
+      "description": "Centered page-width wrapper with responsive padding.",
+      "category": "layout",
+      "files": ["src/components/ui/container.tsx"]
+    },
+    {
+      "name": "placeholder",
+      "type": "registry:ui",
+      "title": "Placeholder",
+      "description": "Wireframe box for images and media that are not ready yet.",
+      "category": "display",
+      "files": ["src/components/ui/placeholder.tsx"]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Collapsible items built on native <details>. Items with the same name open one at a time.",
+      "category": "overlays",
+      "files": ["src/components/ui/accordion.tsx"]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal and side sheet built on native <dialog>.",
+      "category": "overlays",
+      "files": ["src/components/ui/dialog.tsx"]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Trail of links from the home page to the current page.",
+      "category": "layout",
+      "files": ["src/components/ui/breadcrumb.tsx"]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Native checkbox with a themed box and check mark.",
+      "category": "forms",
+      "files": ["src/components/ui/checkbox.tsx"]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Native select menu with a themed box and chevron.",
+      "category": "forms",
+      "files": ["src/components/ui/select.tsx"]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabbed panels with pills or underline triggers and arrow key navigation.",
+      "category": "overlays",
+      "files": ["src/components/ui/tabs.tsx"]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page links with previous and next, for lists that span several pages.",
+      "category": "actions",
+      "files": ["src/components/ui/pagination.tsx"]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Round picture of a person, with initials or an icon when there is no photo, and a group of overlapping avatars.",
+      "category": "display",
+      "files": ["src/components/ui/avatar.tsx"]
+    },
+    {
+      "name": "navbar-1",
+      "type": "registry:block",
+      "title": "Navbar 1",
+      "description": "Navbar with centered links, a log in link and a sign up button. Opens a right menu on mobile.",
+      "category": "navbar",
+      "files": ["src/components/blocks/navbar-1.tsx"]
+    },
+    {
+      "name": "navbar-2",
+      "type": "registry:block",
+      "title": "Navbar 2",
+      "description": "Navbar with the logo in the center, links on both sides and a call to action. Opens a left menu on mobile.",
+      "category": "navbar",
+      "files": ["src/components/blocks/navbar-2.tsx"]
+    },
+    {
+      "name": "navbar-3",
+      "type": "registry:block",
+      "title": "Navbar 3",
+      "description": "Shop navbar with centered links and search, account and cart icons with a count. Opens a left menu on mobile.",
+      "category": "navbar",
+      "files": ["src/components/blocks/navbar-3.tsx"]
+    },
+    {
+      "name": "header-1",
+      "type": "registry:block",
+      "title": "Header 1",
+      "description": "Centered page heading with a tagline and description.",
+      "category": "header",
+      "files": ["src/components/blocks/header-1.tsx"]
+    },
+    {
+      "name": "header-2",
+      "type": "registry:block",
+      "title": "Header 2",
+      "description": "Left-aligned page heading with breadcrumbs, description and action buttons.",
+      "category": "header",
+      "files": ["src/components/blocks/header-2.tsx"]
+    },
+    {
+      "name": "header-3",
+      "type": "registry:block",
+      "title": "Header 3",
+      "description": "Page heading with a tagline and description next to an image.",
+      "category": "header",
+      "files": ["src/components/blocks/header-3.tsx"]
+    },
+    {
+      "name": "hero-1",
+      "type": "registry:block",
+      "title": "Hero 1",
+      "description": "Two-column hero with tagline, headline, description, two buttons and a media slot.",
+      "category": "hero",
+      "files": ["src/components/blocks/hero-1.tsx"]
+    },
+    {
+      "name": "hero-2",
+      "type": "registry:block",
+      "title": "Hero 2",
+      "description": "Centered hero with headline, description, two buttons and a wide media slot below.",
+      "category": "hero",
+      "files": ["src/components/blocks/hero-2.tsx"]
+    },
+    {
+      "name": "hero-3",
+      "type": "registry:block",
+      "title": "Hero 3",
+      "description": "Full-height hero over a background slot, with an email sign-up form.",
+      "category": "hero",
+      "files": ["src/components/blocks/hero-3.tsx"]
+    },
+    {
+      "name": "logos-1",
+      "type": "registry:block",
+      "title": "Logos 1",
+      "description": "Row of customer or partner logos under a short line of text.",
+      "category": "logos",
+      "files": ["src/components/blocks/logos-1.tsx"]
+    },
+    {
+      "name": "logos-2",
+      "type": "registry:block",
+      "title": "Logos 2",
+      "description": "Logos in a grid of bordered cells under a short line of text.",
+      "category": "logos",
+      "files": ["src/components/blocks/logos-2.tsx"]
+    },
+    {
+      "name": "logos-3",
+      "type": "registry:block",
+      "title": "Logos 3",
+      "description": "Heading and text on one side, a grid of logos on the other.",
+      "category": "logos",
+      "files": ["src/components/blocks/logos-3.tsx"]
+    },
+    {
+      "name": "features-1",
+      "type": "registry:block",
+      "title": "Features 1",
+      "description": "Centered heading over a three-column grid of features.",
+      "category": "features",
+      "files": ["src/components/blocks/features-1.tsx"]
+    },
+    {
+      "name": "features-2",
+      "type": "registry:block",
+      "title": "Features 2",
+      "description": "Alternating rows of text, points and a link next to a media slot.",
+      "category": "features",
+      "files": ["src/components/blocks/features-2.tsx"]
+    },
+    {
+      "name": "features-3",
+      "type": "registry:block",
+      "title": "Features 3",
+      "description": "Numbered steps joined by a line, with a heading and an optional button.",
+      "category": "features",
+      "files": ["src/components/blocks/features-3.tsx"]
+    },
+    {
+      "name": "stats-1",
+      "type": "registry:block",
+      "title": "Stats 1",
+      "description": "Heading over four large numbers with labels and short descriptions.",
+      "category": "stats",
+      "files": ["src/components/blocks/stats-1.tsx"]
+    },
+    {
+      "name": "stats-2",
+      "type": "registry:block",
+      "title": "Stats 2",
+      "description": "Band of four large numbers with labels, divided by lines, under a short heading.",
+      "category": "stats",
+      "files": ["src/components/blocks/stats-2.tsx"]
+    },
+    {
+      "name": "stats-3",
+      "type": "registry:block",
+      "title": "Stats 3",
+      "description": "Heading, text and an image next to a two by two grid of number cards.",
+      "category": "stats",
+      "files": ["src/components/blocks/stats-3.tsx"]
+    },
+    {
+      "name": "testimonials-1",
+      "type": "registry:block",
+      "title": "Testimonials 1",
+      "description": "Three quote cards with star rating, avatar, name and role.",
+      "category": "testimonials",
+      "files": ["src/components/blocks/testimonials-1.tsx"]
+    },
+    {
+      "name": "testimonials-2",
+      "type": "registry:block",
+      "title": "Testimonials 2",
+      "description": "One large centered quote with a company logo, avatar, name and role.",
+      "category": "testimonials",
+      "files": ["src/components/blocks/testimonials-2.tsx"]
+    },
+    {
+      "name": "testimonials-3",
+      "type": "registry:block",
+      "title": "Testimonials 3",
+      "description": "Wall of quote cards in columns of different heights, each with an avatar.",
+      "category": "testimonials",
+      "files": ["src/components/blocks/testimonials-3.tsx"]
+    },
+    {
+      "name": "pricing-1",
+      "type": "registry:block",
+      "title": "Pricing 1",
+      "description": "Three plan cards with price, feature list and a highlighted plan.",
+      "category": "pricing",
+      "files": ["src/components/blocks/pricing-1.tsx"]
+    },
+    {
+      "name": "pricing-2",
+      "type": "registry:block",
+      "title": "Pricing 2",
+      "description": "Plans with a monthly or yearly switch that works without JavaScript, side by side in one panel.",
+      "category": "pricing",
+      "files": ["src/components/blocks/pricing-2.tsx"]
+    },
+    {
+      "name": "pricing-3",
+      "type": "registry:block",
+      "title": "Pricing 3",
+      "description": "Single offer card with what is included, a price with the old price, a button and a guarantee.",
+      "category": "pricing",
+      "files": ["src/components/blocks/pricing-3.tsx"]
+    },
+    {
+      "name": "blog-list-1",
+      "type": "registry:block",
+      "title": "Blog list 1",
+      "description": "Grid of blog post cards with image, category, title, excerpt and date.",
+      "category": "blog-list",
+      "files": ["src/components/blocks/blog-list-1.tsx"]
+    },
+    {
+      "name": "blog-list-2",
+      "type": "registry:block",
+      "title": "Blog list 2",
+      "description": "One featured post with a large image next to a list of recent posts.",
+      "category": "blog-list",
+      "files": ["src/components/blocks/blog-list-2.tsx"]
+    },
+    {
+      "name": "blog-list-3",
+      "type": "registry:block",
+      "title": "Blog list 3",
+      "description": "Category links above a list of posts with the image beside the text.",
+      "category": "blog-list",
+      "files": ["src/components/blocks/blog-list-3.tsx"]
+    },
+    {
+      "name": "blog-post-1",
+      "type": "registry:block",
+      "title": "Blog post 1",
+      "description": "Single article layout with metadata, cover image and styled body content.",
+      "category": "blog-post",
+      "files": ["src/components/blocks/blog-post-1.tsx"]
+    },
+    {
+      "name": "blog-post-2",
+      "type": "registry:block",
+      "title": "Blog post 2",
+      "description": "Centered article with a wide cover, tags and an author box at the end.",
+      "category": "blog-post",
+      "files": ["src/components/blocks/blog-post-2.tsx"]
+    },
+    {
+      "name": "blog-post-3",
+      "type": "registry:block",
+      "title": "Blog post 3",
+      "description": "Article with a sticky sidebar for the author, date, reading time and share links.",
+      "category": "blog-post",
+      "files": ["src/components/blocks/blog-post-3.tsx"]
+    },
+    {
+      "name": "long-form-1",
+      "type": "registry:block",
+      "title": "Long-form 1",
+      "description": "Long-form page such as a privacy policy, terms or a guide, in one readable column.",
+      "category": "long-form",
+      "files": ["src/components/blocks/long-form-1.tsx"]
+    },
+    {
+      "name": "long-form-2",
+      "type": "registry:block",
+      "title": "Long-form 2",
+      "description": "Long-form page with a sticky index of its sections in a sidebar.",
+      "category": "long-form",
+      "files": ["src/components/blocks/long-form-2.tsx"]
+    },
+    {
+      "name": "long-form-3",
+      "type": "registry:block",
+      "title": "Long-form 3",
+      "description": "Long-form page with each section heading on the left and its text on the right.",
+      "category": "long-form",
+      "files": ["src/components/blocks/long-form-3.tsx"]
+    },
+    {
+      "name": "grid-1",
+      "type": "registry:block",
+      "title": "Grid 1",
+      "description": "Grid of cards with an image, a title and a subtitle, for people, projects or places.",
+      "category": "grid",
+      "files": ["src/components/blocks/grid-1.tsx"]
+    },
+    {
+      "name": "grid-2",
+      "type": "registry:block",
+      "title": "Grid 2",
+      "description": "Heading on one side and compact rows with an avatar, a name and a role.",
+      "category": "grid",
+      "files": ["src/components/blocks/grid-2.tsx"]
+    },
+    {
+      "name": "grid-3",
+      "type": "registry:block",
+      "title": "Grid 3",
+      "description": "Mosaic of image tiles with captions, some spanning two columns or rows.",
+      "category": "grid",
+      "files": ["src/components/blocks/grid-3.tsx"]
+    },
+    {
+      "name": "product-list-1",
+      "type": "registry:block",
+      "title": "Product list 1",
+      "description": "Product grid with a sort menu and page links.",
+      "category": "product-list",
+      "files": ["src/components/blocks/product-list-1.tsx"]
+    },
+    {
+      "name": "product-list-2",
+      "type": "registry:block",
+      "title": "Product list 2",
+      "description": "Product grid with a sidebar of filters, a sort menu and page links.",
+      "category": "product-list",
+      "files": ["src/components/blocks/product-list-2.tsx"]
+    },
+    {
+      "name": "product-list-3",
+      "type": "registry:block",
+      "title": "Product list 3",
+      "description": "Row of featured product cards you swipe on phones, a grid of four on wide screens.",
+      "category": "product-list",
+      "files": ["src/components/blocks/product-list-3.tsx"]
+    },
+    {
+      "name": "product-detail-1",
+      "type": "registry:block",
+      "title": "Product detail 1",
+      "description": "Product page with an image gallery, options, quantity and an add to cart button.",
+      "category": "product-detail",
+      "files": ["src/components/blocks/product-detail-1.tsx"]
+    },
+    {
+      "name": "product-detail-2",
+      "type": "registry:block",
+      "title": "Product detail 2",
+      "description": "Product page with stacked images, a sticky buy panel and sections that open and close.",
+      "category": "product-detail",
+      "files": ["src/components/blocks/product-detail-2.tsx"]
+    },
+    {
+      "name": "product-detail-3",
+      "type": "registry:block",
+      "title": "Product detail 3",
+      "description": "Compact product page with one image, a buy panel and tabs for details.",
+      "category": "product-detail",
+      "files": ["src/components/blocks/product-detail-3.tsx"]
+    },
+    {
+      "name": "faq-1",
+      "type": "registry:block",
+      "title": "FAQ 1",
+      "description": "Centered list of questions using the accordion.",
+      "category": "faq",
+      "files": ["src/components/blocks/faq-1.tsx"]
+    },
+    {
+      "name": "faq-2",
+      "type": "registry:block",
+      "title": "FAQ 2",
+      "description": "Heading and a contact link on one side, questions in an accordion on the other.",
+      "category": "faq",
+      "files": ["src/components/blocks/faq-2.tsx"]
+    },
+    {
+      "name": "faq-3",
+      "type": "registry:block",
+      "title": "FAQ 3",
+      "description": "Questions in an accordion, each in its own card.",
+      "category": "faq",
+      "files": ["src/components/blocks/faq-3.tsx"]
+    },
+    {
+      "name": "cta-1",
+      "type": "registry:block",
+      "title": "CTA 1",
+      "description": "Centered call to action card with a heading, text and two buttons.",
+      "category": "cta",
+      "files": ["src/components/blocks/cta-1.tsx"]
+    },
+    {
+      "name": "cta-2",
+      "type": "registry:block",
+      "title": "CTA 2",
+      "description": "Call to action card with a heading, two buttons and an image.",
+      "category": "cta",
+      "files": ["src/components/blocks/cta-2.tsx"]
+    },
+    {
+      "name": "cta-3",
+      "type": "registry:block",
+      "title": "CTA 3",
+      "description": "Full width band with a heading and text on one side and two buttons on the other.",
+      "category": "cta",
+      "files": ["src/components/blocks/cta-3.tsx"]
+    },
+    {
+      "name": "newsletter-1",
+      "type": "registry:block",
+      "title": "Newsletter 1",
+      "description": "Band with text on one side and an email signup form on the other.",
+      "category": "newsletter",
+      "files": ["src/components/blocks/newsletter-1.tsx"]
+    },
+    {
+      "name": "newsletter-2",
+      "type": "registry:block",
+      "title": "Newsletter 2",
+      "description": "Centered signup with an icon, an email form and a row of reader avatars.",
+      "category": "newsletter",
+      "files": ["src/components/blocks/newsletter-2.tsx"]
+    },
+    {
+      "name": "newsletter-3",
+      "type": "registry:block",
+      "title": "Newsletter 3",
+      "description": "Signup card with a list of benefits, an email form and an image.",
+      "category": "newsletter",
+      "files": ["src/components/blocks/newsletter-3.tsx"]
+    },
+    {
+      "name": "contact-1",
+      "type": "registry:block",
+      "title": "Contact 1",
+      "description": "Contact form with name, email and message.",
+      "category": "contact",
+      "files": ["src/components/blocks/contact-1.tsx"]
+    },
+    {
+      "name": "contact-2",
+      "type": "registry:block",
+      "title": "Contact 2",
+      "description": "Contact details with icons next to a form card with name, email and message.",
+      "category": "contact",
+      "files": ["src/components/blocks/contact-2.tsx"]
+    },
+    {
+      "name": "contact-3",
+      "type": "registry:block",
+      "title": "Contact 3",
+      "description": "Cards for each way to get in touch, with an icon and a link, above a wide image.",
+      "category": "contact",
+      "files": ["src/components/blocks/contact-3.tsx"]
+    },
+    {
+      "name": "footer-1",
+      "type": "registry:block",
+      "title": "Footer 1",
+      "description": "Footer with logo, tagline, three link columns and a legal row.",
+      "category": "footer",
+      "files": ["src/components/blocks/footer-1.tsx"]
+    },
+    {
+      "name": "footer-2",
+      "type": "registry:block",
+      "title": "Footer 2",
+      "description": "Compact footer with logo, one row of links, social links and a legal row.",
+      "category": "footer",
+      "files": ["src/components/blocks/footer-2.tsx"]
+    },
+    {
+      "name": "footer-3",
+      "type": "registry:block",
+      "title": "Footer 3",
+      "description": "Footer with link columns, a newsletter form, and social icons in the bottom row.",
+      "category": "footer",
+      "files": ["src/components/blocks/footer-3.tsx"]
+    },
+    {
+      "name": "not-found-1",
+      "type": "registry:block",
+      "title": "Not found 1",
+      "description": "Centered 404 page with a large code, a message and two buttons.",
+      "category": "not-found",
+      "files": ["src/components/blocks/not-found-1.tsx"]
+    },
+    {
+      "name": "not-found-2",
+      "type": "registry:block",
+      "title": "Not found 2",
+      "description": "404 page with a search form and a list of helpful links.",
+      "category": "not-found",
+      "files": ["src/components/blocks/not-found-2.tsx"]
+    },
+    {
+      "name": "not-found-3",
+      "type": "registry:block",
+      "title": "Not found 3",
+      "description": "404 page with the message and buttons next to an image.",
+      "category": "not-found",
+      "files": ["src/components/blocks/not-found-3.tsx"]
+    }
+  ]
+}

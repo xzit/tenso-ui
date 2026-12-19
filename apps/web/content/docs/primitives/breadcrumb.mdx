@@ -1,0 +1,57 @@
+---
+title: Breadcrumb
+description: "Trail of links from the home page to the current page."
+seoTitle: "Tailwind CSS breadcrumb component"
+seoDescription: "Trail of links from the home page to the current page. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="breadcrumb" height={120} />
+
+## Installation
+
+<InstallCommand name="breadcrumb" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+
+export default function Page() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/shop">Shop</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Linen shirt</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+```
+
+End the trail with `BreadcrumbPage`, which marks the current page for screen readers.
+
+## Props
+
+`BreadcrumbSeparator` takes these, plus every prop of `<li>`:
+
+<AutoTypeTable path="components/ui/breadcrumb.tsx" name="BreadcrumbSeparatorOwnProps" />
+
+## Parts
+
+`breadcrumb`, `breadcrumb-list`, `breadcrumb-item`, `breadcrumb-link`, `breadcrumb-page`, `breadcrumb-separator`.

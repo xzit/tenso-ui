@@ -1,0 +1,42 @@
+---
+title: Contact 2
+description: "Contact details with icons next to a form card with name, email and message."
+full: true
+seoTitle: "Contact 2: details and form for Tailwind CSS"
+seoDescription: "Contact details with icons next to a form card with name, email and message. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="contact-2" height={680} />
+
+## Installation
+
+<InstallCommand name="contact-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Contact2 } from "@/components/blocks/contact-2";
+import { sendMessage } from "./actions";
+
+export default function Page() {
+  return (
+    <Contact2
+      action={sendMessage}
+      details={[
+        { label: "Email", value: "hello@example.com", href: "mailto:hello@example.com" },
+        { label: "Phone", value: "+52 55 1234 5678", href: "tel:+525512345678" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/contact-2.tsx" name="Contact2Props" />
+
+### Each detail
+
+<AutoTypeTable path="components/blocks/contact-2.tsx" name="ContactDetail" />

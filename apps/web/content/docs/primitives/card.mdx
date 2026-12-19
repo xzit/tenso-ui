@@ -1,0 +1,39 @@
+---
+title: Card
+description: "Card with header, title, description, content and footer parts."
+seoTitle: "Tailwind CSS card component"
+seoDescription: "Card with header, title, description, content and footer parts. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="card" height={420} />
+
+## Installation
+
+<InstallCommand name="card" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+
+export default function Page() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Starter</CardTitle>
+        <CardDescription>For small sites.</CardDescription>
+      </CardHeader>
+      <CardContent>…</CardContent>
+      <CardFooter>…</CardFooter>
+    </Card>
+  );
+}
+```
+
+## Props
+
+Each part takes every prop of its element: `<div>`, with `<h3>` for `CardTitle` and `<p>` for `CardDescription`.
+
+## Parts
+
+`card`, `card-header`, `card-title`, `card-description`, `card-content`, `card-footer`.

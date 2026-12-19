@@ -1,0 +1,43 @@
+---
+title: Grid 1
+description: "Grid of cards with an image, a title and a subtitle, for people, projects or places."
+full: true
+seoTitle: "Grid 1: image card grid for Tailwind CSS"
+seoDescription: "Grid of cards with an image, a title and a subtitle, for people, projects or places. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="grid-1" height={1000} />
+
+## Installation
+
+<InstallCommand name="grid-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Grid1 } from "@/components/blocks/grid-1";
+
+export default function Page() {
+  return (
+    <Grid1
+      eyebrow="Our team"
+      title="Meet the people behind the shop"
+      columns={4}
+      items={[
+        { title: "Ana López", subtitle: "Founder", image: <img src="/team/ana.jpg" alt="" className="aspect-4/3 w-full object-cover" /> },
+        { title: "Luis García", subtitle: "Design", href: "/team/luis" },
+      ]}
+    />
+  );
+}
+```
+
+For a team, projects, places or any set of items with a picture. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/grid-1.tsx" name="Grid1Props" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/grid-1.tsx" name="GridItem" />

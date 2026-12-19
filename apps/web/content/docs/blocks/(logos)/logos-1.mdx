@@ -1,0 +1,41 @@
+---
+title: Logos 1
+description: "Row of customer or partner logos under a short line of text."
+full: true
+seoTitle: "Logos 1: logo cloud section for Tailwind CSS"
+seoDescription: "Row of customer or partner logos under a short line of text. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="logos-1" height={280} />
+
+## Installation
+
+<InstallCommand name="logos-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Logos1 } from "@/components/blocks/logos-1";
+
+export default function Page() {
+  return (
+    <Logos1
+      title="Used by local shops across the country"
+      logos={[
+        { name: "Acme", logo: <img src="/logos/acme.svg" alt="Acme" className="h-8" /> },
+        { name: "Globex", logo: <img src="/logos/globex.svg" alt="Globex" className="h-8" />, href: "https://example.com" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/logos-1.tsx" name="Logos1Props" />
+
+### Each logo
+
+<AutoTypeTable path="components/blocks/logos-1.tsx" name="Logo" />

@@ -1,0 +1,37 @@
+---
+title: CTA 3
+description: "Full width band in the primary color with a heading and text on one side and two buttons on the other."
+full: true
+seoTitle: "CTA 3: primary color CTA band for Tailwind CSS"
+seoDescription: "Full width call to action band in your primary color, with a heading, text and two buttons. Built with Tailwind CSS. Add it with one command."
+---
+
+<ComponentPreview name="cta-3" height={360} />
+
+## Installation
+
+<InstallCommand name="cta-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Cta3 } from "@/components/blocks/cta-3";
+
+export default function Page() {
+  return (
+    <Cta3
+      title="Ready to start?"
+      description="Your first month is free."
+      primaryCta={{ label: "Start free", href: "/signup" }}
+      secondaryCta={false}
+    />
+  );
+}
+```
+
+The band takes the theme's primary color: the section redefines the color roles its content reads, so its buttons invert on their own. See [Section colors](/docs/theming#section-colors) to reuse those classes on another block.
+
+## Props
+
+<AutoTypeTable path="components/blocks/cta-3.tsx" name="Cta3Props" />
+

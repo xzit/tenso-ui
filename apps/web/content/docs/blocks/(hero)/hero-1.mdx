@@ -1,0 +1,36 @@
+---
+title: Hero 1
+description: "Two-column hero with tagline, headline, description, two buttons and a media slot."
+full: true
+seoTitle: "Hero 1: two-column hero section for Tailwind CSS"
+seoDescription: "Two-column hero with tagline, headline, description, two buttons and a media slot. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="hero-1" height={640} />
+
+## Installation
+
+<InstallCommand name="hero-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Hero1 } from "@/components/blocks/hero-1";
+
+export default function Page() {
+  return (
+    <Hero1
+      title="Websites for local businesses"
+      primaryCta={{ label: "Start free", href: "/signup" }}
+      media={<img src="/hero.jpg" alt="" className="rounded-lg" />}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/hero-1.tsx" name="Hero1Props" />
+

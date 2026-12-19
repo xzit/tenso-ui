@@ -1,0 +1,72 @@
+[
+  {
+    "id": "home",
+    "title": "Home",
+    "description": "Hero, logos, features, quotes and a call to action.",
+    "route": "/",
+    "blocks": ["hero-1", "logos-1", "features-1", "testimonials-1", "cta-1"]
+  },
+  {
+    "id": "about",
+    "title": "About",
+    "description": "Page heading, numbers, the team and a call to action.",
+    "route": "/about",
+    "blocks": ["header-3", "stats-2", "grid-2", "cta-3"]
+  },
+  {
+    "id": "pricing",
+    "title": "Pricing",
+    "description": "Plans with a monthly or yearly switch, questions and a call to action.",
+    "route": "/pricing",
+    "blocks": ["pricing-2", "faq-2", "cta-1"]
+  },
+  {
+    "id": "contact",
+    "title": "Contact",
+    "description": "Contact details with a form, and questions.",
+    "route": "/contact",
+    "blocks": ["contact-2", "faq-3"]
+  },
+  {
+    "id": "blog",
+    "title": "Blog",
+    "description": "Page heading, a featured post with recent posts, and a newsletter sign-up.",
+    "route": "/blog",
+    "blocks": ["header-1", "blog-list-2", "newsletter-1"]
+  },
+  {
+    "id": "blog-post",
+    "title": "Blog post",
+    "description": "One article with its cover and author, and a newsletter sign-up.",
+    "route": "/post",
+    "blocks": ["blog-post-2", "newsletter-3"]
+  },
+  {
+    "id": "landing",
+    "title": "Sales landing",
+    "description": "One offer, such as a course or a digital product: steps, quotes, price, questions and a call to action.",
+    "route": "/landing",
+    "blocks": ["hero-2", "features-3", "testimonials-3", "pricing-3", "faq-1", "cta-3"]
+  },
+  {
+    "id": "legal",
+    "title": "Legal",
+    "description": "A privacy policy or terms page with an index of its sections.",
+    "route": "/legal",
+    "blocks": ["long-form-2"]
+  },
+  {
+    "id": "shop",
+    "title": "Shop",
+    "description": "Page heading and a product grid with filters.",
+    "route": "/shop",
+    "blocks": ["header-2", "product-list-2"]
+  },
+  {
+    "id": "product",
+    "title": "Product",
+    "description": "One product with its gallery and options, and featured products.",
+    "route": "/product",
+    "blocks": ["product-detail-1", "product-list-3"]
+  }
+]

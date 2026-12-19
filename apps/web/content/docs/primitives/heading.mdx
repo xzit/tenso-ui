@@ -1,0 +1,44 @@
+---
+title: Heading
+description: "Section and page heading that follows the theme's heading font, weight, letter spacing and size."
+seoTitle: "Tailwind CSS heading component"
+seoDescription: "Section and page heading that follows the theme. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="heading" height={240} />
+
+## Installation
+
+<InstallCommand name="heading" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Heading } from "@/components/ui/heading";
+
+export default function Page() {
+  return (
+    <>
+      <Heading as="h1" size="display">
+        Welcome
+      </Heading>
+      <Heading>Our services</Heading>
+      <Heading as="h3" className="text-lg">
+        Small card title
+      </Heading>
+    </>
+  );
+}
+```
+
+The sizes grow with the screen and follow the theme's heading size. For a fixed size, pass a text size class such as `text-lg`.
+
+## Props
+
+<AutoTypeTable path="components/ui/heading.tsx" name="HeadingStyleProps" />
+
+It also takes every prop of `<h2>`.
+
+## Parts
+
+`heading` with `data-size`.

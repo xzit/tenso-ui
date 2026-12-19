@@ -1,0 +1,40 @@
+---
+title: Button
+description: "Button and ButtonLink with primary, secondary, outline, ghost and link variants."
+seoTitle: "Tailwind CSS button component"
+seoDescription: "Button and ButtonLink with primary, secondary, outline, ghost and link variants. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="button" height={120} />
+
+## Installation
+
+<InstallCommand name="button" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Button, ButtonLink } from "@/components/ui/button";
+
+export default function Page() {
+  return (
+    <>
+      <Button>Save</Button>
+      <Button variant="outline" size="sm">Cancel</Button>
+      <ButtonLink href="/pricing" variant="secondary">See pricing</ButtonLink>
+    </>
+  );
+}
+```
+
+`buttonClass({ variant, size, className })` returns the same classes, for elements that are not buttons or links, such as a dialog trigger.
+
+## Props
+
+<AutoTypeTable path="components/ui/button.tsx" name="ButtonStyleProps" />
+
+`Button` also takes every prop of `<button>`, and `ButtonLink` every prop of `<a>`.
+
+## Parts
+
+`button` with `data-variant` and `data-size`.

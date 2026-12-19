@@ -1,0 +1,39 @@
+---
+title: Navbar 1
+description: "Navbar with centered links, a log in link and a sign up button. Opens a right menu on mobile."
+full: true
+seoTitle: "Navbar 1: responsive navbar for Tailwind CSS"
+seoDescription: "Navbar with centered links, a log in link and a sign up button. Opens a right menu on mobile. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="navbar-1" height={360} />
+
+## Installation
+
+<InstallCommand name="navbar-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Navbar1 } from "@/components/blocks/navbar-1";
+
+export default function Page() {
+  return (
+    <Navbar1
+      links={[
+        { label: "Product", href: "/product" },
+        { label: "Pricing", href: "/pricing" },
+      ]}
+      secondaryCta={{ label: "Log in", href: "/login" }}
+      primaryCta={{ label: "Start free", href: "/signup" }}
+    />
+  );
+}
+```
+
+Sticks to the top of the page and opens a right menu on small screens. See [Styling with className](/docs/contract#styling-with-classname) to turn that off or make it see-through. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/navbar-1.tsx" name="Navbar1Props" />
+

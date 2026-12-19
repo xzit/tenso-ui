@@ -1,0 +1,26 @@
+{
+  "name": "@tenso-ui/registry",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Source of the tenso/ui components. Builds to the static JSON the CLI downloads.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "build:pro": "tsx scripts/build-pro.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@tenso-ui/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "acorn": "^8.19.2",
+    "cn": "^0.5.2",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
+  }
+}

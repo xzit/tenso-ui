@@ -1,0 +1,261 @@
+---
+title: CLI
+description: Commands of the tenso CLI.
+icon: SquareTerminal
+seoTitle: "CLI commands for Tailwind CSS blocks"
+seoDescription: "Every command of the tenso CLI: create a project, add blocks and pages, compare your copies with the registry and apply Tailwind CSS themes."
+---
+
+The package is `tenso-ui` and the command is `tenso`. Run it through your package manager, without installing it:
+
+<CliCommand args="<command>" />
+
+In scripts, CI and AI agents, pass `--yes` so no command waits for an answer, and `--json` where a command offers it for machine-readable output.
+
+The synopses on this page start with `tenso`, the name of the command. Type it like that only after installing the CLI globally; otherwise run it as above.
+
+<Callout type="warn">
+Never run `npx tenso` or `pnpm dlx tenso`: `tenso` on npm is a different package. The package is always `tenso-ui`.
+</Callout>
+
+## Install
+
+You don't need to. To pin the version a project uses, add it as a dev dependency:
+
+<CliInstallCommand />
+
+Then run it from the project with the command for your package manager. The commands the CLI suggests in its messages use the runner you started it with.
+
+| Package manager | Command |
+| --- | --- |
+| npm | `npx tenso-ui <command>` |
+| pnpm | `pnpm exec tenso <command>` |
+| yarn | `yarn tenso <command>` |
+| bun | `bun run tenso <command>` |
+
+In `package.json` scripts, `tenso` works as it is. To type `tenso` anywhere, install it globally with `npm install -g tenso-ui`.
+
+## create
+
+Creates a new project with tenso/ui set up.
+
+<CliCommand args="create my-site" />
+
+```bash
+tenso create [name] [--app next|react-router|tanstack|vite|astro] [--ui react] [--layout <code>] [--page <route=code>...]
+             [--theme <id>] [--pm pnpm|npm|yarn|bun] [--no-content] [--no-example] [--yes]
+```
+
+It runs the framework's official starter, adds Tailwind CSS v4 and an import alias where the starter doesn't, runs `init`, loads Inter with Fontsource and adds a home page with a navbar, hero and footer. The folder must be new or empty; for a project you already have, use [`init`](#init).
+
+| Option | What it does |
+| --- | --- |
+| `--app` | The framework: `next` (App Router), `react-router` (framework mode), `tanstack` (TanStack Start), `vite` (single page, no router) or `astro`. Without it, you pick from a list. It is stored as [`app`](/docs/wireframe-json#ui-and-app). |
+| `--ui` | The component library, stored as [`ui`](/docs/wireframe-json#ui-and-app). Defaults to `react`, the only one for now. |
+| `--layout` | Writes the shared [layout](/docs/pages#layouts) from a layout code, as [`add layout`](#add-layout) does, before the pages. |
+| `--page` | Adds a page from a [preset code](/docs/pages) instead of the default home page. Repeat it for more pages: `--page /=j9wepu --page /pricing=GpU5c2`. |
+| `--theme` | Applies a [theme](/docs/theming) by id instead of the neutral default. |
+| `--pm` | The package manager. Defaults to the one running the CLI, and must be installed. |
+| `--no-content` | Writes bare blocks, without their [content as props](/docs/pages#content-as-props). |
+| `--no-example` | Adds no blocks or pages; the starter's home page stays. Has no effect with `--page`, which already sets the pages. |
+| `--yes` | Never prompts: uses `my-site` and Next.js unless you pass a name and `--app`. Without it and without a terminal, `create` stops with an error unless you pass both. |
+
+Routes and codes are joined with `=`, because `:` starts a dynamic segment in React Router. With `react-router`, `create` also writes `app/routes.ts`. With `tanstack`, routes register themselves. With `vite`, the home page renders from `src/App.tsx` and other pages are written for you to wire up.
+
+## init
+
+Creates `wireframe.json` and adds the token layer to your global CSS.
+
+```bash
+tenso init [--yes]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--yes` | Accepts the defaults without prompts. Without it, `init` needs a terminal and stops with an error instead of waiting. |
+
+It detects your app from `package.json` and stores it as `app` (see [wireframe.json](/docs/wireframe-json#ui-and-app)). It still sets up the project, but warns you when:
+
+- Your CSS doesn't import Tailwind CSS v4 (`@import "tailwindcss";`).
+- `package.json` has no `react`, no `tailwindcss` while your CSS imports it, or, in Astro, no `@astrojs/react`. For Astro it prints the `astro add react tailwind` command.
+- Your CSS has styles outside a layer, such as the `:root` and `body` rules of a framework's starter. They win over the token layer, so delete them or move them into `@layer base`.
+- No `paths` alias in `tsconfig.json` (or `tsconfig.app.json`, `jsconfig.json`) matches `@/*`. It prints the line to add, and for Vite the `resolve.alias` too; `add` won't write files until it's there.
+
+Run it at the root of your project: without a `package.json` it stops, since it would only be guessing. Run it again in a project that has `wireframe.json` to repeat these checks and repair the CSS: if the file set in [`tailwind.css`](/docs/wireframe-json#tailwind) is gone or has lost the token layer, `init` adds it back and leaves `wireframe.json` as it is.
+
+## add
+
+Copies items into your project, with the items they depend on. Run it with no names to pick from a list.
+
+```bash
+tenso add [items...] [--dry-run] [--overwrite] [--skip-install] [--yes]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--dry-run` | Lists the files it would write, marking the ones already in your project as kept or replaced. |
+| `--overwrite` | Replaces the files of the items you name. Their dependencies are kept, since `lib/utils.ts` and other shared files may hold your code: name them too to replace them (`add button utils --overwrite`). |
+| `--skip-install` | Skips npm packages and prints the command to install them. Only `utils` needs one, `cn`. |
+| `--yes` | Never prompts. Without item names it fails instead of opening the picker. |
+
+Files go to the folders set by the aliases in [`wireframe.json`](/docs/wireframe-json#aliases). The CLI refuses any path outside your project.
+
+### add layout
+
+Writes the shared layout file with the navbar and footer of a layout code, and installs them. Run it once, before the pages; pages added after it render inside it. See [Layouts](/docs/pages#layouts).
+
+```bash
+tenso add layout <code> [--no-content] [--overwrite] [--dry-run] [--skip-install] [--json]
+```
+
+<CliCommand args="add layout KA5YQe" />
+
+| Option | What it does |
+| --- | --- |
+| `--no-content` | Writes bare blocks, without their content as props. |
+| `--overwrite` | Replaces the layout file, to change the navbar and footer. Pages and components you already have are kept. |
+| `--dry-run` | Lists the files and blocks without writing anything. |
+| `--skip-install` | Skips npm packages, as in `add`. |
+| `--json` | Prints the result as JSON, including the pages added before the layout. |
+
+### add page
+
+Adds a whole page from a preset code: installs its blocks and writes the page file, inside the shared layout when the project has one. See [Pages and presets](/docs/pages) for what it writes and which files it keeps.
+
+```bash
+tenso add page <route> <code> [--no-content] [--overwrite] [--dry-run] [--skip-install] [--json]
+```
+
+<CliCommand args="add page /pricing GpU5c2" />
+
+| Option | What it does |
+| --- | --- |
+| `--no-content` | Writes bare blocks, without their content as props. |
+| `--overwrite` | Replaces the page file. Without it, an existing page stops the command before anything is installed. The layout and the components you already have are kept. |
+| `--dry-run` | Lists the files and blocks without writing anything. If the page or its route already exists, it says so instead of stopping (`blocked` in JSON). |
+| `--skip-install` | Skips npm packages, as in `add`. |
+| `--json` | Prints the result as JSON. |
+
+## preset
+
+Shows the blocks in a preset code, in page order, without installing anything. It marks Pro blocks and ids no longer in the registry.
+
+```bash
+tenso preset <code> [--json]
+```
+
+## list
+
+Lists the items in the registry. Works before `tenso init`.
+
+```bash
+tenso list [--type ui|block|lib|hook|component] [--registry <namespace>] [--json]
+```
+
+| Option | What it does |
+| --- | --- |
+| `-t`, `--type` | Lists one type only: `ui`, `block`, `lib`, `hook` or `component`. |
+| `-r`, `--registry` | Lists another registry from [`registries`](/docs/wireframe-json#registries). Defaults to `@tenso-ui`. |
+
+## view
+
+Shows items without installing them: description, type, category, preview link, dependencies and the source of each file, with aliases resolved for your project. Works before `tenso init`.
+
+```bash
+tenso view <items...> [--json]
+```
+
+## diff
+
+Compares the items in your project with the registry. Without names, it checks every item with at least one file in your project.
+
+```bash
+tenso diff [items...] [--json]
+```
+
+Each file is `unchanged`, `changed` or `missing`. Changed files print a unified diff: `-` lines are yours, `+` lines are the registry's. To take the registry version, run [`add`](#add) with the item's name and `--overwrite`.
+
+<Accordions>
+<Accordion title="JSON output">
+
+```json
+{
+  "files": [
+    { "item": "button", "target": "{{ui}}/button.tsx", "path": "components/ui/button.tsx", "status": "changed", "diff": "@@ -1,3 +1,3 @@ ..." }
+  ],
+  "skipped": []
+}
+```
+
+`skipped` lists Pro items your account can't read.
+
+</Accordion>
+</Accordions>
+
+## mcp
+
+Starts a local [MCP server](/docs/mcp) over stdio for AI agents. Your editor runs it for you.
+
+```bash
+tenso mcp [--cwd <dir>]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--cwd` | The project folder, when the client starts the server somewhere else. |
+
+## theme
+
+Applies a [theme](/docs/theming) to the token layer in your CSS, without touching components. Pick one on [/themes](/themes), which gives you the command.
+
+```bash
+tenso theme use <id> [--skip-install]
+tenso theme diff <id>
+tenso theme create [--style <name>] [--base <id>] [--color <id>] [--body <font>] [--heading <font>]
+                   [--radius <id>] [--fields <id>] [--heading-weight <id>] [--heading-tracking <id>]
+                   [--heading-scale <id>] [--shadow <id>] [--print] [--css] [--json] [--skip-install]
+tenso theme options [--json]
+```
+
+| Subcommand | What it does |
+| --- | --- |
+| `use <id>` | Writes the theme's values and installs its Fontsource fonts. `--skip-install` writes the font imports and prints the command to install them. |
+| `diff <id>` | Shows the variables `use` would change, writing nothing. |
+| `create` | Builds a theme from a style and picks, then applies it like `use` and prints its id. |
+| `options` | Lists the styles, the kind of site each suits, and every value each flag takes. |
+
+<CliCommand args="theme use vomDzs17Nn" />
+
+`use` and `create` then list the theme's ten picks with the labels of /themes, always in the same order, so two themes compare at a glance (`create --style` adds a Style row first):
+
+```txt
+✓ Applied theme XMbabGzmQ8L0N4CNHNjtvS to src/index.css
+
+  Base color        Olive
+  Theme color       Amber
+  Body font         Space Grotesk
+  Heading font      JetBrains Mono
+  Radius            Small
+  Fields            Filled
+  Heading weight    Medium
+  Shadow            None              default
+  Heading tracking  Normal            default
+  Heading size      Compact
+```
+
+Only variables inside the token layer change; other `:root` blocks in the file are left alone.
+
+### theme create
+
+<CliCommand args="theme create --style Care --color blue --radius full" />
+
+| Option | What it does |
+| --- | --- |
+| `--style` | Starts from a style instead of the neutral look. Only `create` takes it, since an id holds the picks, not the style. |
+| `--base`, `--color`, `--body`, `--heading`… | Change one [pick](/docs/theming#picks) each. `--color` also takes a hex color for a [custom theme color](/docs/theming#custom-colors). |
+| `--color none`, `--heading none` | Drop the style's theme color or heading font. |
+| `--print` | Only prints the id and its /themes link, without touching the project. |
+| `--css` | Only prints the CSS variables, without touching the project. |
+| `--json` | Prints the id, the picks (`selection`) and the changes. With `--css`, the id, picks and CSS. |
+
+<CliCommand args='theme create --color "#6e56cf" --css' />

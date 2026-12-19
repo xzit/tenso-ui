@@ -1,0 +1,44 @@
+---
+title: Select
+description: "Native select menu with a themed box and chevron."
+seoTitle: "Tailwind CSS select component"
+seoDescription: "Native select menu with a themed box and chevron. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="select" height={160} />
+
+## Installation
+
+<InstallCommand name="select" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+
+export default function Page() {
+  return (
+    <div className="grid gap-2">
+      <Label htmlFor="sort">Sort by</Label>
+      <Select id="sort" name="sort" defaultValue="newest">
+        <option value="featured">Featured</option>
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: low to high</option>
+      </Select>
+    </div>
+  );
+}
+```
+
+A real `<select>`, so phones open their own picker. `className` goes to the wrapper `<span>`, so set the width there, such as `className="w-48"`.
+
+## Props
+
+<AutoTypeTable path="components/ui/select.tsx" name="SelectOwnProps" />
+
+It also takes every prop of `<select>`.
+
+## Parts
+
+`select` (the wrapper), `select-input`, `select-indicator`.

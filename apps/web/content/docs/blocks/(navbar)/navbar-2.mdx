@@ -1,0 +1,40 @@
+---
+title: Navbar 2
+description: "Navbar with the logo in the center, links on both sides and a call to action. Opens a left menu on mobile."
+full: true
+seoTitle: "Navbar 2: centered logo navbar for Tailwind CSS"
+seoDescription: "Navbar with the logo in the center, links on both sides and a call to action. Opens a left menu on mobile. Built with Tailwind CSS."
+---
+
+<ComponentPreview name="navbar-2" height={360} />
+
+## Installation
+
+<InstallCommand name="navbar-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Navbar2 } from "@/components/blocks/navbar-2";
+
+export default function Page() {
+  return (
+    <Navbar2
+      links={[
+        { label: "Menu", href: "/menu" },
+        { label: "About", href: "/about" },
+        { label: "Events", href: "/events" },
+        { label: "Contact", href: "/contact" },
+      ]}
+      cta={{ label: "Book a table", href: "/book" }}
+    />
+  );
+}
+```
+
+Sticks to the top of the page and opens a left menu on small screens, with the logo staying in the center. See [Styling with className](/docs/contract#styling-with-classname) to turn that off or make it see-through. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/navbar-2.tsx" name="Navbar2Props" />
+

@@ -1,0 +1,41 @@
+---
+title: Introduction
+description: Wireframe-first primitives and website blocks that you copy into your project.
+icon: BookOpen
+seoTitle: "Copy-paste Tailwind CSS blocks and primitives"
+seoDescription: "tenso/ui is a free set of website blocks and primitives built with Tailwind CSS. A CLI copies the source into your project, so the code is yours."
+---
+
+tenso/ui is a set of components for building websites: React today, native Astro next. You don't install it as a library. The `tenso` CLI copies the source of each component into your project, so the code is yours to change.
+
+It ships two kinds of items:
+
+- **Primitives**: small building blocks such as Button, Card, Accordion and Dialog.
+- **Blocks**: full-width page sections such as a Navbar, Hero, Features grid, Blog list or Footer, built from the primitives.
+
+## Wireframe first
+
+Every component starts as a neutral wireframe. Colors, radius and fonts come from CSS variables in one token layer, so the same components take on any brand through a [theme](/docs/theming), without editing their markup.
+
+## Almost no dependencies
+
+Components need only React, Tailwind CSS v4 and [`cn`](https://www.npmjs.com/package/cn), which joins class names and resolves Tailwind conflicts, so a `className` you pass wins over the default. `tenso add` installs it. Interactive pieces use the platform:
+
+- Accordion is built on `<details>` and `<summary>`.
+- Dialog and the mobile menu are built on `<dialog>` and `showModal()`.
+
+## Built for people and agents
+
+- `tenso mcp` starts a local [MCP server](/docs/mcp), so agents in Claude Code, Cursor or VS Code can search, read and add items themselves.
+- Every command runs without prompts for scripts and agents. See [CLI](/docs/cli).
+- [`/llms.txt`](/llms.txt) lists these docs for language models.
+
+## Credits
+
+tenso/ui builds on the work of others:
+
+- [shadcn/ui](https://ui.shadcn.com), for the idea of copying components into your project. tenso/ui has its own config, primitives and CLI, so you don't need shadcn/ui.
+- [Tailwind CSS](https://tailwindcss.com), which every component is styled with. Themes build on its radius scale and shadows.
+- [Radix UI](https://www.radix-ui.com), for the color scales of every theme, the radius factors and the generator behind custom theme colors.
+- [Fontsource](https://fontsource.org), for the self-hosted fonts that themes install.
+- [Lucide](https://lucide.dev), for the icons drawn inline in the components and the icons of this site.

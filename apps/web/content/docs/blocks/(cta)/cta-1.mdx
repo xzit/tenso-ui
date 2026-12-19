@@ -1,0 +1,36 @@
+---
+title: CTA 1
+description: "Centered call to action card with a heading, text and two buttons."
+full: true
+seoTitle: "CTA 1: centered call to action for Tailwind CSS"
+seoDescription: "Centered call to action card with a heading, text and two buttons. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="cta-1" height={380} />
+
+## Installation
+
+<InstallCommand name="cta-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Cta1 } from "@/components/blocks/cta-1";
+
+export default function Page() {
+  return (
+    <Cta1
+      title="Ready to open your shop?"
+      primaryCta={{ label: "Start free", href: "/signup" }}
+      secondaryCta={{ label: "See pricing", href: "/pricing" }}
+    />
+  );
+}
+```
+
+For an email signup, use a [newsletter block](/docs/blocks/newsletter) instead. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/cta-1.tsx" name="Cta1Props" />
+

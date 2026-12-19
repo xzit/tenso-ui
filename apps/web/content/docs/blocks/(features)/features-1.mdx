@@ -1,0 +1,42 @@
+---
+title: Features 1
+description: "Centered heading over a three-column grid of features."
+full: true
+seoTitle: "Features 1: feature grid for Tailwind CSS"
+seoDescription: "Centered heading over a three-column grid of features. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="features-1" height={640} />
+
+## Installation
+
+<InstallCommand name="features-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Features1 } from "@/components/blocks/features-1";
+
+export default function Page() {
+  return (
+    <Features1
+      title="Everything you need"
+      features={[
+        { title: "Fast", description: "Static pages by default." },
+        { title: "Yours", description: "The code lives in your project." },
+        { title: "Brandable", description: "Change the tokens, not the markup." },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/features-1.tsx" name="Features1Props" />
+
+### Each feature
+
+<AutoTypeTable path="components/blocks/features-1.tsx" name="Feature" />

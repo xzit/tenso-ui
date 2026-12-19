@@ -1,0 +1,76 @@
+---
+title: Installation
+description: Set up tenso/ui in a Next.js, React Router, TanStack Start, Astro or Vite project that uses Tailwind CSS v4.
+icon: Download
+seoTitle: "Set up Tailwind CSS blocks in Next.js or Astro"
+seoDescription: "Start a new project, or add tenso/ui to a Next.js, React Router, TanStack Start, Astro or Vite project with Tailwind CSS v4, then add blocks."
+---
+
+## New project
+
+<CliCommand args="create my-site" />
+
+It asks for Next.js, React Router, TanStack Start, Vite or Astro (or pass `--app`), sets up Tailwind CSS v4 and an import alias, and leaves a page with a navbar, hero and footer ready to run. To start from your own pages, pass [preset codes](/docs/pages#in-a-new-project). See [`create`](/docs/cli#create) for every option.
+
+## Existing project
+
+You need React 19, Tailwind CSS v4 and an import alias such as `@/*` pointing to your source folder, in the `paths` of `tsconfig.json` (`tsconfig.app.json` in Vite, which also needs the alias in `vite.config.ts`). Without it, `add` stops before writing anything.
+
+If you started from a framework's template, delete its example styles first. They sit outside a layer, or redefine Tailwind's theme, so their colors and fonts win over the theme. `init` names the ones in your global CSS.
+
+| Template | Delete |
+| --- | --- |
+| create-next-app | The `:root`, `@theme inline` and `body` rules of `globals.css` |
+| create-react-router | The `html` and `body` rules of `app/app.css` |
+| create-vite | The rules of `index.css`, and `App.css` |
+| TanStack Start | The rules of `styles.css` |
+
+<Steps>
+<Step>
+
+### Initialize
+
+Run `init` at the root of your project. Add `--yes` to accept the defaults without prompts.
+
+<CliCommand args="init" />
+
+It creates `wireframe.json` with your paths and aliases, adds the token layer to the end of your global CSS, and prints the folders where components will go.
+
+</Step>
+<Step>
+
+### Add components
+
+<CliCommand args="add hero-1" />
+
+The CLI adds what each item needs: `hero-1` also brings `button`, `badge`, `container`, `heading`, `placeholder` and the `cn()` helper. Run `add` with no names to pick from a list.
+
+</Step>
+<Step>
+
+### Use them
+
+```tsx title="app/page.tsx"
+import { Hero1 } from "@/components/blocks/hero-1";
+import { Navbar1 } from "@/components/blocks/navbar-1";
+
+export default function Page() {
+  return (
+    <>
+      <Navbar1 />
+      <Hero1 title="Your product, explained in one line" />
+    </>
+  );
+}
+```
+
+Every block shows sample content when you pass no props, so you can lay out a page before the copy is ready.
+
+</Step>
+</Steps>
+
+## Next steps
+
+- Add a shared navbar and footer, then whole pages, from codes: [Pages and presets](/docs/pages).
+- Give the components your brand: [Theming](/docs/theming).
+- Let Claude Code, Cursor or VS Code add blocks for you: [MCP server](/docs/mcp).

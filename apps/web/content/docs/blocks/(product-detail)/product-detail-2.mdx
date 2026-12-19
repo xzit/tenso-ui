@@ -1,0 +1,54 @@
+---
+title: Product detail 2
+description: "Product page with stacked images, a sticky buy panel and sections that open and close."
+full: true
+seoTitle: "Product detail 2: stacked images for Tailwind CSS"
+seoDescription: "Product page with stacked images, a sticky buy panel and sections that open and close. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="product-detail-2" height={1100} />
+
+## Installation
+
+<InstallCommand name="product-detail-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ProductDetail2 } from "@/components/blocks/product-detail-2";
+import { addToCart } from "./actions";
+
+export default function Page() {
+  return (
+    <ProductDetail2
+      name="Linen shirt"
+      price="$48.00"
+      productId="linen-shirt"
+      action={addToCart}
+      details={[
+        { title: "Details", content: "Relaxed fit, mother-of-pearl buttons." },
+        { title: "Care", content: "Machine wash cold." },
+      ]}
+    />
+  );
+}
+```
+
+The options, the quantity and the button are one form that sends `product`, each option by its `name` and `quantity` to `action`. The buy panel stays in view while the images scroll. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/product-detail-2.tsx" name="ProductDetail2Props" />
+
+### Each option
+
+<AutoTypeTable path="components/blocks/product-detail-2.tsx" name="ProductOption" />
+
+### Each detail section
+
+<AutoTypeTable path="components/blocks/product-detail-2.tsx" name="ProductDetailSection" />
+
+## Parts
+
+`product-detail` (the section) and `product-gallery` (the images).
+

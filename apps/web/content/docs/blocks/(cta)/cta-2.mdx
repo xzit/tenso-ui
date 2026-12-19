@@ -1,0 +1,37 @@
+---
+title: CTA 2
+description: "Call to action card with a heading, two buttons and an image."
+full: true
+seoTitle: "CTA 2: call to action with image for Tailwind CSS"
+seoDescription: "Call to action card with a heading, two buttons and an image. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="cta-2" height={480} />
+
+## Installation
+
+<InstallCommand name="cta-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Cta2 } from "@/components/blocks/cta-2";
+
+export default function Page() {
+  return (
+    <Cta2
+      title="Open your shop today"
+      primaryCta={{ label: "Start free", href: "/signup" }}
+      secondaryCta={{ label: "Talk to us", href: "/contact" }}
+      media={<img src="/cta.jpg" alt="" className="size-full object-cover" />}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/cta-2.tsx" name="Cta2Props" />
+

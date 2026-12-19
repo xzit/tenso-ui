@@ -1,0 +1,42 @@
+---
+title: Grid 3
+description: "Mosaic of image tiles with captions, some spanning two columns or rows."
+full: true
+seoTitle: "Grid 3: image mosaic gallery for Tailwind CSS"
+seoDescription: "Mosaic of image tiles with captions, some spanning two columns or rows. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="grid-3" height={760} />
+
+## Installation
+
+<InstallCommand name="grid-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Grid3 } from "@/components/blocks/grid-3";
+
+export default function Page() {
+  return (
+    <Grid3
+      title="Recent work"
+      tiles={[
+        { caption: "Summer menu", span: "large", image: <img src="/work/menu.jpg" alt="Summer menu" className="size-full object-cover" /> },
+        { caption: "Shop front", image: <img src="/work/front.jpg" alt="Shop front" className="size-full object-cover" /> },
+        { caption: "Packaging", span: "tall", href: "/work/packaging" },
+      ]}
+    />
+  );
+}
+```
+
+The mosaic fills its gaps on its own. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/grid-3.tsx" name="Grid3Props" />
+
+### Each tile
+
+<AutoTypeTable path="components/blocks/grid-3.tsx" name="GridTile" />

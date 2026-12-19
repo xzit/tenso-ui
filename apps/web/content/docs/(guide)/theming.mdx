@@ -1,0 +1,285 @@
+---
+title: Theming
+description: How a theme sets the colors, fonts, corners and fields, and how to change them in your CSS.
+icon: Palette
+seoTitle: "Theming Tailwind CSS with Radix Colors"
+seoDescription: "Pick a theme color, gray, fonts, radius and fields, or bring a hex brand color. How the tokens and color roles work, and how to change them in your CSS."
+---
+
+## How a theme works
+
+`tenso init` writes the token layer into your CSS: every variable the components read, with the default look. A theme is ten picks, such as the theme color, the fonts and the radius, and changes only the values those picks set.
+
+A theme's id is a short code for its picks, so it resolves offline and never changes meaning. Pick one on [/themes](/themes), which previews it on real blocks, and apply it:
+
+| Way | What it does |
+| --- | --- |
+| `tenso theme use <id>` | Writes the values into the token layer and installs the fonts. `tenso create --theme <id>` does the same for a new project. |
+| Get code → CSS variables | The same values to paste by hand: the `@import` lines at the top of your CSS, the `@layer base` block at the end. Install the fonts yourself. |
+
+What a theme writes, for light mode (`:root, .light`) and dark mode (`.dark`):
+
+- **Changes:** the gray and primary scales, fonts, corners, fields, headings and shadow.
+- **Never changes:** the destructive scale, the page color, and the field, overlay and shadow colors.
+
+`tenso theme diff <id>` shows what a theme would change, writing nothing. To build one without /themes, use [`tenso theme create`](/docs/cli#theme-create) or ask an agent through the [MCP server](/docs/mcp).
+
+## Picks
+
+| Pick | Options |
+| --- | --- |
+| Base color | Auto (default), Gray, Mauve, Slate, Sage, Olive, Sand. The gray for the background, text, borders and surfaces. Auto picks the gray Radix pairs with the theme color, and Gray when there's none. |
+| Theme color | None, a hex color, or Gold, Bronze, Brown, Yellow, Amber, Orange, Tomato, Red, Ruby, Crimson, Pink, Plum, Purple, Violet, Iris, Indigo, Blue, Cyan, Teal, Jade, Green, Grass, Lime, Mint, Sky. Sets primary. |
+| Body font | 60 Fontsource fonts: sans, display, serif and mono |
+| Heading font | The body font, or any of the 60 |
+| Radius | Medium (default), None, Small, Large, Full. See [Corners](#corners). |
+| Fields | Outline (default), Filled, Soft, Underline. See [Fields](#fields). |
+| Heading weight | Semibold (default, 600), Medium (500), Bold (700). Single-weight fonts, like Instrument Serif, keep theirs. |
+| Shadow | Card shadow: None (default), or Tailwind's `shadow-sm`, `shadow-md` and `shadow-lg` |
+| Heading tracking | Normal (default), Tight (-0.025em), Tighter (-0.05em) |
+| Heading size | Default, Compact (0.875×), Large (1.15×). Scales headings on wide screens. |
+
+A few ids to try:
+
+| Id | Theme | Picks |
+| --- | --- | --- |
+| `wFftJHnx3L` | Default | Grayscale wireframe: Gray, no theme color, Inter, Medium radius, Outline fields, Semibold headings, no shadow |
+| `vomDzs17Nn` | Slate + Blue | The default with Blue as the theme color. Auto pairs it with Slate. |
+| `oDlarCxCUjMW76is` | Style Active | Sage + Lime, Outfit with Syne headings in bold, Full radius (pill buttons) and Soft fields |
+
+<CliCommand args="theme use vomDzs17Nn" />
+
+## Fonts
+
+Fonts come from [Fontsource](https://fontsource.org), so they load the same way in every framework, with no request to Google Fonts. `theme use` installs the packages and imports them in a managed block after your leading `@import` lines:
+
+```css
+@import "tailwindcss";
+/* tenso/ui fonts */
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/manrope";
+/* end tenso/ui fonts */
+```
+
+Applying another theme replaces the block. Packages the new theme doesn't use stay installed: the command lists the imports it removed, so you can uninstall them.
+
+## Colors
+
+### Scales
+
+Colors come from [Radix Colors](https://www.radix-ui.com/colors): three 12-step scales, each for light and dark mode.
+
+| Scale | Colors |
+| --- | --- |
+| `gray` | The base color |
+| `primary` | The theme color. With none, the gray, with step 9 set to its darkest step so buttons keep full contrast |
+| `destructive` | Radix's red, whatever the theme color |
+
+Each scale has a contrast color for text on its step 9: white, or dark on bright colors such as amber and lime. The page is white in light mode and the gray's first step in dark mode.
+
+### Custom colors
+
+The theme color also takes a hex color, such as a brand color. Its scale comes from Radix's own generator, the one behind [radix-ui.com/colors/custom](https://www.radix-ui.com/colors/custom):
+
+- Step 9, the solid fill, is your color. The other steps follow the closest Radix scales.
+- Text on step 9 is white, or a dark tint of the color when white is too faint. Mid-tones, like many brand oranges and sky blues, can't give strong contrast to either.
+- The gray and the page stay as with a catalog color. Auto picks the gray of the closest catalog color.
+
+The hex goes in the id, so it still resolves offline: `NuzvXjKkYV0WQ` is the default with `#6e56cf`.
+
+<CliCommand args='theme create --color "#6e56cf"' />
+
+### Roles
+
+Components read roles, named by their job, never scale steps. Every scale has the same roles, shown here for `X`:
+
+| Role | Step | Job |
+| --- | --- | --- |
+| `X-background` | 1 (the page for gray) | Background |
+| `X-surface` | 2 | Cards and raised areas |
+| `X-muted`, `X-muted-hover`, `X-muted-active` | 3, 4, 5 | Soft fills and their states |
+| `X-border` | 6 | Lines and dividers |
+| `X-input` | a7 | Borders of fields and outline buttons |
+| `X-ring` | 8 | Focus rings |
+| `X`, `X-hover` | 9, 10 | Solid fills and their hover |
+| `X-muted-foreground` | 11 | Low-contrast text, and text on the soft fills |
+| `X-foreground` | contrast | Text on the solid fills |
+
+So `bg-primary-surface`, `text-destructive-muted-foreground` and `outline-destructive-ring` all exist. Most components use the default roles, with no scale in their name:
+
+| Role | Reads |
+| --- | --- |
+| `background`, `surface`, `muted`, `muted-hover`, `muted-active`, `border`, `input`, `muted-foreground` | The gray roles of the same name |
+| `foreground` | Gray 12, the text on the background |
+| `ring` | `primary-ring` |
+| `placeholder` | Gray a10 |
+| `overlay` | Black, see-through, behind dialogs |
+
+### How components use them
+
+| Part | Classes |
+| --- | --- |
+| Pages and sections | `bg-background`, `text-foreground` |
+| Cards | `bg-surface`, `border-border` |
+| Solid buttons, selected states | `bg-primary`, `text-primary-foreground` |
+| Secondary buttons and badges | `bg-muted`, `text-foreground` |
+| Outline and ghost buttons | `border-input`, `hover:bg-muted` |
+| Badges, icon boxes, check marks | `bg-primary-muted`, `text-primary-muted-foreground` |
+| Focus | `outline-ring` |
+| Invalid fields | `aria-invalid:[--input:--theme(--color-destructive-input)]`, `outline-destructive-ring` |
+| Error text | `text-destructive-muted-foreground` |
+| Error alerts, sale labels | `bg-destructive-muted`, `border-destructive-border`, `text-destructive-muted-foreground` |
+| Delete buttons | `bg-destructive`, `hover:bg-destructive-hover`, `text-destructive-foreground` |
+
+## Section colors
+
+Blocks use the page colors, and a few have their own: [Header 1](/docs/blocks/header-1) is a surface band and [CTA 3](/docs/blocks/cta-3) a band in the primary color. To change a block's colors, pass classes to it:
+
+```tsx title="app/page.tsx"
+import { Features1 } from "@/components/blocks/features-1";
+import { Hero1 } from "@/components/blocks/hero-1";
+import { Stats1 } from "@/components/blocks/stats-1";
+
+export default function Page() {
+  return (
+    <>
+      <Hero1 />
+      <Features1 className="bg-surface" />
+      <Stats1 className="dark" />
+    </>
+  );
+}
+```
+
+| For | Classes |
+| --- | --- |
+| A surface band | `bg-surface` |
+| A surface band with cards on the page color | `bg-background [--background:--theme(--color-gray-surface)] [--surface:--theme(--color-gray-background)]` |
+| A dark band on a light page | `dark` |
+| A light band on a dark page | `light` |
+| Another color for one role | `[--muted-foreground:--theme(--color-primary-muted-foreground)]` |
+
+Everything inside the block follows, and `dark` and `light` need no `dark:` classes.
+
+<Callout title="Rules for changing roles">
+
+- Set a role to a scale role (`gray-surface`), not a default role (`surface`): two default roles that read each other cancel out.
+- When you set `--foreground`, add `text-foreground` to the same element, since plain text inherits its color already resolved.
+- Checking the contrast is up to you.
+
+</Callout>
+
+<Tabs items={["Default", "bg-surface", "dark"]}>
+  <Tab value="Default" className="p-0">
+
+<ComponentPreview name="newsletter-3" variant="default" color="blue" height={560} />
+
+  </Tab>
+  <Tab value="bg-surface" className="p-0">
+
+<ComponentPreview name="newsletter-3" variant="surface" color="blue" height={560} />
+
+  </Tab>
+  <Tab value="dark" className="p-0">
+
+<ComponentPreview name="newsletter-3" variant="dark" color="blue" height={560} />
+
+  </Tab>
+</Tabs>
+
+### A primary band
+
+CTA 3's section sets `bg-background text-foreground` and these roles:
+
+```txt
+[--background:--theme(--color-primary)] [--foreground:--theme(--color-primary-foreground)]
+[--muted-foreground:--theme(--color-primary-foreground)] [--muted:--theme(--color-primary-hover)]
+[--muted-hover:--theme(--color-primary-hover)] [--input:--theme(--color-primary-foreground)]
+[--ring:--theme(--color-primary-foreground)]
+```
+
+Its primary button adds `bg-primary-foreground text-primary hover:bg-primary-foreground/90` to show inverted. Copy them to make any block a primary band, and keep the content short: many primary colors reach only about 3:1 with their text.
+
+## Changing a role in your CSS
+
+To change a role everywhere, set it in the base layer for the page and for `dark` and `light` sections, so your classes still win. Use `--theme()` with a scale role:
+
+```css title="app/globals.css"
+@layer base {
+  :root,
+  .light,
+  .dark {
+    --border: --theme(--color-gray-input);
+  }
+}
+```
+
+In your own CSS, read roles the same way, `border-color: --theme(--color-border)`, so they follow a section's changes too.
+
+## Fields
+
+Inputs, selects and textareas follow the Fields pick, with Radix Themes' text field colors. They don't change on hover.
+
+| Style | Looks |
+| --- | --- |
+| Outline | Border all around, filled with a see-through white (light) or black (dark) |
+| Filled | Border all around and a light gray fill |
+| Soft | Gray fill only |
+| Underline | Bottom line only, no fill and square corners |
+
+Every style keeps a 1px border, so fields are the same size in all of them.
+
+<Accordions>
+<Accordion title="Field tokens">
+
+| Token | Used for |
+| --- | --- |
+| `--field`, `--field-surface` | The two fills: a see-through gray, and the surface color |
+| `--field-fill`, `--field-fill-surface` | How much the field is filled (`bg-field`), and how much of that fill is `--field-surface` |
+| `--field-edge`, `--field-bottom` | How much of the `input` role colors the top and sides (`border-field-edge`) and the bottom (`border-b-field-bottom`) |
+| `--radius-field` | Corners of inputs, selects and textareas (`rounded-field`) |
+
+</Accordion>
+</Accordions>
+
+## Corners
+
+The Radius pick sets a factor that multiplies Tailwind's radius scale, as in [Radix Themes](https://www.radix-ui.com/themes/docs/theme/radius): Medium gives Tailwind's own values and None squares everything.
+
+| Radius | Factor | `rounded-lg` (cards) | `rounded-control` (buttons) |
+| --- | --- | --- | --- |
+| None | 0 | 0 | 0 |
+| Small | 0.75 | 6px | 4.5px |
+| Medium | 1 | 8px | 6px |
+| Large | 1.5 | 12px | 9px |
+| Full | 1.5 | 12px | Pill |
+
+To set your own, change `--radius-factor` in your CSS, for example `--radius-factor: 1.25;`.
+
+- Badges sit one step under buttons, as in Radix Themes.
+- Textareas never go past `rounded-md`, so a tall box doesn't turn into a pill.
+- Avatars, dots and switches use `rounded-full`, which never follows the theme.
+
+<Accordions>
+<Accordion title="Corner tokens">
+
+| Token | Class | Used by | Value |
+| --- | --- | --- | --- |
+| `--radius-factor` | `rounded-xs` to `rounded-4xl` | Cards, dialogs, images | Tailwind's step times the factor |
+| `--radius-full` | | | `9999px` with Full, `0px` otherwise |
+| `--radius-control` | `rounded-control` | Buttons, toggle groups | The larger of `rounded-md` and `--radius-full` |
+| `--radius-field` | `rounded-field` | Inputs, selects, textareas | `--radius-control`, or 0 with Underline fields |
+
+</Accordion>
+</Accordions>
+
+## Lines, shadows and type
+
+| Token | Used for |
+| --- | --- |
+| `--border-width` | Width of every default line (`border`, `divide-y`…), 1px. Not a pick: set it in your CSS. Fields and outline buttons use `--border-width-control`, never under 1px. |
+| `--surface-shadow`, `--shadow-color` | Shadow of cards and panels (`shadow-(--surface-shadow)`), tinted with the gray |
+| `--font-heading`, `--font-body`, `--font-mono` | Headings, body text and code |
+| `--heading-weight`, `--heading-tracking` | Weight and letter spacing of headings |
+| `--text-display`, `--text-title`, `--text-subtitle` | Page titles (36–56px), section titles (30–36px) and smaller headings (24–30px), growing with the screen |
+| `--heading-scale` | How far headings grow on wide screens, from the Heading size pick |

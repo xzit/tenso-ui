@@ -1,0 +1,44 @@
+---
+title: Blog list 1
+description: "Grid of blog post cards with image, category, title, excerpt and date."
+full: true
+seoTitle: "Blog list 1: blog post card grid for Tailwind CSS"
+seoDescription: "Grid of blog post cards with image, category, title, excerpt and date. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="blog-list-1" height={800} />
+
+## Installation
+
+<InstallCommand name="blog-list-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { BlogList1 } from "@/components/blocks/blog-list-1";
+
+export default function Page() {
+  return (
+    <BlogList1
+      posts={[
+        {
+          title: "How we opened our second store",
+          excerpt: "What changed in our first year selling online.",
+          href: "/blog/second-store",
+        },
+      ]}
+      viewAll={{ label: "All posts", href: "/blog" }}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/blog-list-1.tsx" name="BlogList1Props" />
+
+### Each post
+
+<AutoTypeTable path="components/blocks/blog-list-1.tsx" name="BlogPostSummary" />

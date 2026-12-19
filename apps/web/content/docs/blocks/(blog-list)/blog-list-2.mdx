@@ -1,0 +1,47 @@
+---
+title: Blog list 2
+description: "One featured post with a large image next to a list of recent posts."
+full: true
+seoTitle: "Blog list 2: featured post list for Tailwind CSS"
+seoDescription: "One featured post with a large image next to a list of recent posts. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="blog-list-2" height={760} />
+
+## Installation
+
+<InstallCommand name="blog-list-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { BlogList2 } from "@/components/blocks/blog-list-2";
+
+export default function Page() {
+  return (
+    <BlogList2
+      posts={[
+        {
+          title: "How we opened our second store",
+          excerpt: "What we learned in our first year.",
+          href: "/blog/second-store",
+          category: "Stories",
+          date: "Jan 15, 2027",
+          image: <img src="/blog/store.jpg" alt="" className="size-full object-cover" />,
+        },
+        { title: "Five tips for product photos", href: "/blog/photos", date: "Jan 8, 2027" },
+      ]}
+    />
+  );
+}
+```
+
+The first post is featured large, with the rest listed beside it. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/blog-list-2.tsx" name="BlogList2Props" />
+
+### Each post
+
+<AutoTypeTable path="components/blocks/blog-list-2.tsx" name="BlogPostSummary" />

@@ -1,0 +1,30 @@
+---
+title: Contact 1
+description: "Contact form with name, email and message."
+full: true
+seoTitle: "Contact 1: contact form section for Tailwind CSS"
+seoDescription: "Contact form with name, email and message. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="contact-1" height={640} />
+
+## Installation
+
+<InstallCommand name="contact-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Contact1 } from "@/components/blocks/contact-1";
+
+export default function Page() {
+  return <Contact1 action="/api/contact" />;
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/contact-1.tsx" name="Contact1Props" />
+

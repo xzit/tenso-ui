@@ -1,0 +1,49 @@
+---
+title: Toggle Group
+description: "A row of buttons where one is selected, built on native radio inputs."
+seoTitle: "Tailwind CSS toggle group component"
+seoDescription: "A row of buttons where one is selected, built on native radio inputs. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="toggle-group" height={200} />
+
+## Installation
+
+<InstallCommand name="toggle-group" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+export default function Page() {
+  return (
+    <form>
+      <fieldset>
+        <legend className="mb-3 text-sm font-medium">Size</legend>
+        <ToggleGroup name="size" defaultValue="M">
+          <ToggleGroupItem value="S">S</ToggleGroupItem>
+          <ToggleGroupItem value="M">M</ToggleGroupItem>
+          <ToggleGroupItem value="L">L</ToggleGroupItem>
+        </ToggleGroup>
+      </fieldset>
+    </form>
+  );
+}
+```
+
+Each item is a real `<input type="radio">`, so the choice is sent with the form, and arrow keys move between items. Name the group with a `<fieldset>` and `<legend>`, or pass `aria-label` and `role="radiogroup"`.
+
+## Props
+
+`ToggleGroup` takes these, plus every prop of `<div>`:
+
+<AutoTypeTable path="components/ui/toggle-group.tsx" name="ToggleGroupOwnProps" />
+
+`ToggleGroupItem` takes these, plus every prop of `<label>`:
+
+<AutoTypeTable path="components/ui/toggle-group.tsx" name="ToggleGroupItemOwnProps" />
+
+## Parts
+
+`toggle-group`, `toggle-group-item` (the button, a `<label>`), `toggle-group-input` (its hidden radio).

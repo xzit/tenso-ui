@@ -1,0 +1,54 @@
+---
+title: Blog post 3
+description: "Article with a sticky sidebar for the author, date, reading time and share links."
+full: true
+seoTitle: "Blog post 3: post with sidebar for Tailwind CSS"
+seoDescription: "Article with a sticky sidebar for the author, date, reading time and share links. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="blog-post-3" height={1400} />
+
+## Installation
+
+<InstallCommand name="blog-post-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { BlogPost3 } from "@/components/blocks/blog-post-3";
+import Content from "./post.mdx";
+
+export default function Page() {
+  return (
+    <BlogPost3
+      title="How we opened our second store"
+      author={{ name: "Ana López", role: "Founder", image: "/team/ana.jpg" }}
+      date="Jan 15, 2027"
+      share={[
+        { label: "Share on X", href: "https://x.com/intent/post?url=https://example.com/blog/second-store" },
+      ]}
+    >
+      <Content />
+    </BlogPost3>
+  );
+}
+```
+
+The body in `children` is styled through the `prose` part, with no typography plugin. On wide screens the sidebar stays in view while the article scrolls. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/blog-post-3.tsx" name="BlogPost3Props" />
+
+### Author
+
+<AutoTypeTable path="components/blocks/blog-post-3.tsx" name="PostAuthor" />
+
+### Each share link
+
+<AutoTypeTable path="components/blocks/blog-post-3.tsx" name="ShareLink" />
+
+## Parts
+
+`blog-post` (the section) and `prose` (the article body).
+

@@ -1,0 +1,34 @@
+---
+title: Not found 3
+description: "404 page with the message and buttons next to an image."
+full: true
+seoTitle: "Not found 3: 404 page with image for Tailwind CSS"
+seoDescription: "404 page with the message and buttons next to an image. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="not-found-3" height={640} />
+
+## Installation
+
+<InstallCommand name="not-found-3" />
+
+## Usage
+
+```tsx title="app/not-found.tsx"
+import { NotFound3 } from "@/components/blocks/not-found-3";
+
+export default function NotFound() {
+  return (
+    <NotFound3
+      media={<img src="/lost.svg" alt="" className="w-full" />}
+    />
+  );
+}
+```
+
+In Next.js, return it from `app/not-found.tsx`, so your layout keeps the navbar and footer around it. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/not-found-3.tsx" name="NotFound3Props" />
+

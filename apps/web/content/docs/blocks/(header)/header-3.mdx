@@ -1,0 +1,36 @@
+---
+title: Header 3
+description: "Page heading with a tagline and description next to an image."
+full: true
+seoTitle: "Header 3 with image for Tailwind CSS"
+seoDescription: "Page heading with a tagline and description next to an image. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="header-3" height={520} />
+
+## Installation
+
+<InstallCommand name="header-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Header3 } from "@/components/blocks/header-3";
+
+export default function Page() {
+  return (
+    <Header3
+      eyebrow="Our story"
+      title="Made by hand since 2014"
+      media={<img src="/workshop.jpg" alt="Our workshop" className="aspect-[4/3] w-full rounded-lg object-cover" />}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/header-3.tsx" name="Header3Props" />
+

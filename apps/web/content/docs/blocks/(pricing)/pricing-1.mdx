@@ -1,0 +1,48 @@
+---
+title: Pricing 1
+description: "Three plan cards with price, feature list and a highlighted plan."
+full: true
+seoTitle: "Pricing 1: pricing table for Tailwind CSS"
+seoDescription: "Three plan cards with price, feature list and a highlighted plan. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="pricing-1" height={820} />
+
+## Installation
+
+<InstallCommand name="pricing-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Pricing1 } from "@/components/blocks/pricing-1";
+
+export default function Page() {
+  return (
+    <Pricing1
+      plans={[
+        { name: "Starter", price: "$0", period: "/mo", features: ["1 store"], cta: { label: "Start free", href: "/signup" } },
+        {
+          name: "Pro",
+          price: "$29",
+          period: "/mo",
+          features: ["3 stores", "Custom domain"],
+          cta: { label: "Go Pro", href: "/signup?plan=pro" },
+          featured: true,
+          badge: "Most popular",
+        },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/pricing-1.tsx" name="Pricing1Props" />
+
+### Each plan
+
+<AutoTypeTable path="components/blocks/pricing-1.tsx" name="PricingPlan" />

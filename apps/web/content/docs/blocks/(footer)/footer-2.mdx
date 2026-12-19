@@ -1,0 +1,44 @@
+---
+title: Footer 2
+description: "Compact footer with logo, one row of links, social links and a legal row."
+full: true
+seoTitle: "Footer 2: compact footer for Tailwind CSS"
+seoDescription: "Compact footer with logo, one row of links, social links and a legal row. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="footer-2" height={320} />
+
+## Installation
+
+<InstallCommand name="footer-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Footer2 } from "@/components/blocks/footer-2";
+import { InstagramIcon } from "./icons";
+
+export default function Page() {
+  return (
+    <Footer2
+      links={[
+        { label: "About", href: "/about" },
+        { label: "Blog", href: "/blog" },
+      ]}
+      social={[
+        { label: "Instagram", href: "https://instagram.com/yourshop", icon: <InstagramIcon className="size-5" /> },
+      ]}
+    />
+  );
+}
+```
+
+Until you pass an `icon`, each social link shows a dashed circle. Use an inline SVG that draws with `currentColor`, such as one from [Simple Icons](https://simpleicons.org), so it takes the link's color on hover. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/footer-2.tsx" name="Footer2Props" />
+
+### Each social link
+
+<AutoTypeTable path="components/blocks/footer-2.tsx" name="SocialLink" />

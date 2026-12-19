@@ -1,0 +1,42 @@
+---
+title: Stats 1
+description: "Heading over four large numbers with labels and short descriptions."
+full: true
+seoTitle: "Stats 1: stats section for Tailwind CSS"
+seoDescription: "Heading over four large numbers with labels and short descriptions. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="stats-1" height={560} />
+
+## Installation
+
+<InstallCommand name="stats-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Stats1 } from "@/components/blocks/stats-1";
+
+export default function Page() {
+  return (
+    <Stats1
+      title="Built for growing stores"
+      stats={[
+        { value: "2,000+", label: "Stores" },
+        { value: "98%", label: "Uptime" },
+        { value: "24/7", label: "Support" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/stats-1.tsx" name="Stats1Props" />
+
+### Each stat
+
+<AutoTypeTable path="components/blocks/stats-1.tsx" name="Stat" />

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "../../../../../styles/tokens.css";
+
+@source "../../../../../packages/registry/src";
+@source "../../previews";
+
+/* Hidden until the theme from the URL hash is ready (see components/preview/theme-bridge.tsx). */
+html[data-theme-pending] body {
+  visibility: hidden;
+}
+
+/* With `?center` the content sits in the middle of a frame taller than itself (docs Preview tab). */
+html[data-preview-center] [data-preview-root] {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* A navbar stays at the top of a centered frame, where it sits on a real page. */
+html[data-preview-center] [data-preview-root]:has([data-slot="navbar"]) {
+  justify-content: flex-start;
+}

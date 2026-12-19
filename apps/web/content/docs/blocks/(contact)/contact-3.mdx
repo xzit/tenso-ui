@@ -1,0 +1,41 @@
+---
+title: Contact 3
+description: "Cards for each way to get in touch, with an icon and a link, above a wide image."
+full: true
+seoTitle: "Contact 3: contact channel cards for Tailwind CSS"
+seoDescription: "Cards for each way to get in touch, with an icon and a link, above a wide image. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="contact-3" height={760} />
+
+## Installation
+
+<InstallCommand name="contact-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Contact3 } from "@/components/blocks/contact-3";
+
+export default function Page() {
+  return (
+    <Contact3
+      channels={[
+        { title: "Sales", description: "Talk about plans for your team.", link: { label: "sales@example.com", href: "mailto:sales@example.com" } },
+        { title: "Support", link: { label: "Open the help center", href: "/help" } },
+      ]}
+      media={<img src="/map.png" alt="" className="aspect-21/9 w-full rounded-lg object-cover" />}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/contact-3.tsx" name="Contact3Props" />
+
+### Each channel
+
+<AutoTypeTable path="components/blocks/contact-3.tsx" name="ContactChannel" />

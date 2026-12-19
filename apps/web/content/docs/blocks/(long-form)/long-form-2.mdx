@@ -1,0 +1,47 @@
+---
+title: Long-form 2
+description: "Long-form page with a sticky index of its sections in a sidebar."
+full: true
+seoTitle: "Long-form 2: indexed legal page for Tailwind CSS"
+seoDescription: "Long-form page with a sticky index of its sections in a sidebar. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="long-form-2" height={1100} />
+
+## Installation
+
+<InstallCommand name="long-form-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { LongForm2 } from "@/components/blocks/long-form-2";
+
+export default function Page() {
+  return (
+    <LongForm2
+      title="Terms of service"
+      updated="Last updated: March 2, 2027"
+      sections={[
+        { title: "Using our service", content: <p>Your terms go here.</p> },
+        { title: "Payments", content: <p>Your terms go here.</p> },
+      ]}
+    />
+  );
+}
+```
+
+Each section gets an anchor from its title, such as `#your-rights`. The sidebar lists every section and stays in view while reading. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/long-form-2.tsx" name="LongForm2Props" />
+
+### Each section
+
+<AutoTypeTable path="components/blocks/long-form-2.tsx" name="LongFormSection" />
+
+## Parts
+
+`long-form` (the section) and `long-form-index` (the table of contents, sticky on wide screens).
+

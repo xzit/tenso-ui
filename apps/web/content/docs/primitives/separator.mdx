@@ -1,0 +1,37 @@
+---
+title: Separator
+description: "Horizontal or vertical divider line."
+seoTitle: "Tailwind CSS separator component"
+seoDescription: "Horizontal or vertical divider line. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="separator" height={160} />
+
+## Installation
+
+<InstallCommand name="separator" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Separator } from "@/components/ui/separator";
+
+export default function Page() {
+  return (
+    <>
+      <Separator />
+      <Separator orientation="vertical" />
+    </>
+  );
+}
+```
+
+## Props
+
+<AutoTypeTable path="components/ui/separator.tsx" name="SeparatorOwnProps" />
+
+It also takes every prop of `<div>`.
+
+## Parts
+
+`separator` with `data-orientation`.

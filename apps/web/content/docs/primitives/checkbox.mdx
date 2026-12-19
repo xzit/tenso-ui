@@ -1,0 +1,39 @@
+---
+title: Checkbox
+description: "Native checkbox with a themed box and check mark."
+seoTitle: "Tailwind CSS checkbox component"
+seoDescription: "Native checkbox with a themed box and check mark. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="checkbox" height={160} />
+
+## Installation
+
+<InstallCommand name="checkbox" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Checkbox } from "@/components/ui/checkbox";
+
+export default function Page() {
+  return (
+    <label className="flex items-center gap-3 text-sm">
+      <Checkbox name="newsletter" defaultChecked />
+      Send me product news
+    </label>
+  );
+}
+```
+
+A real `<input type="checkbox">`, so it works in any form without JavaScript. `className` goes to the wrapper `<span>`; every other prop goes to the input.
+
+## Props
+
+<AutoTypeTable path="components/ui/checkbox.tsx" name="CheckboxOwnProps" />
+
+It also takes every prop of `<input>` except `type`.
+
+## Parts
+
+`checkbox` (the wrapper), `checkbox-input`, `checkbox-indicator`.

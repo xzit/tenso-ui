@@ -1,0 +1,38 @@
+---
+title: Testimonials 2
+description: "One large centered quote with a company logo, avatar, name and role."
+full: true
+seoTitle: "Testimonials 2: one big quote for Tailwind CSS"
+seoDescription: "One large centered quote with a company logo, avatar, name and role. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="testimonials-2" height={520} />
+
+## Installation
+
+<InstallCommand name="testimonials-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Testimonials2 } from "@/components/blocks/testimonials-2";
+
+export default function Page() {
+  return (
+    <Testimonials2
+      logo={<img src="/logos/acme.svg" alt="Acme" className="h-8" />}
+      quote="We doubled our online sales in three months."
+      name="Ana López"
+      role="Founder, Acme"
+      image="/team/ana.jpg"
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/testimonials-2.tsx" name="Testimonials2Props" />
+

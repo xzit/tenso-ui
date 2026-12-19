@@ -1,0 +1,55 @@
+---
+title: Tabs
+description: "Tabbed panels with pills or underline triggers and arrow key navigation."
+seoTitle: "Tailwind CSS tabs component"
+seoDescription: "Tabbed panels with pills or underline triggers and arrow key navigation. A free Tailwind CSS component you add with one command."
+---
+
+<ComponentPreview name="tabs" height={240} />
+
+## Installation
+
+<InstallCommand name="tabs" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+export default function Page() {
+  return (
+    <Tabs defaultValue="details">
+      <TabsList variant="underline">
+        <TabsTrigger value="details">Details</TabsTrigger>
+        <TabsTrigger value="shipping">Shipping</TabsTrigger>
+      </TabsList>
+      <TabsContent value="details">Details of the product.</TabsContent>
+      <TabsContent value="shipping">How and when it ships.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+Each `TabsTrigger` opens the `TabsContent` with the same `value`, and arrow keys move between the triggers. Pass `value` and `onValueChange` to control the open tab yourself.
+
+## Props
+
+`Tabs` takes these, plus every prop of `<div>`:
+
+<AutoTypeTable path="components/ui/tabs.tsx" name="TabsOwnProps" />
+
+`TabsList` takes these, plus every prop of `<div>`:
+
+<AutoTypeTable path="components/ui/tabs.tsx" name="TabsListStyleProps" />
+
+`TabsTrigger` takes these, plus every prop of `<button>`:
+
+<AutoTypeTable path="components/ui/tabs.tsx" name="TabsTriggerOwnProps" />
+
+`TabsContent` takes these, plus every prop of `<div>`:
+
+<AutoTypeTable path="components/ui/tabs.tsx" name="TabsContentOwnProps" />
+
+## Parts
+
+`tabs`, `tabs-list` (with `data-variant`), `tabs-trigger` and `tabs-content` (with `data-state="active"` or `"inactive"`).

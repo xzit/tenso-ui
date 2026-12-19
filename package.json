@@ -1,0 +1,25 @@
+{
+  "name": "tenso-ui-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter @tenso-ui/core build && pnpm --filter @tenso-ui/registry build && pnpm --filter tenso-ui build",
+    "build:registry": "pnpm --filter @tenso-ui/registry build",
+    "tokens": "pnpm --filter @tenso-ui/core tokens",
+    "palette": "pnpm --filter @tenso-ui/core palette",
+    "typecheck": "pnpm --filter @tenso-ui/core build && pnpm -r typecheck",
+    "test": "pnpm build && pnpm -r test",
+    "dev": "pnpm build && pnpm --filter web dev",
+    "build:web": "pnpm build && pnpm --filter web build",
+    "previews": "pnpm build:web && pnpm --filter web previews",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621"
+}

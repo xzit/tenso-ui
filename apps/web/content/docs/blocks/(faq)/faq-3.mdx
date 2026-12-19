@@ -1,0 +1,40 @@
+---
+title: FAQ 3
+description: "Questions in an accordion, each in its own card."
+full: true
+seoTitle: "FAQ 3: FAQ with question cards for Tailwind CSS"
+seoDescription: "Questions in an accordion, each in its own card. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="faq-3" height={720} />
+
+## Installation
+
+<InstallCommand name="faq-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Faq3 } from "@/components/blocks/faq-3";
+
+export default function Page() {
+  return (
+    <Faq3
+      items={[
+        { question: "Do I need an account?", answer: "No." },
+        { question: "Can I cancel anytime?", answer: "Yes." },
+      ]}
+    />
+  );
+}
+```
+
+Built on the [Accordion](/docs/primitives/accordion) primitive, so it works without JavaScript. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/faq-3.tsx" name="Faq3Props" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/faq-3.tsx" name="FaqItem" />

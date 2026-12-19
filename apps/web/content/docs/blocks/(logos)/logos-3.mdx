@@ -1,0 +1,42 @@
+---
+title: Logos 3
+description: "Heading and text on one side, a grid of logos on the other."
+full: true
+seoTitle: "Logos 3: logos with heading for Tailwind CSS"
+seoDescription: "Heading and text on one side, a grid of logos on the other. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="logos-3" height={360} />
+
+## Installation
+
+<InstallCommand name="logos-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Logos3 } from "@/components/blocks/logos-3";
+
+export default function Page() {
+  return (
+    <Logos3
+      title="Loved by small brands"
+      description="Over 500 shops sell with us."
+      logos={[
+        { name: "Acme", logo: <img src="/logos/acme.svg" alt="Acme" className="h-8" /> },
+        { name: "Globex", logo: <img src="/logos/globex.svg" alt="Globex" className="h-8" /> },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/logos-3.tsx" name="Logos3Props" />
+
+### Each logo
+
+<AutoTypeTable path="components/blocks/logos-3.tsx" name="Logo" />

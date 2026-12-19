@@ -1,0 +1,41 @@
+---
+title: Grid 2
+description: "Heading on one side and compact rows with an avatar, a name and a role."
+full: true
+seoTitle: "Grid 2: team list with avatars for Tailwind CSS"
+seoDescription: "Heading on one side and compact rows with an avatar, a name and a role. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="grid-2" height={560} />
+
+## Installation
+
+<InstallCommand name="grid-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Grid2 } from "@/components/blocks/grid-2";
+
+export default function Page() {
+  return (
+    <Grid2
+      title="Our instructors"
+      entries={[
+        { title: "Ana López", subtitle: "Pottery", image: "/team/ana.jpg" },
+        { title: "Luis García", subtitle: "Painting", initials: "LG" },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/grid-2.tsx" name="Grid2Props" />
+
+### Each entry
+
+<AutoTypeTable path="components/blocks/grid-2.tsx" name="GridEntry" />

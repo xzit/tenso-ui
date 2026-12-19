@@ -1,0 +1,36 @@
+---
+title: Label
+description: "Form label."
+seoTitle: "Tailwind CSS label component"
+seoDescription: "Form label. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="label" height={180} />
+
+## Installation
+
+<InstallCommand name="label" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export default function Page() {
+  return (
+    <>
+      <Label htmlFor="email">Email</Label>
+      <Input id="email" type="email" />
+    </>
+  );
+}
+```
+
+## Props
+
+`Label` takes every prop of `<label>`.
+
+## Parts
+
+`label`.

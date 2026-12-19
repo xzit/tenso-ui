@@ -1,0 +1,37 @@
+---
+title: Newsletter 1
+description: "Band with text on one side and an email signup form on the other."
+full: true
+seoTitle: "Newsletter 1: signup band for Tailwind CSS"
+seoDescription: "Band with text on one side and an email signup form on the other. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="newsletter-1" height={280} />
+
+## Installation
+
+<InstallCommand name="newsletter-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Newsletter1 } from "@/components/blocks/newsletter-1";
+import { subscribe } from "./actions";
+
+export default function Page() {
+  return (
+    <Newsletter1
+      title="Get our weekly notes"
+      description="One email every Friday."
+      action={subscribe}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/newsletter-1.tsx" name="Newsletter1Props" />
+

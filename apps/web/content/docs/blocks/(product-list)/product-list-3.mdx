@@ -1,0 +1,44 @@
+---
+title: Product list 3
+description: "Row of featured product cards you swipe on phones, a grid of four on wide screens."
+full: true
+seoTitle: "Product list 3: product row for Tailwind CSS"
+seoDescription: "Row of featured product cards you swipe on phones, a grid of four on wide screens. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="product-list-3" height={640} />
+
+## Installation
+
+<InstallCommand name="product-list-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ProductList3 } from "@/components/blocks/product-list-3";
+
+const featured = [
+  { name: "Linen shirt", href: "/shop/linen-shirt", price: "$48.00" },
+  { name: "Canvas tote", href: "/shop/canvas-tote", price: "$24.00", badge: "New" },
+];
+
+export default function Page() {
+  return (
+    <ProductList3
+      title="New this week"
+      products={featured}
+      viewAll={{ label: "Shop new arrivals", href: "/shop/new" }}
+    />
+  );
+}
+```
+
+For the home page, or under a product as related items. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/product-list-3.tsx" name="ProductList3Props" />
+
+### Each product
+
+<AutoTypeTable path="components/blocks/product-list-3.tsx" name="ProductSummary" />

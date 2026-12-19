@@ -1,0 +1,44 @@
+---
+title: Icon Box
+description: "Box around an icon in the theme color, with soft, solid, outline and ghost looks."
+seoTitle: "Tailwind CSS icon box component"
+seoDescription: "Box around an icon in the theme color. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="icon-box" height={140} />
+
+## Installation
+
+<InstallCommand name="icon-box" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { IconBox } from "@/components/ui/icon-box";
+import { Sparkles } from "lucide-react";
+
+export default function Page() {
+  return (
+    <>
+      <IconBox>
+        <Sparkles />
+      </IconBox>
+      <IconBox className="bg-rose-100 text-rose-700">
+        <Sparkles />
+      </IconBox>
+    </>
+  );
+}
+```
+
+The icon takes the box's text color through `currentColor` and scales with `size`. To give one box its own color, pass Tailwind classes in `className`.
+
+## Props
+
+<AutoTypeTable path="components/ui/icon-box.tsx" name="IconBoxStyleProps" />
+
+It also takes every prop of `<span>`.
+
+## Parts
+
+`icon-box` with `data-variant` and `data-size`.

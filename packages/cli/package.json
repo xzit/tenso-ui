@@ -1,0 +1,65 @@
+{
+  "name": "tenso-ui",
+  "version": "0.1.0",
+  "description": "Copy wireframe primitives and website blocks into your project. Own the code, theme it with tokens.",
+  "type": "module",
+  "bin": {
+    "tenso": "./dist/index.js",
+    "tenso-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "cli",
+    "components",
+    "react",
+    "tailwind",
+    "wireframe",
+    "blocks",
+    "registry"
+  ],
+  "homepage": "https://ui.tenso.co",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xzit/tenso-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/xzit/tenso-ui/issues"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "prepublishOnly": "pnpm --dir ../.. build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "bezier-easing": "2.1.0",
+    "colorjs.io": "0.5.2",
+    "commander": "^15.1.0",
+    "picocolors": "^1.1.1",
+    "prompts": "^2.4.2",
+    "sqids": "0.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@tenso-ui/core": "workspace:*",
+    "@types/node": "^22.20.8",
+    "@types/prompts": "^2.4.9",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

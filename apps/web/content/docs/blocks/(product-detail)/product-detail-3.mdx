@@ -1,0 +1,54 @@
+---
+title: Product detail 3
+description: "Compact product page with one image, a buy panel and tabs for details."
+full: true
+seoTitle: "Product detail 3 with tabs for Tailwind CSS"
+seoDescription: "Compact product page with one image, a buy panel and tabs for details. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="product-detail-3" height={900} />
+
+## Installation
+
+<InstallCommand name="product-detail-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ProductDetail3 } from "@/components/blocks/product-detail-3";
+import { addToCart } from "./actions";
+
+export default function Page() {
+  return (
+    <ProductDetail3
+      name="Linen shirt"
+      price="$48.00"
+      productId="linen-shirt"
+      action={addToCart}
+      details={[
+        { title: "Details", content: "Relaxed fit, mother-of-pearl buttons." },
+        { title: "Shipping", content: "Ships in 2 business days." },
+      ]}
+    />
+  );
+}
+```
+
+The options, the quantity and the button are one form that sends `product`, each option by its `name` and `quantity` to `action`. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/product-detail-3.tsx" name="ProductDetail3Props" />
+
+### Each option
+
+<AutoTypeTable path="components/blocks/product-detail-3.tsx" name="ProductOption" />
+
+### Each tab
+
+<AutoTypeTable path="components/blocks/product-detail-3.tsx" name="ProductDetailSection" />
+
+## Parts
+
+`product-detail` (the section) and `product-gallery` (the images).
+

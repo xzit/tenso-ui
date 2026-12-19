@@ -1,0 +1,41 @@
+---
+title: Not found 2
+description: "404 page with a search form and a list of helpful links."
+full: true
+seoTitle: "Not found 2: 404 with search for Tailwind CSS"
+seoDescription: "404 page with a search form and a list of helpful links. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="not-found-2" height={760} />
+
+## Installation
+
+<InstallCommand name="not-found-2" />
+
+## Usage
+
+```tsx title="app/not-found.tsx"
+import { NotFound2 } from "@/components/blocks/not-found-2";
+
+export default function NotFound() {
+  return (
+    <NotFound2
+      searchAction="/search"
+      links={[
+        { label: "Shop", description: "Browse every product.", href: "/shop" },
+        { label: "Help", href: "/help" },
+      ]}
+    />
+  );
+}
+```
+
+In Next.js, return it from `app/not-found.tsx`, so your layout keeps the navbar and footer around it. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/not-found-2.tsx" name="NotFound2Props" />
+
+### Each link
+
+<AutoTypeTable path="components/blocks/not-found-2.tsx" name="HelpfulLink" />

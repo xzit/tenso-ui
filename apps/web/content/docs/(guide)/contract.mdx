@@ -1,0 +1,72 @@
+---
+title: Contract
+description: What tenso/ui promises to keep stable across versions, so your styles and code keep working.
+icon: ScrollText
+seoTitle: "Component contract: data-slot and tokens"
+seoDescription: "What tenso/ui keeps stable between versions: component names, data-slot parts and token names, so your styles keep working when you update a block."
+---
+
+## What the contract is
+
+`tenso add` copies a component's source into your project, so the code is yours. The contract is the short list of things tenso/ui keeps stable between versions, like the public API of a package. Whatever you build on them keeps working when you overwrite a component ([`add --overwrite`](/docs/cli#add)), change the theme or switch blocks.
+
+| Stable | Not stable |
+| --- | --- |
+| Component names | The markup inside a component |
+| `data-slot` parts and their data attributes | Class lists and spacing |
+| Token and color role names | Internal helpers, scale steps |
+
+If you changed something that isn't stable, `tenso diff` shows it before you overwrite the file.
+
+## Names
+
+Primitives use plain names (`Button`, `Card`, `Accordion`). Blocks use a name and a number (`Hero1`, `Navbar1`), so new layouts can sit next to existing ones.
+
+## data-slot parts
+
+Every rendered part has a `data-slot` attribute. Target parts with it, never with class names.
+
+| Part | Name | Example |
+| --- | --- | --- |
+| A primitive's root | Its name | `card`, `button` |
+| A part inside a primitive | `<name>-<part>` | `card-title`, `accordion-trigger` |
+| A block's root | Its category | `hero`, `pricing` |
+| A part a block adds | What it is | `hero-background`, `product-gallery` |
+| Variants and states | Data attributes | `data-variant="outline"`, `data-size="sm"`, `data-featured` |
+
+Each primitive and block lists its parts on its page. Blocks reuse the parts of the primitives inside them, so a pricing plan is a `card`.
+
+```css title="app/globals.css"
+@import "tailwindcss";
+
+/* tenso/ui — token layer (added by tenso init) … */
+
+[data-slot="card-title"] {
+  letter-spacing: -0.01em;
+}
+
+[data-slot="button"][data-variant="outline"] {
+  border-width: 2px;
+}
+```
+
+## Styling with className
+
+Every block and primitive takes `className`, merged last, so your classes win: `static` stops a navbar from sticking, `bg-background/90 backdrop-blur` makes it see-through, `py-32` gives a hero more room.
+
+```tsx
+<Navbar1 className="bg-background/90 backdrop-blur" />
+```
+
+Edges and sticky navbars:
+
+- Only navbars and page headers (bottom) and footers (top) draw a line at their edge, so blocks never stack lines. Add one with `border-y`, `border-t` or `border-b`.
+- A navbar sticks only as a direct child of the page or layout. Pass classes to the navbar itself, or give a wrapper `className="contents"`.
+
+## Tokens
+
+Components use only token classes (`bg-surface`, `text-muted-foreground`, `rounded-control`) and token variables (`shadow-(--surface-shadow)`), so every look is set from your CSS.
+
+Every color role and token named in [Theming](/docs/theming) is part of the contract: the [roles](/docs/theming#roles) of each scale and the default roles, and the tokens for [fields](/docs/theming#fields), [corners](/docs/theming#corners) and [lines, shadows and type](/docs/theming#lines-shadows-and-type). Their values come from the theme.
+
+Scale steps are not part of the contract, so name a role: `text-destructive`, not `text-red-500`. To recolor a block or a section, see [Section colors](/docs/theming#section-colors).

@@ -1,0 +1,37 @@
+---
+title: Badge
+description: "Small status or category label."
+seoTitle: "Tailwind CSS badge component"
+seoDescription: "Small status or category label. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="badge" height={120} />
+
+## Installation
+
+<InstallCommand name="badge" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Badge } from "@/components/ui/badge";
+
+export default function Page() {
+  return (
+    <>
+      <Badge>Category</Badge>
+      <Badge variant="outline">New</Badge>
+    </>
+  );
+}
+```
+
+## Props
+
+<AutoTypeTable path="components/ui/badge.tsx" name="BadgeStyleProps" />
+
+It also takes every prop of `<span>`.
+
+## Parts
+
+`badge` with `data-variant`.

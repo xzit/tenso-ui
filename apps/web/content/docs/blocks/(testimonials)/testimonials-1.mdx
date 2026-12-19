@@ -1,0 +1,45 @@
+---
+title: Testimonials 1
+description: "Three quote cards with star rating, avatar, name and role."
+full: true
+seoTitle: "Testimonials 1: quote cards for Tailwind CSS"
+seoDescription: "Three quote cards with star rating, avatar, name and role. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="testimonials-1" height={620} />
+
+## Installation
+
+<InstallCommand name="testimonials-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Testimonials1 } from "@/components/blocks/testimonials-1";
+
+export default function Page() {
+  return (
+    <Testimonials1
+      testimonials={[
+        {
+          quote: "We had our store online in a weekend.",
+          name: "Ana López",
+          role: "Owner, Café Luna",
+          rating: 5,
+          avatar: <img src="/ana.jpg" alt="" className="size-10 rounded-full" />,
+        },
+      ]}
+    />
+  );
+}
+```
+
+To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/testimonials-1.tsx" name="Testimonials1Props" />
+
+### Each quote
+
+<AutoTypeTable path="components/blocks/testimonials-1.tsx" name="Testimonial" />

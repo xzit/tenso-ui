@@ -1,0 +1,46 @@
+---
+title: Dialog
+description: "Modal and side sheet built on native <dialog>."
+seoTitle: "Tailwind CSS dialog and modal component"
+seoDescription: "Modal and side sheet built on native <dialog>. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="dialog" height={280} />
+
+## Installation
+
+<InstallCommand name="dialog" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+"use client";
+
+import { buttonClass } from "@/components/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+export default function Page() {
+  return (
+    <Dialog>
+      <DialogTrigger className={buttonClass({ variant: "outline" })}>Open</DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Title</DialogTitle>
+        <DialogDescription>Description</DialogDescription>
+        <DialogClose className={buttonClass()}>Close</DialogClose>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+Built on the native `<dialog>`: focus stays inside, and Escape, a click on the backdrop or a link inside closes it.
+
+## Props
+
+`DialogContent` takes these, plus every prop of `<dialog>`:
+
+<AutoTypeTable path="components/ui/dialog.tsx" name="DialogContentStyleProps" />
+
+## Parts
+
+`dialog-trigger`, `dialog-content` (with `data-side`), `dialog-title`, `dialog-description`, `dialog-close`.
