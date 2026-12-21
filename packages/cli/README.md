@@ -140,4 +140,5 @@ MIT
 Theme colors are Radix Colors' scales, the radius factors come from Radix
 Themes and custom theme colors from a port of Radix's custom palette
 generator, all MIT. Some of the components' inline icons come from Lucide
-(ISC). See THIRD_PARTY_NOTICES.md.
+(ISC). Theme fonts are installed from Fontsource under each font's own
+license. See THIRD_PARTY_NOTICES.md.

@@ -1,5 +1,10 @@
 # Third-party notices
 
+tenso/ui is MIT licensed (see `LICENSE`). It ships or adapts the third-party
+code and data below. Packages it only depends on, such as `cn`, `zod`, `sqids`,
+`colorjs.io` and `bezier-easing`, are installed from npm with their own license
+files and aren't repeated here.
+
 ## Radix Colors
 
 The color scales in `packages/core/src/palette.ts` (the 12 solid and 12
@@ -148,3 +153,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Fonts
+
+The `tenso-ui` CLI and the registry ship no font files. `tenso theme use` and
+`tenso create --theme` install each theme font from Fontsource,
+https://fontsource.org, as an npm package that includes that font's own license.
+The docs site self-hosts copies of the same fonts under those licenses.

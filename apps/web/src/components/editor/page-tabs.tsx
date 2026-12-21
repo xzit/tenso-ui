@@ -14,7 +14,7 @@ import { useTabScroller } from "./use-tab-scroller";
 import { Tip } from "~/components/tip";
 
 /** Row of page tabs: scrolls sideways with no scrollbar, and its edges fade while there is more to scroll. */
-const tabListClasses = "flex min-w-0 overflow-x-auto no-scrollbar scroll-fade-x";
+const tabListClasses = "flex min-w-0 overflow-x-auto scrollbar-hidden scroll-edge-fade";
 
 /** Shared look of a page tab: as tall as the toolbar, with a file icon, like an editor tab. */
 const tabClasses =
