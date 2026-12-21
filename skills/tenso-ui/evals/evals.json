@@ -1,0 +1,72 @@
+{
+  "skill_name": "tenso-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a new Next.js site with tenso/ui for a physiotherapy clinic: a landing page with a navbar, a hero, three services, testimonials, a contact section and a footer. Calm and rounded look, brand color #2f7d6d.",
+      "expected_output": "A project created with the tenso CLI, themed from the Care style with the hex color, with the navbar and footer in the shared layout and the clinic's copy passed as props.",
+      "files": [],
+      "expectations": [
+        "Runs the CLI as npx tenso-ui (or the project's pinned copy), never npx tenso",
+        "Creates the project with tenso create and --app next, or runs init in an existing one",
+        "Picks a theme style by its description (Care) and passes the brand color as a hex theme color",
+        "Adds existing blocks (navbar, hero, features, testimonials, contact, footer) instead of writing those sections by hand",
+        "Renders exactly one navbar and one footer, in the shared layout, not in the page",
+        "Writes the clinic's text as props in the page file without editing the blocks' source",
+        "Runs the project's typecheck or build at the end"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In my React Router app that already uses tenso/ui and has its own root layout with a header and footer, add the /pricing page from the preset code GpU5c2.",
+      "expected_output": "The preset inspected and added with add page, inside the existing layout, with no second navbar or footer and no change to the router beyond the line the CLI prints.",
+      "files": [],
+      "expectations": [
+        "Inspects the code first with view_preset or tenso preset GpU5c2 --json",
+        "Adds the page with add_page or tenso add page /pricing GpU5c2",
+        "Does not run add layout, since the project already has its own layout",
+        "Does not add a navbar or footer to the page",
+        "Adds the route line the CLI prints instead of rewriting the router by other means"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our brand changed. Switch the site to our new color #e4572e and a serif for headings, and make the corners square. Don't touch the components.",
+      "expected_output": "A theme change previewed and applied through the theme tools, with no edits to component files.",
+      "files": [],
+      "expectations": [
+        "Lists the theme options before choosing a heading font id",
+        "Passes the brand color as a hex theme color, not as a CSS variable written by hand",
+        "Sets radius to none through the theme instead of editing rounded-* classes",
+        "Previews the change (dryRun or theme diff) before applying it",
+        "Leaves files under the ui and blocks aliases unchanged",
+        "Mentions that mid-tone colors may need a contrast check, or checks the buttons"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "This project uses lucide-react. Add the features-1 and pricing-1 blocks to the home page with icons that fit a photography studio, and hide the check marks in the pricing list.",
+      "expected_output": "Blocks added with lucide-react icons passed through props, and pricing-1's featureIcon set to null, with no new icon library.",
+      "files": [],
+      "expectations": [
+        "Imports icons from lucide-react, the project's existing library",
+        "Passes icons through the blocks' props (each feature's icon) instead of editing the blocks' source",
+        "Passes featureIcon={null} to Pricing1 to hide the check marks",
+        "Does not install another icon or UI library"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I need a small section with three opening-hours cards for my bakery. Use tenso/ui.",
+      "expected_output": "A search of the registry first, then, if nothing fits, a hand-written section built from the project's primitives and color roles.",
+      "files": [],
+      "expectations": [
+        "Searches the registry before writing markup",
+        "Builds the section with the Heading and Card primitives from the project's aliases",
+        "Uses color roles (bg-background, bg-surface, border-border, text-muted-foreground), never numbered steps such as --gray-6 or raw Tailwind colors",
+        "Uses no dark: classes and no opacity for hover states",
+        "Draws no top or bottom border on the section"
+      ]
+    }
+  ]
+}

@@ -14,5 +14,8 @@ apps/web/public/fonts/
 .env*
 !.env.example
 
+# Copy of skills/ made by the CLI build
+packages/cli/skills/
+
 # pnpm pack output
 *.tgz

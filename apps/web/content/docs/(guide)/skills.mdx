@@ -1,0 +1,57 @@
+---
+title: Skills
+description: Install the tenso/ui skill, so AI coding agents build pages and themes the way tenso/ui expects.
+icon: Sparkles
+seoTitle: "Agent skills for AI coding agents"
+seoDescription: "Install the tenso/ui agent skill in Claude Code, Cursor, Codex and other agents, so they pick blocks, write pages and apply themes the way tenso/ui expects."
+---
+
+The `tenso-ui` skill teaches an agent the judgment the [CLI](/docs/cli) and the [MCP server](/docs/mcp) leave to it: when to add a block instead of writing one, where the navbar and footer go, how to fill blocks with props, how to pick a theme, and which color classes to use. It follows the open [Agent Skills](https://agentskills.io) format, so it works in Claude Code, Cursor, Codex and other agents that read skills.
+
+## Install
+
+Pick one way. Both put the skill in your project, so everyone who opens the repo gets it.
+
+<Tabs items={["From GitHub", "With the package"]}>
+<Tab value="From GitHub">
+
+```bash
+npx skills add xzit/tenso-ui
+```
+
+The [skills](https://skills.sh) CLI asks which agents to set it up for. Run `npx skills update` to get a newer version.
+
+</Tab>
+<Tab value="With the package">
+
+If `tenso-ui` is [installed in the project](/docs/cli#install), the skill comes with it:
+
+```bash
+npx skills sync -y
+```
+
+The skill then matches the version of the CLI you pinned, and updates with it.
+
+</Tab>
+</Tabs>
+
+Use the skill together with the [MCP server](/docs/mcp). The skill says how to work; the server does the work. Without the server, the skill falls back to the CLI.
+
+## tenso-ui
+
+| File | What it teaches |
+| --- | --- |
+| `SKILL.md` | The tools to use, a checklist for building a page, which block category fits each need, and a worked example |
+| `rules/blocks.md` | Choosing blocks, content as props, the shared layout, icons, `className`, and changing installed items |
+| `rules/styling.md` | Color roles, states, primitives and section edges for markup you write next to the blocks |
+| `rules/theming.md` | Styles, picks, brand colors, and previewing and applying themes |
+
+Each rule comes with an incorrect and a correct example. Agents read `SKILL.md` when a task mentions tenso/ui or the project has a `wireframe.json`, and the rule files only when they need them.
+
+## Try it
+
+Ask the agent in plain words, as on the [MCP server](/docs/mcp#examples) page:
+
+- "Build a landing page for a physiotherapy clinic with tenso/ui, calm and rounded, brand color #2f7d6d."
+- "Add the /pricing page from the preset GpU5c2."
+- "Use our lucide icons in the features and hide the check marks in the pricing list."

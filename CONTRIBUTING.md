@@ -27,6 +27,8 @@ packages/
               the theme catalog and the base tokens
   registry/   @tenso-ui/registry: component source and the build to static JSON
   cli/        tenso-ui: the CLI (bins `tenso` and `tenso-ui`): create, init, add, add layout, add page, preset, list, view, diff, theme use/diff/create/options (installs Fontsource fonts), mcp
+skills/
+  tenso-ui/   The agent skill (SKILL.md, rules, evals). The CLI build copies it into packages/cli for npm
 apps/
   web/        Docs site with Next.js + Fumadocs. Serves the registry at /r, previews at /preview,
               and the theme editor (/themes) and page builder (/builder)
@@ -201,7 +203,7 @@ only `tenso-ui` goes to npm; the packages in the CLI's `dependencies` stay exter
 
 ```bash
 cd packages/cli
-pnpm pack          # check the tarball: dist/index.js, package.json, README.md, LICENSE, THIRD_PARTY_NOTICES.md
+pnpm pack          # check the tarball: dist/index.js, package.json, README.md, LICENSE, THIRD_PARTY_NOTICES.md, skills/
 pnpm publish       # runs the full build first (prepublishOnly)
 ```
 

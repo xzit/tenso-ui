@@ -1,0 +1,3 @@
+interface:
+  display_name: "tenso/ui"
+  short_description: "Builds and themes websites with tenso/ui blocks, primitives, page presets and themes."

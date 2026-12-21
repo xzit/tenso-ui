@@ -14,6 +14,7 @@ Each part of the repo has its own AGENTS.md with the details. The closest one to
 | `packages/registry` | `@tenso-ui/registry`: component source and the build to static JSON                                                      | [packages/registry/AGENTS.md](packages/registry/AGENTS.md) |
 | `packages/cli`      | `tenso-ui`: the CLI, bundled with esbuild                                                                                | [packages/cli/AGENTS.md](packages/cli/AGENTS.md)           |
 | `apps/web`          | Docs site (Next.js 16 + Fumadocs). Serves the registry at `/r` and previews at `/preview`                                | [apps/web/AGENTS.md](apps/web/AGENTS.md)                   |
+| `skills/tenso-ui`   | The agent skill: `SKILL.md`, `rules/`, `evals/`. Copied into `packages/cli/skills` by the CLI build                      | [skills section](#agent-skill)                             |
 | `styles/tokens.css` | Token layer generated from `packages/core/src/tokens.ts`. Never edit by hand                                             | `pnpm tokens`                                              |
 
 ## Setup and commands
@@ -60,6 +61,14 @@ Dependency order matters: the registry build and the CLI import `@tenso-ui/core`
 - Never push directly to `main`, and never rewrite its history.
 - Each CLI release gets a tag (`v0.1.0`) and an entry in `apps/web/content/changelog/<version>.mdx`.
 - Never commit `dist/`, `.next/`, `apps/web/public/r`, `apps/web/public/schema` or `apps/web/public/fonts` (generated). Do commit `apps/web/public/previews/*.webp`: the deploy build has no browser to take them.
+
+## Agent skill
+
+`skills/tenso-ui` is the skill agents install with `npx skills add xzit/tenso-ui`, or get with the npm package through `npx skills sync`. It follows the [Agent Skills](https://agentskills.io/specification) format: `name` matches the folder, `description` stays under 1024 characters and `SKILL.md` under 500 lines.
+
+- It teaches judgment, not reference: options and flags stay in the docs, which it links.
+- When a command, an option, an MCP tool or a rule it names changes, update `SKILL.md` and `rules/` in the same pull request (a CLI test checks that every command and tool it names exists), and add or adjust a case in `evals/evals.json`.
+- Only describe what `main` ships.
 
 ## Things to know
 
