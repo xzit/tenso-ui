@@ -4,11 +4,37 @@ import { useEffect, useRef } from "react";
 
 /**
  * Behavior of a row of tabs that scrolls sideways with a hidden scrollbar: the mouse
- * wheel scrolls it sideways, and the selected tab scrolls into view whenever `active`
- * changes. Returns the ref for the scroll container.
+ * wheel scrolls it sideways, the selected tab scrolls into view whenever `active`
+ * changes, and `data-more-start` / `data-more-end` mark the edges that hide tabs, for
+ * the `scroll-edge-fade` utility. Returns the ref for the scroll container.
  */
 export function useTabScroller<T extends HTMLElement>(active: string) {
   const ref = useRef<T>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    function update() {
+      if (!element) return;
+      // scrollLeft is negative in right-to-left rows; 1px of slack absorbs subpixel widths.
+      const scrolled = Math.abs(element.scrollLeft);
+      const hidden = element.scrollWidth - element.clientWidth;
+      element.toggleAttribute("data-more-start", scrolled > 1);
+      element.toggleAttribute("data-more-end", hidden - scrolled > 1);
+    }
+    update();
+    element.addEventListener("scroll", update, { passive: true });
+    // The row's width changes with the window, its content when tabs are added or renamed.
+    const resize = new ResizeObserver(update);
+    resize.observe(element);
+    const mutation = new MutationObserver(update);
+    mutation.observe(element, { childList: true, subtree: true, characterData: true });
+    return () => {
+      element.removeEventListener("scroll", update);
+      resize.disconnect();
+      mutation.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const element = ref.current;

@@ -167,14 +167,11 @@
 }
 
 /*
- * Horizontal scroll fade for the page tabs of /builder and /themes, adapted from the
- * scroll-fade-x and no-scrollbar utilities of shadcn/ui (MIT, Copyright (c) 2023 shadcn).
- * The edges dissolve with a mask that tracks the scroll position through a scroll-driven
- * animation: the start edge fades once you scroll away from it and the end edge sharpens
- * at the end. With no overflow, or in a browser without scroll-driven animations, there
- * is no fade, so the first tab never looks dimmed.
+ * Rows of tabs that scroll sideways (/builder and /themes): the scrollbar is hidden, and an
+ * edge that hides tabs fades out. useTabScroller sets data-more-start and data-more-end, so
+ * a row with nothing hidden has no fade and its first tab never looks dimmed.
  */
-@utility no-scrollbar {
+@utility scrollbar-hidden {
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
@@ -182,55 +179,36 @@
   }
 }
 
-@property --scroll-fade-s {
+@property --edge-fade-start {
   syntax: "<length-percentage>";
   inherits: false;
   initial-value: 0px;
 }
 
-@property --scroll-fade-e {
+@property --edge-fade-end {
   syntax: "<length-percentage>";
   inherits: false;
   initial-value: 0px;
 }
 
-@keyframes scroll-fade-reveal-s {
-  from {
-    --scroll-fade-s: 0px;
-  }
-  to {
-    --scroll-fade-s: var(--scroll-fade-size);
-  }
-}
+@utility scroll-edge-fade {
+  --edge-fade-size: min(12%, calc(var(--spacing) * 10));
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade-start),
+    #000 calc(100% - var(--edge-fade-end)),
+    transparent
+  );
+  transition:
+    --edge-fade-start 150ms ease-out,
+    --edge-fade-end 150ms ease-out;
 
-@keyframes scroll-fade-reveal-e {
-  from {
-    --scroll-fade-e: var(--scroll-fade-size);
+  &[data-more-start] {
+    --edge-fade-start: var(--edge-fade-size);
   }
-  to {
-    --scroll-fade-e: 0px;
-  }
-}
 
-@utility scroll-fade-x {
-  --scroll-fade-size: min(12%, calc(var(--spacing) * 10));
-
-  @supports (animation-timeline: scroll()) {
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      #000 var(--scroll-fade-s),
-      #000 calc(100% - var(--scroll-fade-e)),
-      transparent 100%
-    );
-    mask-repeat: no-repeat;
-    animation:
-      scroll-fade-reveal-s 1ms ease-in-out,
-      scroll-fade-reveal-e 1ms ease-in-out;
-    animation-timeline: scroll(self inline), scroll(self inline);
-    animation-range:
-      0 calc(var(--spacing) * 24),
-      calc(100% - calc(var(--spacing) * 24)) 100%;
-    animation-fill-mode: both;
+  &[data-more-end] {
+    --edge-fade-end: var(--edge-fade-size);
   }
 }

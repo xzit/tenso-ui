@@ -148,3 +148,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Fonts
+
+The `tenso-ui` CLI and the registry ship no font files. `tenso theme use` and
+`tenso create --theme` install each theme font from Fontsource,
+https://fontsource.org, as an npm package that includes that font's own license.
+The docs site self-hosts copies of the same fonts under those licenses.
