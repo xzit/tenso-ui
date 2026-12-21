@@ -1,10 +1,5 @@
 # Third-party notices
 
-tenso/ui is MIT licensed (see `LICENSE`). It ships or adapts the third-party
-code and data below. Packages it only depends on, such as `cn`, `zod`, `sqids`,
-`colorjs.io` and `bezier-easing`, are installed from npm with their own license
-files and aren't repeated here.
-
 ## Radix Colors
 
 The color scales in `packages/core/src/palette.ts` (the 12 solid and 12
