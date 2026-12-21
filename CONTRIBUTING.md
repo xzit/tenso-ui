@@ -74,8 +74,9 @@ All code, comments, docs and commit messages are in English.
 ## Third-party code
 
 Code, data or icon paths copied from another project need an entry in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
-with its license, and a credit in the README when it shapes the product. Edit the root `LICENSE` and
-`THIRD_PARTY_NOTICES.md` and copy them to `packages/cli` (a test checks they match), since npm only packs that folder.
+with its license. Plain npm dependencies don't need one, and the Credits in the README are the maintainer's call. Edit
+the root `LICENSE` and `THIRD_PARTY_NOTICES.md` and copy them to `packages/cli` (a test checks they match), since npm
+only packs that folder.
 
 ## Colors
 
