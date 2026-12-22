@@ -81,7 +81,7 @@
       "type": "registry:ui",
       "title": "Cart Form",
       "description": "The controls of a cart: quantity, remove, discount code and checkout, each sent as a form.",
-      "category": "forms",
+      "category": "ecommerce",
       "files": ["src/components/ui/cart-form.tsx"]
     },
     {
@@ -105,7 +105,7 @@
       "type": "registry:ui",
       "title": "Product Form",
       "description": "Options, price and add to cart button of a product, with price and stock for each variant, and subscription plans.",
-      "category": "forms",
+      "category": "ecommerce",
       "files": ["src/components/ui/product-form.tsx"]
     },
     {

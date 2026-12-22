@@ -13,7 +13,6 @@
     "breadcrumb",
     "button",
     "card",
-    "cart-form",
     "checkbox",
     "container",
     "dialog",
@@ -25,13 +24,15 @@
     "number-field",
     "pagination",
     "placeholder",
-    "product-form",
     "select",
     "separator",
     "summary",
     "tabs",
     "textarea",
     "theme-toggle",
-    "toggle-group"
+    "toggle-group",
+    "---Ecommerce---",
+    "cart-form",
+    "product-form"
   ]
 }

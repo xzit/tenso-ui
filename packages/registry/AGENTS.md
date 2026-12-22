@@ -44,7 +44,7 @@ These rules make the components themeable and replaceable. When in doubt, copy w
 ## Adding an item
 
 1. Write the file under `src/components/ui/` or `src/components/blocks/`. Blocks are named `<category>-<n>.tsx` and export `<Category><N>` (`pricing-2.tsx` → `Pricing2`).
-2. Add the entry to `registry.json`, and give a block the next free number in `ids.json` (primitives and lib items have no id). `category` for blocks must be one of the categories in `apps/web/src/lib/block-categories.ts` (add a new one there, plus a `apps/web/content/docs/blocks/(<category>)/` folder with its card page and `meta.json`, and the folder in `blocks/meta.json`, if needed). Primitives use one of `actions`, `forms`, `layout`, `display`, `overlays`, and add the page to `apps/web/content/docs/primitives/meta.json`.
+2. Add the entry to `registry.json`, and give a block the next free number in `ids.json` (primitives and lib items have no id). `category` for blocks must be one of the categories in `apps/web/src/lib/block-categories.ts` (add a new one there, plus a `apps/web/content/docs/blocks/(<category>)/` folder with its card page and `meta.json`, and the folder in `blocks/meta.json`, if needed). Primitives use one of `actions`, `forms`, `layout`, `display`, `overlays`, `ecommerce`, and add the page to `apps/web/content/docs/primitives/meta.json`: under Ecommerce when it only makes sense in a store (`cart-form`), under Components when it has other uses (`summary`).
 3. `pnpm build:registry`, then follow the "Adding a component page" steps in `apps/web/AGENTS.md` (preview, doc page, screenshot).
 
 ## Ids
