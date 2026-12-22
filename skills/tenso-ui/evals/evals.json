@@ -71,14 +71,14 @@
     {
       "id": 6,
       "prompt": "Add a dark mode button to the navbar of this Next.js site, and make the cart icon open the cart in a side sheet.",
-      "expected_output": "theme-toggle and theme-script added and wired, and cart-2 inside a Dialog placed inside Navbar3, with no new library.",
+      "expected_output": "theme-toggle and theme-script added and wired, and a cart block inside a Dialog placed inside Navbar3, with no new library.",
       "files": [],
       "expectations": [
         "Adds theme-toggle and theme-script from the registry instead of installing next-themes",
         "Puts ThemeScript in the root layout's head and suppressHydrationWarning on html",
         "Passes the toggle and the cart button as children of Navbar3, without editing its source",
         "Leaves the cart link out of Navbar3's actions",
-        "Uses cart-2 inside a Dialog with side=\"right\""
+        "Uses a cart block inside a Dialog with side=\"right\""
       ]
     }
   ]

@@ -1,0 +1,56 @@
+---
+title: Item
+description: "A row with an image, text and actions, for carts, orders, people or any list."
+seoTitle: "Tailwind CSS list item component"
+seoDescription: "A row with an image, text and actions, for carts, orders, people or any list. A free Tailwind CSS component for your project."
+---
+
+<ComponentPreview name="item" height={320} />
+
+## Installation
+
+<InstallCommand name="item" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Button } from "@/components/ui/button";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
+
+export default function Page() {
+  return (
+    <ItemGroup>
+      <Item as="li">
+        <ItemMedia>
+          <img src="/shirt-front.jpg" alt="" />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>Linen shirt</ItemTitle>
+          <ItemDescription>Sand / M</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <Button variant="outline">View</Button>
+        </ItemActions>
+      </Item>
+    </ItemGroup>
+  );
+}
+```
+
+`ItemGroup` is a list with lines between its items. For one on its own, leave `as` out and give it a box with `variant="outline"` or `variant="muted"`. The [cart](/docs/blocks/cart) and [order](/docs/blocks/order) blocks are built with it.
+
+## Props
+
+`Item` takes these, plus every prop of `<div>`:
+
+<AutoTypeTable path="components/ui/item.tsx" name="ItemStyleProps" />
+
+`ItemMedia` takes these, plus every prop of `<div>`:
+
+<AutoTypeTable path="components/ui/item.tsx" name="ItemMediaStyleProps" />
+
+`ItemGroup` takes every prop of `<ul>`. `ItemContent` and `ItemActions` take every prop of `<div>`, and `ItemTitle` and `ItemDescription` every prop of `<p>`.
+
+## Parts
+
+`item-group`, `item` (with `data-variant`), `item-media` (with `data-size`), `item-content`, `item-title`, `item-description` and `item-actions`.

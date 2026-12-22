@@ -73,7 +73,7 @@ A theme toggle or a button that opens the cart goes between the navbar's tags an
 </Navbar3>
 ```
 
-https://ui.tenso.co/docs/blocks/navbar-3 has the code of a cart in a side sheet, with `cart-2` inside a `Dialog`.
+https://ui.tenso.co/docs/blocks/navbar-3 has the code of a cart in a side sheet, with `cart-1` inside a `Dialog`. The three carts fit both a page and a side sheet.
 
 ## Stores: the block shows, the project decides
 

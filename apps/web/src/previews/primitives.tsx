@@ -1,3 +1,6 @@
+import { CartDiscount, CartQuantity, CartRemove } from "@/components/ui/cart-form";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
+import { Summary } from "@/components/ui/summary";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -354,6 +357,55 @@ export function ProductFormDemo() {
           <ProductSubmit>Add to cart</ProductSubmit>
         </ProductForm>
       </ProductProvider>
+    </div>
+  );
+}
+
+export function ItemDemo() {
+  return (
+    <ItemGroup className="mx-auto w-full max-w-md">
+      {["First item", "Second item", "Third item"].map((title) => (
+        <Item key={title} as="li" className="items-center">
+          <ItemMedia size="sm">
+            <Placeholder />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{title}</ItemTitle>
+            <ItemDescription>Short text about it.</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button variant="outline" size="sm">
+              View
+            </Button>
+          </ItemActions>
+        </Item>
+      ))}
+    </ItemGroup>
+  );
+}
+
+export function SummaryDemo() {
+  return (
+    <Summary
+      className="mx-auto w-full max-w-xs"
+      rows={[
+        { label: "Subtotal", value: "$120.00" },
+        { label: "Shipping", value: "$8.00" },
+      ]}
+      total="$128.00"
+    />
+  );
+}
+
+export function CartFormDemo() {
+  const item = { id: "1", name: "Product name", price: "$48.00", total: "$96.00", quantity: 2 };
+  return (
+    <div className="mx-auto flex w-full max-w-xs flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <CartQuantity item={item} />
+        <CartRemove item={item} />
+      </div>
+      <CartDiscount discount={{ label: "Discount code", applyLabel: "Apply", codes: ["WELCOME"] }} />
     </div>
   );
 }

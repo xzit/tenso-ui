@@ -41,17 +41,17 @@ Put your own controls inside it, such as a [Theme Toggle](/docs/primitives/theme
 
 ### Cart in a side sheet
 
-To open the cart over the page, leave it out of `actions` and put a [Dialog](/docs/primitives/dialog) with [Cart 2](/docs/blocks/cart-2) inside the navbar.
+To open the cart over the page, leave it out of `actions` and put a [Dialog](/docs/primitives/dialog) with [Cart 1](/docs/blocks/cart-1) inside the navbar.
 
-<CliCommand args="add navbar-3 cart-2" />
+<CliCommand args="add navbar-3 cart-1" />
 
 ```tsx title="components/cart-sheet.tsx"
-import { Cart2, type Cart2Props } from "@/components/blocks/cart-2";
+import { Cart1, type Cart1Props } from "@/components/blocks/cart-1";
 import { Badge } from "@/components/ui/badge";
 import { buttonClass } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
-export default function CartSheet({ count, ...cart }: Cart2Props & { count: number }) {
+export default function CartSheet({ count, ...cart }: Cart1Props & { count: number }) {
   return (
     <Dialog>
       <DialogTrigger
@@ -73,7 +73,7 @@ export default function CartSheet({ count, ...cart }: Cart2Props & { count: numb
           <DialogTitle className="text-base">Cart</DialogTitle>
           <DialogClose className={buttonClass({ variant: "ghost", size: "sm" })}>Close</DialogClose>
         </div>
-        <Cart2 title="" {...cart} />
+        <Cart1 title="" {...cart} />
       </DialogContent>
     </Dialog>
   );

@@ -1,0 +1,46 @@
+---
+title: Summary
+description: "Amounts and a total, for a cart, an order or an invoice."
+seoTitle: "Tailwind CSS order summary component"
+seoDescription: "Amounts and a total, for a cart, an order or an invoice. A free Tailwind CSS component for your project."
+---
+
+<ComponentPreview name="summary" height={220} />
+
+## Installation
+
+<InstallCommand name="summary" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Summary } from "@/components/ui/summary";
+
+export default function Page() {
+  return (
+    <Summary
+      rows={[
+        { label: "Subtotal", value: "$120.00" },
+        { label: "Shipping", value: "$8.00" },
+      ]}
+      total="$128.00"
+    />
+  );
+}
+```
+
+Amounts are text you format yourself, and it doesn't add them up.
+
+## Props
+
+<AutoTypeTable path="components/ui/summary.tsx" name="SummaryOwnProps" />
+
+It also takes every prop of `<dl>`.
+
+### Each row
+
+<AutoTypeTable path="components/ui/summary.tsx" name="SummaryRow" />
+
+## Parts
+
+`summary`, `summary-row` (each amount) and `summary-total`.

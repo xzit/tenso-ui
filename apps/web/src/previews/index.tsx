@@ -7,6 +7,7 @@ import { BlogPost2 } from "@/components/blocks/blog-post-2";
 import { BlogPost3 } from "@/components/blocks/blog-post-3";
 import { Cart1 } from "@/components/blocks/cart-1";
 import { Cart2 } from "@/components/blocks/cart-2";
+import { Cart3 } from "@/components/blocks/cart-3";
 import { Contact1 } from "@/components/blocks/contact-1";
 import { Contact2 } from "@/components/blocks/contact-2";
 import { Contact3 } from "@/components/blocks/contact-3";
@@ -47,6 +48,8 @@ import { NotFound1 } from "@/components/blocks/not-found-1";
 import { NotFound2 } from "@/components/blocks/not-found-2";
 import { NotFound3 } from "@/components/blocks/not-found-3";
 import { Order1 } from "@/components/blocks/order-1";
+import { Order2 } from "@/components/blocks/order-2";
+import { Order3 } from "@/components/blocks/order-3";
 import { Pricing1 } from "@/components/blocks/pricing-1";
 import { Pricing2 } from "@/components/blocks/pricing-2";
 import { Pricing3 } from "@/components/blocks/pricing-3";
@@ -84,7 +87,10 @@ export const previews: Record<string, Preview> = {
   input: primitive(demos.InputDemo),
   "number-field": primitive(demos.NumberFieldDemo),
   "auto-form": primitive(demos.AutoFormDemo),
+  "cart-form": primitive(demos.CartFormDemo),
+  item: primitive(demos.ItemDemo),
   "product-form": primitive(demos.ProductFormDemo),
+  summary: primitive(demos.SummaryDemo),
   textarea: primitive(demos.TextareaDemo),
   label: primitive(demos.LabelDemo),
   badge: primitive(demos.BadgeDemo),
@@ -146,8 +152,11 @@ export const previews: Record<string, Preview> = {
   "product-detail-2": block(() => <ProductDetail2 />),
   "product-detail-3": block(() => <ProductDetail3 />),
   "cart-1": block(() => <Cart1 />),
-  "cart-2": block(() => <Cart2 className="p-6" />),
+  "cart-2": block(() => <Cart2 />),
+  "cart-3": block(() => <Cart3 />),
   "order-1": block(() => <Order1 />),
+  "order-2": block(() => <Order2 />),
+  "order-3": block(() => <Order3 />),
   "faq-1": block(() => <Faq1 />),
   "faq-2": block(() => <Faq2 />),
   "faq-3": block(() => <Faq3 />),

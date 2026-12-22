@@ -1,0 +1,71 @@
+---
+title: Cart Form
+description: "The controls of a cart: quantity, remove, discount code and checkout, each sent as a form."
+seoTitle: "Tailwind CSS cart controls"
+seoDescription: "Quantity, remove, discount code and checkout for a shopping cart, each sent as a form. A free Tailwind CSS component for your project."
+---
+
+<ComponentPreview name="cart-form" height={280} />
+
+## Installation
+
+<InstallCommand name="cart-form" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { CartCheckout, CartItemText, CartQuantity, CartRemove } from "@/components/ui/cart-form";
+import { Item, ItemActions, ItemContent } from "@/components/ui/item";
+import { startCheckout, updateCart } from "./actions";
+
+const item = { id: "line-1", name: "Linen shirt", price: "$48.00", total: "$96.00", quantity: 2 };
+
+export default function Page() {
+  return (
+    <>
+      <Item>
+        <ItemContent>
+          <CartItemText item={item} />
+        </ItemContent>
+        <ItemActions>
+          <CartQuantity item={item} action={updateCart} />
+          <CartRemove item={item} action={updateCart} />
+        </ItemActions>
+      </Item>
+      <CartCheckout label="Checkout" action={startCheckout} />
+    </>
+  );
+}
+```
+
+The three [cart](/docs/blocks/cart) blocks are built with it, so start with one of them. Use it on its own to lay out a cart your way. [Cart 1](/docs/blocks/cart-1#usage) lists the fields each control sends.
+
+## Props
+
+`CartQuantity` and `CartRemove` take these:
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartLineProps" />
+
+`CartItemText` takes these:
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartItemTextProps" />
+
+`CartDiscount` takes these:
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartDiscountProps" />
+
+`CartCheckout` takes these:
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartCheckoutProps" />
+
+### Each item
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartItem" />
+
+### Discount field
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartCodes" />
+
+## Parts
+
+`cart-form-price` (the price of one), `cart-form-discount` (the field and its codes) and `cart-form-empty` (an empty cart).

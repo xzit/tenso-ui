@@ -1,0 +1,70 @@
+---
+title: Cart 3
+description: "Cart with a card for each item and the total and checkout always in view at the bottom."
+full: true
+seoTitle: "Cart 3: cart with item cards for Tailwind CSS"
+seoDescription: "Shopping cart with a card for each item and checkout always in view. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="cart-3" height={800} />
+
+## Installation
+
+<InstallCommand name="cart-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Cart3 } from "@/components/blocks/cart-3";
+import { startCheckout, updateCart } from "./actions";
+
+export default function Page() {
+  return (
+    <Cart3
+      items={[
+        {
+          id: "line-1",
+          name: "Linen shirt",
+          href: "/shop/linen-shirt",
+          variant: "Sand / M",
+          price: "$48.00",
+          total: "$96.00",
+          quantity: 2,
+        },
+      ]}
+      summary={[{ label: "Subtotal", value: "$96.00" }]}
+      total="$96.00"
+      action={updateCart}
+      checkoutAction={startCheckout}
+    />
+  );
+}
+```
+
+The bar with the total and the button follows the reader down a long cart. It takes the same props and sends the same fields as [Cart 1](/docs/blocks/cart-1#usage), and works [in a side sheet](/docs/blocks/cart-1#in-a-side-sheet) too. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+Every cart block takes the same props.
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartProps" />
+
+### Each item
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartItem" />
+
+### Each summary row
+
+<AutoTypeTable path="components/ui/summary.tsx" name="SummaryRow" />
+
+### Discount field
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartCodes" />
+
+### Empty cart
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartEmptyContent" />
+
+## Parts
+
+`cart` (the section), `cart-items` (the list), `cart-item` (each line) and `cart-checkout` (the total and the button), plus the parts of [Cart Form](/docs/primitives/cart-form#parts).

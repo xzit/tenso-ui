@@ -3,7 +3,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { IconBox } from "@/components/ui/icon-box";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { Placeholder } from "@/components/ui/placeholder";
+import { Summary, type SummaryRow } from "@/components/ui/summary";
 import { cn } from "@/lib/utils";
 
 export type OrderStatus = "paid" | "pending" | "failed";
@@ -21,13 +23,6 @@ export interface OrderItem {
   total: string;
   /** Image of the product. Shows a placeholder when left out. */
   image?: React.ReactNode;
-}
-
-export interface OrderSummaryRow {
-  /** What the amount is, such as `"Shipping"`. */
-  label: string;
-  /** The amount as text, such as `"$8.00"` or `"Free"`. */
-  value: string;
 }
 
 export interface OrderDetail {
@@ -55,7 +50,7 @@ export interface Order1Props {
   /** What was bought, each described below. An empty list hides it. Shows sample items when left out. */
   items?: OrderItem[];
   /** Amounts over the total, each described below. Shows sample rows when left out. */
-  summary?: OrderSummaryRow[];
+  summary?: SummaryRow[];
   /** Total as text, already formatted. Shows a sample total when left out. */
   total?: string;
   /**
@@ -137,38 +132,23 @@ export function Order1({
 
         {items.length > 0 && (
           <div className="border-y border-border">
-            <ul data-slot="order-items" className="divide-y divide-border">
+            <ItemGroup data-slot="order-items">
               {items.map((item, index) => (
-                <li key={`${item.name}-${index}`} className="flex items-center gap-4 py-4 text-sm">
-                  <div className="size-16 shrink-0 overflow-hidden rounded-md *:size-full *:object-cover">
-                    {item.image ?? <Placeholder className="aspect-square [&_svg]:size-5" />}
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="font-medium text-foreground">{item.name}</span>
-                    {item.variant && <span className="text-muted-foreground">{item.variant}</span>}
+                <Item key={`${item.name}-${index}`} as="li" className="items-center">
+                  <ItemMedia>{item.image ?? <Placeholder />}</ItemMedia>
+                  <ItemContent>
+                    <ItemTitle>{item.name}</ItemTitle>
+                    {item.variant && <ItemDescription>{item.variant}</ItemDescription>}
                     {item.details?.map((detail) => (
-                      <span key={detail} className="break-words text-muted-foreground">
-                        {detail}
-                      </span>
+                      <ItemDescription key={detail}>{detail}</ItemDescription>
                     ))}
-                    <span className="text-muted-foreground">Quantity: {item.quantity}</span>
-                  </div>
-                  <span className="font-medium text-foreground">{item.total}</span>
-                </li>
+                    <ItemDescription>Quantity: {item.quantity}</ItemDescription>
+                  </ItemContent>
+                  <span className="font-medium">{item.total}</span>
+                </Item>
               ))}
-            </ul>
-            <dl data-slot="order-summary" className="flex flex-col gap-2 border-t border-border py-4 text-sm">
-              {summary.map((row) => (
-                <div key={row.label} className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">{row.label}</dt>
-                  <dd className="text-foreground">{row.value}</dd>
-                </div>
-              ))}
-              <div className="flex justify-between gap-4 pt-2 text-base font-medium text-foreground">
-                <dt>{totalLabel}</dt>
-                <dd>{total}</dd>
-              </div>
-            </dl>
+            </ItemGroup>
+            <Summary rows={summary} total={total} totalLabel={totalLabel} className="border-t border-border py-4" />
           </div>
         )}
 

@@ -77,6 +77,30 @@
       "files": ["src/components/ui/auto-form.tsx"]
     },
     {
+      "name": "cart-form",
+      "type": "registry:ui",
+      "title": "Cart Form",
+      "description": "The controls of a cart: quantity, remove, discount code and checkout, each sent as a form.",
+      "category": "forms",
+      "files": ["src/components/ui/cart-form.tsx"]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row with an image, text and actions, for carts, orders, people or any list.",
+      "category": "display",
+      "files": ["src/components/ui/item.tsx"]
+    },
+    {
+      "name": "summary",
+      "type": "registry:ui",
+      "title": "Summary",
+      "description": "Amounts and a total, for a cart, an order or an invoice.",
+      "category": "display",
+      "files": ["src/components/ui/summary.tsx"]
+    },
+    {
       "name": "product-form",
       "type": "registry:ui",
       "title": "Product Form",
@@ -552,7 +576,7 @@
       "name": "cart-1",
       "type": "registry:block",
       "title": "Cart 1",
-      "description": "Cart page with the items on one side and a summary with a discount code and checkout on the other.",
+      "description": "Cart with a summary, a discount code and checkout at its side, or under it in a dialog or on a phone.",
       "category": "cart",
       "files": ["src/components/blocks/cart-1.tsx"]
     },
@@ -560,9 +584,17 @@
       "name": "cart-2",
       "type": "registry:block",
       "title": "Cart 2",
-      "description": "Narrow cart in one column, made to fill a side sheet.",
+      "description": "Compact cart in a table, for orders with many items. In a dialog or on a phone each row folds in two.",
       "category": "cart",
       "files": ["src/components/blocks/cart-2.tsx"]
+    },
+    {
+      "name": "cart-3",
+      "type": "registry:block",
+      "title": "Cart 3",
+      "description": "Cart with a card for each item and the total and checkout always in view at the bottom.",
+      "category": "cart",
+      "files": ["src/components/blocks/cart-3.tsx"]
     },
     {
       "name": "order-1",
@@ -571,6 +603,22 @@
       "description": "Order confirmation with its status, items, totals and shipping details.",
       "category": "order",
       "files": ["src/components/blocks/order-1.tsx"]
+    },
+    {
+      "name": "order-2",
+      "type": "registry:block",
+      "title": "Order 2",
+      "description": "Order confirmation in two columns, with the items and totals in a card that stays in view.",
+      "category": "order",
+      "files": ["src/components/blocks/order-2.tsx"]
+    },
+    {
+      "name": "order-3",
+      "type": "registry:block",
+      "title": "Order 3",
+      "description": "Order tracking with the steps from the payment to the door, items, totals and shipping details.",
+      "category": "order",
+      "files": ["src/components/blocks/order-3.tsx"]
     },
     {
       "name": "faq-1",

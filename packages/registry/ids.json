@@ -61,5 +61,8 @@
   "blog-post-3": 60,
   "cart-1": 61,
   "cart-2": 62,
-  "order-1": 63
+  "order-1": 63,
+  "cart-3": 64,
+  "order-2": 65,
+  "order-3": 66
 }

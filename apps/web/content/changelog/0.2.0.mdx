@@ -1,6 +1,6 @@
 ---
 title: 0.2.0
-description: Light and dark mode, a cart and an order page, and variants for products.
+description: Light and dark mode, carts and order pages, and variants for products.
 date: 2026-12-22
 ---
 
@@ -12,8 +12,8 @@ date: 2026-12-22
 
 ### Online stores
 
-- [Cart 1](/docs/blocks/cart-1) is a cart page and [Cart 2](/docs/blocks/cart-2) a narrow one for a side sheet, with quantities, a discount code and totals. [Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar.
-- [Order 1](/docs/blocks/order-1) confirms an order that is paid, pending or failed.
+- Three [carts](/docs/blocks/cart): with a summary at the side, as a table for many items, and with cards and the checkout always in view. Each one fits a page and a [side sheet](/docs/blocks/cart-1#in-a-side-sheet). [Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar.
+- Three [orders](/docs/blocks/order): [Order 1](/docs/blocks/order-1) and [Order 2](/docs/blocks/order-2) confirm one that is paid, pending or failed, and [Order 3](/docs/blocks/order-3) follows it to the door.
 - The three [product detail](/docs/blocks/product-detail) blocks take `variants`: a price and stock for each combination, such as black in size M. Sold out choices are crossed out.
 - They also take `plans`, to sell the same product once, every month or every year, and fields of your own, such as the text of an engraving.
 - Each item of the cart and the order has `details`, for lines such as "Every month", and the carts take your own controls over the total, such as a [note](/docs/blocks/cart-1#a-note-for-the-order).
@@ -22,6 +22,7 @@ date: 2026-12-22
 
 ### Primitives
 
+- [Item](/docs/primitives/item) is a row with an image, text and actions for any list, [Summary](/docs/primitives/summary) shows amounts with a total, and [Cart Form](/docs/primitives/cart-form) has the controls of a cart.
 - [Number Field](/docs/primitives/number-field) is a number input with buttons, now used for quantities in the product blocks.
 - [Auto Form](/docs/primitives/auto-form) sends itself when a field changes, and [Product Form](/docs/primitives/product-form) has the parts of a product page with variants and [plans](/docs/primitives/product-form#plans).
 - [Dialog](/docs/primitives/dialog#open-it-from-elsewhere) takes `open` and `onOpenChange`, so you can open it from your own code.

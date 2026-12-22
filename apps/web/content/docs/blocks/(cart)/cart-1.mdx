@@ -1,9 +1,9 @@
 ---
 title: Cart 1
-description: "Cart page with the items on one side and a summary with a discount code and checkout on the other."
+description: "Cart with a summary, a discount code and checkout at its side, or under it in a dialog or on a phone."
 full: true
-seoTitle: "Cart 1: shopping cart page for Tailwind CSS"
-seoDescription: "Shopping cart page with quantities, a discount code, totals and checkout. Built with Tailwind CSS. Add it to your project with one command."
+seoTitle: "Cart 1: shopping cart for Tailwind CSS"
+seoDescription: "Shopping cart with quantities, a discount code, totals and checkout, as a page or a side cart. Built with Tailwind CSS. Add it to your project with one command."
 ---
 
 <ComponentPreview name="cart-1" height={800} />
@@ -76,28 +76,53 @@ export default function Page() {
 
 It uses [Auto Form](/docs/primitives/auto-form), [Label](/docs/primitives/label) and [Textarea](/docs/primitives/textarea).
 
-For a cart in a side sheet, see [Cart 2](/docs/blocks/cart-2). To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+### In a side sheet
+
+The three carts follow the width they have, so the same block works as a page and inside a [Dialog](/docs/primitives/dialog). There it drops its padding, the items scroll and the total stays in view.
+
+```tsx title="app/page.tsx"
+import { Cart1 } from "@/components/blocks/cart-1";
+import { buttonClass } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { startCheckout, updateCart } from "./actions";
+
+export default function Page() {
+  return (
+    <Dialog>
+      <DialogTrigger className={buttonClass({ variant: "outline" })}>Open cart</DialogTrigger>
+      <DialogContent side="right" className="w-96">
+        <DialogTitle>Cart</DialogTitle>
+        <Cart1 title="" action={updateCart} checkoutAction={startCheckout} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+[Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
 
 ## Props
 
-<AutoTypeTable path="components/blocks/cart-1.tsx" name="Cart1Props" />
+Every cart block takes the same props.
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartProps" />
 
 ### Each item
 
-<AutoTypeTable path="components/blocks/cart-1.tsx" name="CartItem" />
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartItem" />
 
 ### Each summary row
 
-<AutoTypeTable path="components/blocks/cart-1.tsx" name="CartSummaryRow" />
+<AutoTypeTable path="components/ui/summary.tsx" name="SummaryRow" />
 
 ### Discount field
 
-<AutoTypeTable path="components/blocks/cart-1.tsx" name="CartDiscount" />
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartCodes" />
 
 ### Empty cart
 
-<AutoTypeTable path="components/blocks/cart-1.tsx" name="CartEmpty" />
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartEmptyContent" />
 
 ## Parts
 
-`cart` (the section), `cart-items` (the list), `cart-item` (each line) and `cart-summary` (the amounts).
+`cart` (the section), `cart-items` (the list), `cart-item` (each line) and `cart-checkout` (the total and the button), plus the parts of [Cart Form](/docs/primitives/cart-form#parts).
