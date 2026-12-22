@@ -25,6 +25,7 @@ export function AutoForm({
   submitLabel = "Apply",
   children,
   onSubmit,
+  onReset,
   ref,
   ...props
 }: React.ComponentProps<"form"> & AutoFormOwnProps) {
@@ -39,6 +40,7 @@ export function AutoForm({
       if (!form || (event.target as HTMLInputElement).form !== form) return;
       clearTimeout(timer.current);
       timer.current = setTimeout(() => {
+        timer.current = undefined;
         // Checked here because requestSubmit() would show an error bubble the reader didn't ask for.
         if (form.isConnected && form.checkValidity()) form.requestSubmit();
       }, delay);
@@ -56,7 +58,13 @@ export function AutoForm({
       data-slot="auto-form"
       onSubmit={(event) => {
         clearTimeout(timer.current);
+        timer.current = undefined;
         onSubmit?.(event);
+      }}
+      // React resets a form after its server action. A change made meanwhile is still waiting to be sent: keep it.
+      onReset={(event) => {
+        if (timer.current !== undefined) event.preventDefault();
+        onReset?.(event);
       }}
       {...props}
     >
