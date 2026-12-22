@@ -20,6 +20,7 @@ const STUBS: Record<string, string> = {
     "export const addToCart = async (_: FormData) => {};",
     "export const updateCart = async (_: FormData) => {};",
     "export const startCheckout = async (_: FormData) => {};",
+    "export const saveNote = async (_: FormData) => {};",
   ].join("\n"),
   "icons.tsx": [
     'import type * as React from "react";',

@@ -1,11 +1,11 @@
 ---
 title: Product Form
-description: "Options, price and add to cart button of a product, with price and stock for each variant."
+description: "Options, price and add to cart button of a product, with price and stock for each variant, and subscription plans."
 seoTitle: "Tailwind CSS product variant picker"
 seoDescription: "Options, price and add to cart button of a product, with price and stock for each variant. A free Tailwind CSS component for your project."
 ---
 
-<ComponentPreview name="product-form" height={380} />
+<ComponentPreview name="product-form" height={560} />
 
 ## Installation
 
@@ -40,13 +40,43 @@ export default function Page() {
 }
 ```
 
-The [product detail](/docs/blocks/product-detail) blocks are built with it. Use it on its own to lay out a product page your way. The form sends `product`, `variant` (the `id`), each option by its `name` and any field you put inside, such as a [Number Field](/docs/primitives/number-field).
+The [product detail](/docs/blocks/product-detail) blocks are built with it. Use it on its own to lay out a product page your way. The form sends `product`, `variant` (the `id`), each option by its `name` and any field you put inside, such as a [Number Field](/docs/primitives/number-field) or the text of an engraving.
 
 | A choice | Shows |
 | --- | --- |
 | Can be bought with the other picked choices | As usual |
 | Sold out or missing with the other picked choices | Crossed out, but it can be picked |
 | Sold out in every combination | Disabled |
+
+### Plans
+
+`plans` are the ways to pay for the product: once, every month, every year. Put `<ProductPlans />` in the form to show them. It sends the `id` of the picked one as `plan`, and the price changes with it.
+
+```tsx title="app/page.tsx"
+import { ProductForm, ProductPlans, ProductPrice, ProductProvider, ProductSubmit } from "@/components/ui/product-form";
+import { addToCart } from "./actions";
+
+export default function Page() {
+  return (
+    <ProductProvider
+      options={[]}
+      plans={[
+        { id: "once", label: "One-time purchase", price: "$20.00" },
+        { id: "month", label: "Every month", price: "$18.00", note: "Save 10%. Cancel anytime." },
+        { id: "year", label: "Every year", price: "$180.00", note: "Two months free." },
+      ]}
+    >
+      <ProductPrice />
+      <ProductForm action={addToCart} productId="coffee">
+        <ProductPlans />
+        <ProductSubmit>Add to cart</ProductSubmit>
+      </ProductForm>
+    </ProductProvider>
+  );
+}
+```
+
+When a plan costs something else in each variant, give the variants `plans` of their own.
 
 `useProductVariant()` gives the picked variant to parts of your own, such as a gallery.
 
@@ -64,6 +94,10 @@ The [product detail](/docs/blocks/product-detail) blocks are built with it. Use 
 
 <AutoTypeTable path="components/ui/product-form.tsx" name="ProductPriceOwnProps" />
 
+`ProductPlans` takes these, plus every prop of `<fieldset>`:
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductPlansOwnProps" />
+
 `ProductSubmit` takes these, plus every prop of [Button](/docs/primitives/button):
 
 <AutoTypeTable path="components/ui/product-form.tsx" name="ProductSubmitOwnProps" />
@@ -76,6 +110,10 @@ The [product detail](/docs/blocks/product-detail) blocks are built with it. Use 
 
 <AutoTypeTable path="components/ui/product-form.tsx" name="ProductVariant" />
 
+### Each plan
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductPlan" />
+
 ## Parts
 
-`product-form` (the form), `product-form-price`, `product-form-option` (each option, with `data-stock` on its choices).
+`product-form` (the form), `product-form-price`, `product-form-option` (each option, with `data-stock` on its choices) and `product-form-plans` (the ways to pay).

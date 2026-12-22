@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { choiceState, findVariant, type ProductVariant } from "@/components/ui/product-form";
+import { choiceState, findPlan, findVariant, type ProductVariant } from "@/components/ui/product-form";
 
 const variants: ProductVariant[] = [
   { id: "black-s", options: { color: "Black", size: "S" } },
@@ -8,6 +8,26 @@ const variants: ProductVariant[] = [
   { id: "white-m", options: { color: "White", size: "M" } },
   { id: "black-l", options: { color: "Black", size: "L" }, available: false },
 ];
+
+describe("product plans", () => {
+  const plans = [
+    { id: "once", label: "Once" },
+    { id: "month", label: "Every month" },
+  ];
+
+  test("starts with the first one and keeps the picked one", () => {
+    assert.equal(findPlan(plans, undefined).plan?.id, "once");
+    assert.equal(findPlan(plans, undefined, "month").plan?.id, "month");
+    assert.equal(findPlan(undefined, undefined).plan, undefined);
+  });
+
+  test("a variant's own plans win, and one it doesn't have goes back to its first", () => {
+    const own = { id: "a", options: {}, plans: [{ id: "month", label: "Every month", price: "$9.00" }] };
+    assert.equal(findPlan(plans, own, "month").plan?.price, "$9.00");
+    assert.equal(findPlan(plans, own, "once").plan?.id, "month");
+    assert.deepEqual(findPlan(plans, { ...own, plans: [] }).plans, []);
+  });
+});
 
 describe("product variants", () => {
   test("finds the combination, and nothing for one that doesn't exist", () => {

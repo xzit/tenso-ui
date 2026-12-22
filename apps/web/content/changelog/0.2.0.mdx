@@ -15,12 +15,14 @@ date: 2026-12-22
 - [Cart 1](/docs/blocks/cart-1) is a cart page and [Cart 2](/docs/blocks/cart-2) a narrow one for a side sheet, with quantities, a discount code and totals. [Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar.
 - [Order 1](/docs/blocks/order-1) confirms an order that is paid, pending or failed.
 - The three [product detail](/docs/blocks/product-detail) blocks take `variants`: a price and stock for each combination, such as black in size M. Sold out choices are crossed out.
+- They also take `plans`, to sell the same product once, every month or every year, and fields of your own, such as the text of an engraving.
+- Each item of the cart and the order has `details`, for lines such as "Every month", and the carts take your own controls over the total, such as a [note](/docs/blocks/cart-1#a-note-for-the-order).
 - The sort menu of [Product list 1](/docs/blocks/product-list-1) works on its own, and [Product list 2](/docs/blocks/product-list-2) can apply its filters without the button. Both can show the current sort.
 - /builder has page templates for the cart and the order.
 
 ### Primitives
 
 - [Number Field](/docs/primitives/number-field) is a number input with buttons, now used for quantities in the product blocks.
-- [Auto Form](/docs/primitives/auto-form) sends itself when a field changes, and [Product Form](/docs/primitives/product-form) has the parts of a product page with variants.
+- [Auto Form](/docs/primitives/auto-form) sends itself when a field changes, and [Product Form](/docs/primitives/product-form) has the parts of a product page with variants and [plans](/docs/primitives/product-form#plans).
 - [Dialog](/docs/primitives/dialog#open-it-from-elsewhere) takes `open` and `onOpenChange`, so you can open it from your own code.
 - [Badge](/docs/primitives/badge) has a `count` size for a number over an icon.

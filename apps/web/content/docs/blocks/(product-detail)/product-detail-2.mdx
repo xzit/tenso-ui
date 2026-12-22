@@ -34,7 +34,7 @@ export default function Page() {
 }
 ```
 
-The options, the quantity and the button are one form that sends `product`, `variant`, each option by its `name` and `quantity` to `action`. Pass `variants` for the price and stock of each combination; [Product Form](/docs/primitives/product-form) explains how sold out choices look. The buy panel stays in view while the images scroll. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+The options, the quantity and the button are one form that sends `product`, `variant`, each option by its `name`, `plan` and `quantity` to `action`. Pass `variants` for the price and stock of each combination; [Product Form](/docs/primitives/product-form) explains how sold out choices look, and how to offer [subscriptions](/docs/primitives/product-form#plans) with `plans`. Fields put inside the block go over the button and are sent too. The buy panel stays in view while the images scroll. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
 
 ## Props
 
@@ -51,6 +51,10 @@ The options, the quantity and the button are one form that sends `product`, `var
 ### Each detail section
 
 <AutoTypeTable path="components/blocks/product-detail-2.tsx" name="ProductDetailSection" />
+
+### Each plan
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductPlan" />
 
 ## Parts
 

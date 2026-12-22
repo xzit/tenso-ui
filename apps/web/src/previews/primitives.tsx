@@ -20,6 +20,7 @@ import { NumberField } from "@/components/ui/number-field";
 import {
   ProductForm,
   ProductOptions,
+  ProductPlans,
   ProductPrice,
   ProductProvider,
   ProductSubmit,
@@ -340,10 +341,16 @@ export function ProductFormDemo() {
           { id: "white-m", options: { color: "White", size: "M" }, price: "$42.00", compareAtPrice: "$52.00" },
           { id: "black-l", options: { color: "Black", size: "L" }, available: false },
         ]}
+        plans={[
+          { id: "once", label: "One-time purchase" },
+          { id: "month", label: "Every month", price: "$38.00", note: "Cancel anytime." },
+          { id: "year", label: "Every year", price: "$380.00", note: "Two months free." },
+        ]}
       >
         <ProductPrice price="$48.00" />
         <ProductForm>
           <ProductOptions />
+          <ProductPlans />
           <ProductSubmit>Add to cart</ProductSubmit>
         </ProductForm>
       </ProductProvider>

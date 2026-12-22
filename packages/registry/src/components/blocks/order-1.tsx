@@ -13,6 +13,8 @@ export interface OrderItem {
   name: string;
   /** Picked choices, such as `"Black / M"`. */
   variant?: string;
+  /** Lines of text under the choices, such as `"Every month"` or `"Engraving: Ana"`. */
+  details?: string[];
   /** How many were bought. */
   quantity: number;
   /** Price of the whole line, already formatted. */
@@ -144,6 +146,11 @@ export function Order1({
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="font-medium text-foreground">{item.name}</span>
                     {item.variant && <span className="text-muted-foreground">{item.variant}</span>}
+                    {item.details?.map((detail) => (
+                      <span key={detail} className="break-words text-muted-foreground">
+                        {detail}
+                      </span>
+                    ))}
                     <span className="text-muted-foreground">Quantity: {item.quantity}</span>
                   </div>
                   <span className="font-medium text-foreground">{item.total}</span>

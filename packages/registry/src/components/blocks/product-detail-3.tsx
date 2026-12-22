@@ -14,9 +14,11 @@ import { NumberField } from "@/components/ui/number-field";
 import { Placeholder } from "@/components/ui/placeholder";
 import {
   type ProductOption,
+  type ProductPlan,
   type ProductVariant,
   ProductForm,
   ProductOptions,
+  ProductPlans,
   ProductPrice,
   ProductProvider,
   ProductSubmit,
@@ -24,7 +26,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
-export type { ProductOption, ProductVariant };
+export type { ProductOption, ProductPlan, ProductVariant };
 
 export interface ProductDetailSection {
   /** Heading of the section. */
@@ -52,6 +54,15 @@ export interface ProductDetail3Props {
   options?: ProductOption[];
   /** Price and stock of each combination of options, each described below. Leave it out when every choice costs the same and can be bought. */
   variants?: ProductVariant[];
+  /** Ways to pay, such as once, every month or every year, each described below. Leave it out when there is only one. */
+  plans?: ProductPlan[];
+  /**
+   * Heading of the plans.
+   * @defaultValue "Purchase options"
+   */
+  plansLabel?: string;
+  /** Fields of your own over the button, such as the text of an engraving. They are sent with the form. */
+  children?: React.ReactNode;
   /**
    * Shows the quantity field next to the button.
    * @defaultValue true
@@ -69,7 +80,7 @@ export interface ProductDetail3Props {
   soldOutLabel?: string;
   /** Sent with the form as `product`, so your cart knows which product it is. */
   productId?: string;
-  /** Where the form goes: a URL or a server action. A URL gets a POST request. It sends `product`, `variant`, each option by its `name` and `quantity`. */
+  /** Where the form goes: a URL or a server action. A URL gets a POST request. It sends `product`, `variant`, each option by its `name`, `plan`, `quantity` and your own fields. */
   action?: React.ComponentProps<"form">["action"];
   /** Short lines under the button, such as shipping or returns. Shows sample lines when left out. */
   highlights?: string[];
@@ -129,6 +140,9 @@ export function ProductDetail3({
   image = <Placeholder className="aspect-square" />,
   options = sampleOptions,
   variants,
+  plans,
+  plansLabel = "Purchase options",
+  children,
   quantity = true,
   addToCartLabel = "Add to cart",
   soldOutLabel = "Sold out",
@@ -139,7 +153,7 @@ export function ProductDetail3({
   className,
 }: ProductDetail3Props) {
   return (
-    <ProductProvider options={options} variants={variants}>
+    <ProductProvider options={options} variants={variants} plans={plans}>
       <section data-slot="product-detail" className={cn("w-full bg-background py-12 md:py-16", className)}>
         <Container className="flex flex-col gap-12 md:gap-16">
           <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-12">
@@ -174,6 +188,8 @@ export function ProductDetail3({
 
               <ProductForm action={action} productId={productId}>
                 <ProductOptions />
+                <ProductPlans label={plansLabel} />
+                {children}
                 <div className="flex gap-3">
                   {quantity && (
                     <NumberField name="quantity" min={1} defaultValue={1} aria-label="Quantity" className="h-12" />

@@ -19,6 +19,8 @@ export interface CartItem {
   href?: string;
   /** Picked choices, such as `"Black / M"`. */
   variant?: string;
+  /** Lines of text under the choices, such as `"Every month"` or `"Engraving: Ana"`. */
+  details?: string[];
   /** Price of one, already formatted. */
   price: string;
   /** Price of one before a discount, shown struck through. */
@@ -92,6 +94,8 @@ export interface Cart1Props {
   checkoutHref?: string;
   /** Short line under the checkout button. Shows sample text when left out. */
   note?: string;
+  /** Your own controls over the total, such as a note for the order. */
+  children?: React.ReactNode;
   /** What shows when there are no items, described below. Shows sample text when left out. */
   empty?: CartEmpty;
   /** Classes added to the section. */
@@ -266,6 +270,7 @@ export function Cart1({
   checkoutAction,
   checkoutHref,
   note = "Taxes are calculated at checkout.",
+  children,
   empty = { text: "Your cart is empty.", link: { label: "Continue shopping", href: "/" } },
   className,
 }: Cart1Props) {
@@ -301,6 +306,11 @@ export function Cart1({
                           <span className="font-medium text-foreground">{item.name}</span>
                         )}
                         {item.variant && <span className="text-muted-foreground">{item.variant}</span>}
+                        {item.details?.map((detail) => (
+                          <span key={detail} className="break-words text-muted-foreground">
+                            {detail}
+                          </span>
+                        ))}
                         <span className="flex flex-wrap gap-2 text-muted-foreground">
                           {item.price}
                           {item.compareAtPrice && <s>{item.compareAtPrice}</s>}
@@ -319,6 +329,7 @@ export function Cart1({
             </ul>
             <Card className="gap-6 lg:sticky lg:top-24">
               {discount && <Discount discount={discount} action={action} />}
+              {children}
               <Summary summary={summary} total={total} totalLabel={totalLabel} />
               <div className="flex flex-col gap-3">
                 <Checkout label={checkoutLabel} action={checkoutAction} href={checkoutHref} />

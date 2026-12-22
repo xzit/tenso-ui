@@ -80,7 +80,7 @@
       "name": "product-form",
       "type": "registry:ui",
       "title": "Product Form",
-      "description": "Options, price and add to cart button of a product, with price and stock for each variant.",
+      "description": "Options, price and add to cart button of a product, with price and stock for each variant, and subscription plans.",
       "category": "forms",
       "files": ["src/components/ui/product-form.tsx"]
     },

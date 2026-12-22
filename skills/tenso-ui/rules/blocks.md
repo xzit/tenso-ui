@@ -77,7 +77,7 @@ https://ui.tenso.co/docs/blocks/navbar-3 has the code of a cart in a side sheet,
 
 ## Stores: the block shows, the project decides
 
-`product-detail`, `cart` and `order` take text that is already formatted. Stock and prices per combination go in `variants`; leave `available` out when the store doesn't track stock. Changes arrive as form fields in `action`, so check prices and quantities again on the server.
+`product-detail`, `cart` and `order` take text that is already formatted. Stock and prices per combination go in `variants`; leave `available` out when the store doesn't track stock. Subscriptions go in `plans`, and fields such as an engraving inside `product-detail`, over its button. Show both in the cart with `details`. Changes arrive as form fields in `action`, so check prices and quantities again on the server.
 
 **Incorrect:** adding state to a cart block to compute its total.
 
