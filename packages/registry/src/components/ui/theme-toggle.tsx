@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { buttonClass } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const iconProps = {
   "aria-hidden": true,
@@ -25,6 +26,9 @@ const defaultDarkIcon = (
     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
   </svg>
 );
+
+// Both icons share one place: one turns and shrinks away while the other turns in.
+const iconClass = "flex transition-[rotate,scale,opacity] duration-200 ease-out motion-reduce:transition-none";
 
 /**
  * Switches the page and saves the choice. A choice that matches the system is forgotten instead, so the page goes
@@ -70,13 +74,22 @@ export function ThemeToggle({
         onClick?.(event);
         if (!event.defaultPrevented) toggleTheme();
       }}
-      className={buttonClass({ variant: "ghost", size: "icon", className })}
+      className={buttonClass({ variant: "ghost", size: "icon", className: cn("relative", className) })}
       {...props}
     >
-      <span data-slot="theme-toggle-light" className="contents [html.dark_&]:hidden">
+      <span
+        data-slot="theme-toggle-light"
+        className={cn(iconClass, "[html.dark_&]:-rotate-90 [html.dark_&]:scale-0 [html.dark_&]:opacity-0")}
+      >
         {lightIcon}
       </span>
-      <span data-slot="theme-toggle-dark" className="hidden [html.dark_&]:contents">
+      <span
+        data-slot="theme-toggle-dark"
+        className={cn(
+          iconClass,
+          "absolute rotate-90 scale-0 opacity-0 [html.dark_&]:rotate-0 [html.dark_&]:scale-100 [html.dark_&]:opacity-100",
+        )}
+      >
         {darkIcon}
       </span>
     </button>
