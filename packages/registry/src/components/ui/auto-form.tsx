@@ -52,9 +52,20 @@ export function AutoForm({
     };
   }, [delay]);
 
+  // Going back shows the page as it was left, with the change that sent the form. Its fields go back to what the page shows.
+  React.useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) formRef.current?.reset();
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
   return (
     <form
       ref={formRef}
+      // The same when the browser loads the page again and fills the fields in by itself.
+      autoComplete="off"
       data-slot="auto-form"
       onSubmit={(event) => {
         clearTimeout(timer.current);
