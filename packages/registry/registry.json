@@ -25,15 +25,16 @@
       "title": "Theme Toggle",
       "description": "Button that switches the page between light and dark mode.",
       "category": "actions",
+      "registryDependencies": ["theme-script"],
       "files": ["src/components/ui/theme-toggle.tsx"]
     },
     {
       "name": "theme-script",
-      "type": "registry:ui",
+      "type": "registry:lib",
       "title": "Theme Script",
       "description": "Script for the head that sets light or dark mode before the page paints.",
-      "category": "actions",
-      "files": ["src/components/ui/theme-script.tsx"]
+      "category": "lib",
+      "files": ["src/lib/theme-script.tsx"]
     },
     {
       "name": "input",

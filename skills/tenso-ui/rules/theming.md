@@ -48,9 +48,9 @@ npx tenso-ui theme create --style Care --color "#2f7d6d"
 
 Mid-tone colors can give weak text contrast on buttons. Check them after applying.
 
-## Light and dark mode comes from the primitives
+## Light and dark mode comes with tenso/ui
 
-`theme-script` in the `<head>` follows the system and remembers the choice; `theme-toggle` is the button. `create` already sets up the script.
+`theme-script` in the `<head>` follows the system and remembers the choice; `theme-toggle` is the button, and installs the script too, in `lib/theme-script`. `create` already sets up the script.
 
 **Incorrect:** installing `next-themes`, or writing `dark:` classes in blocks.
 
@@ -62,7 +62,7 @@ Mid-tone colors can give weak text contrast on buttons. Check them after applyin
 </Navbar1>
 ```
 
-In an existing project, add `<ThemeScript />` to the root document as https://ui.tenso.co/docs/primitives/theme-script shows for its framework.
+In an existing project, add `<ThemeScript />` to the root document as https://ui.tenso.co/docs/theming#light-and-dark-mode shows for its framework.
 
 ## Preview, then apply
 

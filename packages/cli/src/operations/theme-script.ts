@@ -14,7 +14,7 @@ function afterHead(source: string, line: string) {
  * Adds the script to a React root document: the tag in its `<head>`, and `suppressHydrationWarning` on `<html>`
  * because the script changes its class before React loads. Returns null when the file isn't shaped as expected.
  */
-export function withThemeScript(source: string, uiAlias: string): string | null {
+export function withThemeScript(source: string, module: string): string | null {
   if (source.includes(TAG)) return source;
   if (!/<html\b/.test(source)) return null;
   let next = source;
@@ -24,15 +24,15 @@ export function withThemeScript(source: string, uiAlias: string): string | null 
   next = afterHead(next, TAG);
   if (!next.includes(TAG)) return null;
   if (!next.includes("suppressHydrationWarning")) next = next.replace("<html ", "<html suppressHydrationWarning ");
-  return `import { ThemeScript } from "${uiAlias}/theme-script";\n${next}`;
+  return `import { ThemeScript } from "${module}";\n${next}`;
 }
 
 /** The same for an Astro page or layout, whose imports go in the frontmatter. */
-function withAstroThemeScript(source: string, uiAlias: string) {
+function withAstroThemeScript(source: string, module: string) {
   if (source.includes(TAG) || !source.startsWith("---\n")) return source;
   const next = afterHead(source, TAG);
   if (next === source) return source;
-  return next.replace("---\n", `---\nimport { ThemeScript } from "${uiAlias}/theme-script";\n`);
+  return next.replace("---\n", `---\nimport { ThemeScript } from "${module}";\n`);
 }
 
 function astroFiles(dir: string): string[] {
@@ -56,10 +56,11 @@ const ROOT_DOCUMENTS: Partial<Record<App, string>> = {
  * a flash. Only for new projects: elsewhere the root document is the user's. Returns the files it changed.
  */
 export function addThemeScript(cwd: string, app: App): string[] {
-  const ui = loadConfig(cwd).aliases.ui;
+  // It is installed next to utils.
+  const module = `${path.posix.dirname(loadConfig(cwd).aliases.utils)}/theme-script`;
   const edits: { file: string; edit: (source: string) => string | null }[] = [];
   const root = ROOT_DOCUMENTS[app];
-  if (root) edits.push({ file: path.join(cwd, root), edit: (source) => withThemeScript(source, ui) });
+  if (root) edits.push({ file: path.join(cwd, root), edit: (source) => withThemeScript(source, module) });
   if (app === "spa") {
     // React doesn't run a script it renders in the browser, so a page with no server render needs it in the HTML.
     edits.push({
@@ -70,7 +71,7 @@ export function addThemeScript(cwd: string, app: App): string[] {
   }
   if (app === "astro") {
     for (const file of astroFiles(path.join(cwd, "src"))) {
-      edits.push({ file, edit: (source) => withAstroThemeScript(source, ui) });
+      edits.push({ file, edit: (source) => withAstroThemeScript(source, module) });
     }
   }
   return edits.flatMap(({ file, edit }) => {

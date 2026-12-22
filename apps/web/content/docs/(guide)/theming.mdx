@@ -133,12 +133,94 @@ So `bg-primary-surface`, `text-destructive-muted-foreground` and `outline-destru
 
 ## Light and dark mode
 
-The page is dark when `<html>` has the `dark` class. Two primitives handle it:
+The page is dark when `<html>` has the `dark` class. Two things set it:
 
-- [Theme Script](/docs/primitives/theme-script) follows the reader's system and remembers their choice, with no flash on load. `tenso create` sets it up.
-- [Theme Toggle](/docs/primitives/theme-toggle) is the button to switch.
+- **A script in the `<head>`** follows the reader's system and remembers their choice. It runs before the page paints; without it, a dark page flashes white on every load.
+- **[Theme Toggle](/docs/primitives/theme-toggle)** is the button to switch.
 
-Without them, a site is always light. To keep a new site that way, remove `<ThemeScript />` from the `<head>`, or the script in `index.html` with Vite.
+Projects made with [`tenso create`](/docs/cli#create) already have the script. Without it, a site is always light. To keep a new site that way, remove `<ThemeScript />` from the `<head>`, or the script in `index.html` with Vite.
+
+### Add the script
+
+Theme Toggle installs it too. To get only the script, for a site that follows the system and has no button:
+
+<InstallCommand name="theme-script" />
+
+It goes to `lib/theme-script`, next to `utils`. Put it in the `<head>` of the root document and add `suppressHydrationWarning` to `<html>`, since the script changes its class before React loads.
+
+<Tabs items={["Next.js", "React Router", "TanStack Start", "Astro", "Vite"]}>
+  <Tab value="Next.js">
+
+```tsx title="app/layout.tsx"
+import type { ReactNode } from "react";
+import { ThemeScript } from "@/lib/theme-script";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+  </Tab>
+  <Tab value="React Router">
+
+In `app/root.tsx`:
+
+```tsx
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <ThemeScript />
+    <Meta />
+    <Links />
+  </head>
+```
+
+  </Tab>
+  <Tab value="TanStack Start">
+
+In `src/routes/__root.tsx`:
+
+```tsx
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <ThemeScript />
+    <HeadContent />
+  </head>
+```
+
+  </Tab>
+  <Tab value="Astro">
+
+In your layout, with no `client:` directive:
+
+```astro
+<head>
+  <ThemeScript />
+</head>
+```
+
+  </Tab>
+  <Tab value="Vite">
+
+A single-page app has no server render, so paste the script itself in the `<head>` of `index.html`:
+
+```html
+<script>
+  (()=>{const k="theme",r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),apply=()=>{let s=null;try{s=localStorage.getItem(k)}catch{}r.classList.toggle("dark",s==="dark"||(s!=="light"&&m.matches))};apply();m.addEventListener("change",apply);addEventListener("storage",e=>{if(e.key===k||e.key===null)apply()})})()
+</script>
+```
+
+  </Tab>
+</Tabs>
+
+- **Content Security Policy:** when yours blocks inline scripts, pass its `nonce` to `<ThemeScript />`.
+- **Astro's `<ClientRouter />`:** it replaces the classes of `<html>` when you change pages. Run the script again on the `astro:after-swap` event.
 
 ## Section colors
 

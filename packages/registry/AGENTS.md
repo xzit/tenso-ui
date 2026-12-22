@@ -16,11 +16,12 @@ The build fails, listing every problem, when a file uses a relative import, impo
 ```
 registry.json               manifest: one entry per item (name, type, title, description, category, files, dependencies)
 src/lib/utils.ts            cn(), re-exported from the `cn` package ("utils" item)
+src/lib/                    code with nothing to show (registry:lib), such as theme-script. Installed next to utils; other items can't import it
 src/components/ui/          primitives (registry:ui): button, card, dialog, accordion…
 src/components/blocks/      website blocks (registry:block): navbar-1, hero-1, pricing-1…
 ```
 
-Source files import with the same aliases a user project has (`@/components/ui/button`, `@/lib/utils`) so they typecheck and render on the site. The build rewrites them to placeholders (`{{ui}}`, `{{blocks}}`, `{{utils}}`) that the CLI resolves from the user's `wireframe.json`, and it derives `registryDependencies` from those imports. Never write `registryDependencies` by hand.
+Source files import with the same aliases a user project has (`@/components/ui/button`, `@/lib/utils`) so they typecheck and render on the site. The build rewrites them to placeholders (`{{ui}}`, `{{blocks}}`, `{{utils}}`) that the CLI resolves from the user's `wireframe.json`, and it derives `registryDependencies` from those imports. Never write `registryDependencies` by hand, except for an item that only works along with another it doesn't import, as `theme-toggle` does with `theme-script`.
 
 ## Component contract
 

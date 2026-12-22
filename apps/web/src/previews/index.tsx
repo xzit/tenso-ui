@@ -81,7 +81,6 @@ export const previews: Record<string, Preview> = {
   button: primitive(demos.ButtonDemo),
   "theme-toggle": primitive(demos.ThemeToggleDemo),
   // The script would fight the mode the docs pick for the preview, so its page shows the toggle.
-  "theme-script": primitive(demos.ThemeToggleDemo),
   input: primitive(demos.InputDemo),
   "number-field": primitive(demos.NumberFieldDemo),
   "auto-form": primitive(demos.AutoFormDemo),

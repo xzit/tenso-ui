@@ -429,7 +429,9 @@ async function setUpColorMode(dir: string, app: App) {
     console.log(pc.green(`✓ ${files.join(", ")} follows the system's light or dark mode`));
   } else {
     console.log(
-      pc.yellow("⚠ Couldn't find the page's <head>. See https://ui.tenso.co/docs/primitives/theme-script to add it."),
+      pc.yellow(
+        "⚠ Couldn't find the page's <head>. See https://ui.tenso.co/docs/theming#light-and-dark-mode to add it.",
+      ),
     );
   }
 }

@@ -102,7 +102,12 @@ describe("add", () => {
     assert.ok(!added.includes(dir), "no absolute paths");
     const again = await captureLog(() => addCommand(["badge"], dir, { skipInstall: true }));
     assert.match(again, /badge → components\/ui\/badge\.tsx already exists/);
-    assert.match(await captureLog(() => listCommand(dir, { type: "lib" })), /\n1 item\. /);
+    const [first] = JSON.parse(readFileSync(path.join(registryDir, "index.json"), "utf-8"));
+    writeFileSync(path.join(dir, "index.json"), JSON.stringify([first]));
+    const config = loadConfig(dir);
+    const one = pathToFileURL(dir).href + "/{name}.json";
+    saveConfig(dir, { ...config, registries: { ...config.registries, "@one": one } });
+    assert.match(await captureLog(() => listCommand(dir, { registry: "@one" })), /\n1 item\. /);
     assert.match(await captureLog(() => listCommand(dir, { type: "ui" })), /\n\d+ items\. /);
     await assert.rejects(listCommand(dir, { type: "foo" }), /Unknown type "foo"\. Use one of: ui, block, lib/);
     rmSync(dir, { recursive: true, force: true });
@@ -1529,11 +1534,28 @@ describe("light and dark mode in new projects", () => {
     rmSync(dir, { recursive: true, force: true });
     return { changed, again, read };
   };
-  const importLine = 'import { ThemeScript } from "@/components/ui/theme-script";';
+  const importLine = 'import { ThemeScript } from "@/lib/theme-script";';
 
-  test("the script for plain HTML is the one of the theme-script primitive", () => {
+  test("the script for plain HTML is the one of theme-script", () => {
     const item = JSON.parse(readFileSync(path.join(registryDir, "theme-script.json"), "utf-8"));
     assert.ok(item.files[0].content.includes(THEME_SCRIPT));
+  });
+
+  test("theme-toggle brings the script, next to utils wherever that is", async () => {
+    const dir = project();
+    await initProject(dir);
+    const config = loadConfig(dir);
+    const toggle = JSON.parse(readFileSync(path.join(registryDir, "theme-toggle.json"), "utf-8"));
+    assert.ok(toggle.registryDependencies.includes("theme-script"));
+    const { target } = JSON.parse(readFileSync(path.join(registryDir, "theme-script.json"), "utf-8")).files[0];
+    const placed = (utils: string) =>
+      resolveTargetPath(target, { ...config, aliases: { ...config.aliases, utils } }, dir);
+    assert.equal(
+      placed("@/lib/utils"),
+      path.join(path.dirname(resolveTargetPath("{{utils}}.ts", config, dir)), "theme-script.tsx"),
+    );
+    assert.ok(placed("@/shared/cn").endsWith(path.join("shared", "theme-script.tsx")));
+    rmSync(dir, { recursive: true, force: true });
   });
 
   test("React root documents get the tag in their head once, and the hydration flag", async () => {
