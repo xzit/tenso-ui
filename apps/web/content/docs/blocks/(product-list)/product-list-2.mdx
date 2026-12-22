@@ -38,7 +38,7 @@ export default function Page() {
 }
 ```
 
-The filters and the sort menu are one GET form, so your page receives them as URL parameters, such as `?size=m&sort=newest`. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+The filters and the sort menu are one GET form, so your page receives them as URL parameters, such as `?size=m&sort=newest`. Mark the current ones with `checked` and `selected`. Pass `autoApply` to send them on every change, without the button. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
 
 ## Props
 
@@ -51,6 +51,10 @@ The filters and the sort menu are one GET form, so your page receives them as UR
 ### Each product
 
 <AutoTypeTable path="components/blocks/product-list-2.tsx" name="ProductSummary" />
+
+### Each sort option
+
+<AutoTypeTable path="components/blocks/product-list-2.tsx" name="SortOption" />
 
 ## Parts
 

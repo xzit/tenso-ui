@@ -28,6 +28,8 @@
     "---Ecommerce---",
     "(product-list)",
     "(product-detail)",
+    "(cart)",
+    "(order)",
     "---Utility---",
     "(not-found)"
   ]

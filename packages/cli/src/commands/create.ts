@@ -7,8 +7,10 @@ import { childEnv, type PackageManager } from "../package-manager.js";
 import { decodePreset, encodePreset, uiSchema, type App, type Ui } from "@tenso-ui/core";
 import { defaultConfig, loadConfig, saveConfig } from "../config.js";
 import { pageComponentName, resolveLayout, routeSegments } from "../operations/page.js";
+import { addThemeScript } from "../operations/theme-script.js";
 import { parseJsonc } from "../project-paths.js";
 import { resolveTheme } from "../theme-client.js";
+import { addCommand } from "./add.js";
 import { initCommand } from "./init.js";
 import { addLayoutCommand, addPageCommand } from "./page.js";
 import { applyFonts, themeUseCommand } from "./theme.js";
@@ -417,6 +419,21 @@ export function assertPackageManager(pm: PackageManager) {
   }
 }
 
+/** Makes the new site follow the system's light or dark mode. Runs last: Astro's `<head>` is in the pages written above. */
+async function setUpColorMode(dir: string, app: App) {
+  console.log(pc.bold("\nLight and dark mode"));
+  // A single-page app gets the plain script in index.html, with no component to install.
+  if (app !== "spa") await addCommand(["theme-script"], dir);
+  const files = addThemeScript(dir, app);
+  if (files.length > 0) {
+    console.log(pc.green(`✓ ${files.join(", ")} follows the system's light or dark mode`));
+  } else {
+    console.log(
+      pc.yellow("⚠ Couldn't find the page's <head>. See https://ui.tenso.co/docs/primitives/theme-script to add it."),
+    );
+  }
+}
+
 function isUsableTarget(dir: string) {
   return !existsSync(dir) || readdirSync(dir).length === 0;
 }
@@ -507,6 +524,8 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
   const pages = example ? [{ route: "/", segments: [], code: STARTER_PRESET }] : specs;
   const layout = opts.layout ?? (example ? STARTER_LAYOUT : undefined);
   if (pages.length > 0) await writePages(dir, starter, pages, layout, opts.content);
+
+  await setUpColorMode(dir, starter.app);
 
   const dev = pm === "npm" ? "npm run dev" : `${pm} dev`;
   console.log(`\n${pc.green("Done.")} Next steps:\n\n  cd ${path.relative(cwd, dir) || "."}\n  ${dev}\n`);

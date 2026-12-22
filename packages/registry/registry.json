@@ -20,6 +20,22 @@
       "files": ["src/components/ui/button.tsx"]
     },
     {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Button that switches the page between light and dark mode.",
+      "category": "actions",
+      "files": ["src/components/ui/theme-toggle.tsx"]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:ui",
+      "title": "Theme Script",
+      "description": "Script for the head that sets light or dark mode before the page paints.",
+      "category": "actions",
+      "files": ["src/components/ui/theme-script.tsx"]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -42,6 +58,30 @@
       "description": "A row of buttons where one is selected, built on native radio inputs.",
       "category": "forms",
       "files": ["src/components/ui/toggle-group.tsx"]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "Native number input with buttons to lower and raise it.",
+      "category": "forms",
+      "files": ["src/components/ui/number-field.tsx"]
+    },
+    {
+      "name": "auto-form",
+      "type": "registry:ui",
+      "title": "Auto Form",
+      "description": "A form that sends itself when one of its fields changes.",
+      "category": "forms",
+      "files": ["src/components/ui/auto-form.tsx"]
+    },
+    {
+      "name": "product-form",
+      "type": "registry:ui",
+      "title": "Product Form",
+      "description": "Options, price and add to cart button of a product, with price and stock for each variant.",
+      "category": "forms",
+      "files": ["src/components/ui/product-form.tsx"]
     },
     {
       "name": "label",
@@ -506,6 +546,30 @@
       "description": "Compact product page with one image, a buy panel and tabs for details.",
       "category": "product-detail",
       "files": ["src/components/blocks/product-detail-3.tsx"]
+    },
+    {
+      "name": "cart-1",
+      "type": "registry:block",
+      "title": "Cart 1",
+      "description": "Cart page with the items on one side and a summary with a discount code and checkout on the other.",
+      "category": "cart",
+      "files": ["src/components/blocks/cart-1.tsx"]
+    },
+    {
+      "name": "cart-2",
+      "type": "registry:block",
+      "title": "Cart 2",
+      "description": "Narrow cart in one column, made to fill a side sheet.",
+      "category": "cart",
+      "files": ["src/components/blocks/cart-2.tsx"]
+    },
+    {
+      "name": "order-1",
+      "type": "registry:block",
+      "title": "Order 1",
+      "description": "Order confirmation with its status, items, totals and shipping details.",
+      "category": "order",
+      "files": ["src/components/blocks/order-1.tsx"]
     },
     {
       "name": "faq-1",

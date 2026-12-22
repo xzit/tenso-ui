@@ -5,6 +5,8 @@ import { BlogList3 } from "@/components/blocks/blog-list-3";
 import { BlogPost1 } from "@/components/blocks/blog-post-1";
 import { BlogPost2 } from "@/components/blocks/blog-post-2";
 import { BlogPost3 } from "@/components/blocks/blog-post-3";
+import { Cart1 } from "@/components/blocks/cart-1";
+import { Cart2 } from "@/components/blocks/cart-2";
 import { Contact1 } from "@/components/blocks/contact-1";
 import { Contact2 } from "@/components/blocks/contact-2";
 import { Contact3 } from "@/components/blocks/contact-3";
@@ -44,6 +46,7 @@ import { Newsletter3 } from "@/components/blocks/newsletter-3";
 import { NotFound1 } from "@/components/blocks/not-found-1";
 import { NotFound2 } from "@/components/blocks/not-found-2";
 import { NotFound3 } from "@/components/blocks/not-found-3";
+import { Order1 } from "@/components/blocks/order-1";
 import { Pricing1 } from "@/components/blocks/pricing-1";
 import { Pricing2 } from "@/components/blocks/pricing-2";
 import { Pricing3 } from "@/components/blocks/pricing-3";
@@ -76,7 +79,13 @@ const block = (component: ComponentType): Preview => ({ component, kind: "block"
 
 export const previews: Record<string, Preview> = {
   button: primitive(demos.ButtonDemo),
+  "theme-toggle": primitive(demos.ThemeToggleDemo),
+  // The script would fight the mode the docs pick for the preview, so its page shows the toggle.
+  "theme-script": primitive(demos.ThemeToggleDemo),
   input: primitive(demos.InputDemo),
+  "number-field": primitive(demos.NumberFieldDemo),
+  "auto-form": primitive(demos.AutoFormDemo),
+  "product-form": primitive(demos.ProductFormDemo),
   textarea: primitive(demos.TextareaDemo),
   label: primitive(demos.LabelDemo),
   badge: primitive(demos.BadgeDemo),
@@ -137,6 +146,9 @@ export const previews: Record<string, Preview> = {
   "product-detail-1": block(() => <ProductDetail1 />),
   "product-detail-2": block(() => <ProductDetail2 />),
   "product-detail-3": block(() => <ProductDetail3 />),
+  "cart-1": block(() => <Cart1 />),
+  "cart-2": block(() => <Cart2 className="p-6" />),
+  "order-1": block(() => <Order1 />),
   "faq-1": block(() => <Faq1 />),
   "faq-2": block(() => <Faq2 />),
   "faq-3": block(() => <Faq3 />),

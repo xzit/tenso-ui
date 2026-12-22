@@ -18,6 +18,8 @@ const STUBS: Record<string, string> = {
     "export const subscribe = async (_: FormData) => {};",
     "export const sendMessage = async (_: FormData) => {};",
     "export const addToCart = async (_: FormData) => {};",
+    "export const updateCart = async (_: FormData) => {};",
+    "export const startCheckout = async (_: FormData) => {};",
   ].join("\n"),
   "icons.tsx": [
     'import type * as React from "react";',

@@ -12,6 +12,8 @@ import {
   encodePreset,
   encodeThemeId,
   parseTensoConfig,
+  THEME_SCRIPT,
+  type App,
   TOKEN_LAYER_ANCHOR,
   tokenLayerCss,
 } from "@tenso-ui/core";
@@ -1507,5 +1509,83 @@ describe("init and add guard rails", () => {
     );
     assert.equal(result.status, 1);
     assert.match(result.stderr, /--json only works with add page and add layout/);
+  });
+});
+
+describe("light and dark mode in new projects", () => {
+  const starter = async (app: App, files: Record<string, string>) => {
+    const dir = project();
+    await initProject(dir);
+    for (const [file, content] of Object.entries(files)) {
+      mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+      writeFileSync(path.join(dir, file), content);
+    }
+    const { addThemeScript } = await import("../src/operations/theme-script.js");
+    const changed = addThemeScript(dir, app);
+    const again = addThemeScript(dir, app);
+    const read = Object.fromEntries(
+      Object.keys(files).map((file) => [file, readFileSync(path.join(dir, file), "utf-8")]),
+    );
+    rmSync(dir, { recursive: true, force: true });
+    return { changed, again, read };
+  };
+  const importLine = 'import { ThemeScript } from "@/components/ui/theme-script";';
+
+  test("the script for plain HTML is the one of the theme-script primitive", () => {
+    const item = JSON.parse(readFileSync(path.join(registryDir, "theme-script.json"), "utf-8"));
+    assert.ok(item.files[0].content.includes(THEME_SCRIPT));
+  });
+
+  test("React root documents get the tag in their head once, and the hydration flag", async () => {
+    const roots: [App, string, string][] = [
+      [
+        "next",
+        "src/app/layout.tsx",
+        '    <html lang="en" className="antialiased">\n      <body>{children}</body>\n    </html>',
+      ],
+      [
+        "react-router",
+        "app/root.tsx",
+        '    <html lang="en">\n      <head>\n        <Meta />\n      </head>\n      <body />\n    </html>',
+      ],
+      [
+        "tanstack",
+        "src/routes/__root.tsx",
+        '    <html lang="en">\n      <head>\n        <HeadContent />\n      </head>\n      <body />\n    </html>',
+      ],
+    ];
+    for (const [app, file, source] of roots) {
+      const { changed, again, read } = await starter(app, { [file]: source });
+      assert.deepEqual(changed, [file]);
+      assert.deepEqual(again, [], "a second run changes nothing");
+      assert.ok(read[file]!.startsWith(importLine), app);
+      assert.match(read[file]!, /<html suppressHydrationWarning lang="en"/);
+      assert.match(read[file]!, /<head>\n {8}<ThemeScript \/>\n/);
+      assert.equal(read[file]!.match(/<ThemeScript \/>/g)!.length, 1);
+    }
+  });
+
+  test("Vite gets the plain script in index.html", async () => {
+    const { changed, read } = await starter("spa", {
+      "index.html": '<!doctype html>\n<html lang="en">\n  <head>\n    <title>x</title>\n  </head>\n</html>\n',
+    });
+    assert.deepEqual(changed, ["index.html"]);
+    assert.ok(read["index.html"]!.includes(`  <head>\n    <script>${THEME_SCRIPT}</script>\n    <title>`));
+  });
+
+  test("Astro gets it in every file with a head, and only there", async () => {
+    const { changed, read } = await starter("astro", {
+      "src/layouts/SiteLayout.astro":
+        '---\nimport "../x.css";\n---\n\n<html lang="en">\n  <head>\n  </head>\n</html>\n',
+      "src/pages/index.astro": "---\n---\n\n<SiteLayout />\n",
+    });
+    assert.deepEqual(changed, ["src/layouts/SiteLayout.astro"]);
+    assert.ok(read["src/layouts/SiteLayout.astro"]!.startsWith(`---\n${importLine}\n`));
+  });
+
+  test("a root document it doesn't recognize is left alone", async () => {
+    const { changed, read } = await starter("next", { "src/app/layout.tsx": "export default () => null;\n" });
+    assert.deepEqual(changed, []);
+    assert.equal(read["src/app/layout.tsx"], "export default () => null;\n");
   });
 });

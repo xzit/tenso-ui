@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { AutoForm } from "@/components/ui/auto-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -53,6 +54,8 @@ export interface SortOption {
   label: string;
   /** Value sent as `sort` when the option is picked. */
   value: string;
+  /** Marks the option the page is sorted by now. The first one shows when none is marked. */
+  selected?: boolean;
 }
 
 export interface ProductPagination {
@@ -79,6 +82,11 @@ export interface ProductList2Props {
    * @defaultValue "Apply filters"
    */
   applyLabel?: string;
+  /**
+   * Sends the form as soon as a filter or the sort menu changes, without the button. The sort menu always does when there are no filters.
+   * @defaultValue false
+   */
+  autoApply?: boolean;
   /** URL the filter form goes to. Leave it out to reload the same page with the new parameters. */
   action?: string;
   /** Options of the sort menu over the grid. An empty list hides the menu. Shows sample options when left out. */
@@ -151,12 +159,14 @@ export function ProductList2({
   products = sampleProducts,
   filters = sampleFilters,
   applyLabel = "Apply filters",
+  autoApply = false,
   action,
   sortOptions = sampleSortOptions,
   pagination = samplePagination,
   className,
 }: ProductList2Props) {
   const formId = React.useId();
+  const FilterForm = autoApply ? AutoForm : "form";
   return (
     <section data-slot="product-list" className={cn("w-full bg-background py-12 md:py-16", className)}>
       <Container>
@@ -167,7 +177,7 @@ export function ProductList2({
         >
           {filters.length > 0 && (
             <aside data-slot="product-filters" aria-label="Filters">
-              <form id={formId} method="get" action={action} className="flex flex-col gap-4">
+              <FilterForm id={formId} method="get" action={action} className="flex flex-col gap-4">
                 <Accordion>
                   {filters.map((filter) => (
                     <AccordionItem key={filter.name} open={filter.open}>
@@ -192,21 +202,26 @@ export function ProductList2({
                     </AccordionItem>
                   ))}
                 </Accordion>
-                <Button type="submit" variant="outline">
-                  {applyLabel}
-                </Button>
-              </form>
+                {!autoApply && (
+                  <Button type="submit" variant="outline">
+                    {applyLabel}
+                  </Button>
+                )}
+              </FilterForm>
             </aside>
           )}
 
           <div className="flex flex-col gap-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               {resultCount && <p className="text-sm text-muted-foreground">{resultCount}</p>}
+              {/* With no sidebar there is no filter form, so the sort menu gets one of its own. */}
+              {filters.length === 0 && sortOptions.length > 0 && <AutoForm id={formId} method="get" action={action} />}
               {sortOptions.length > 0 && (
                 <Select
                   name="sort"
-                  form={filters.length > 0 ? formId : undefined}
+                  form={formId}
                   aria-label="Sort products"
+                  defaultValue={sortOptions.find((option) => option.selected)?.value}
                   className="w-48"
                 >
                   {sortOptions.map((option) => (

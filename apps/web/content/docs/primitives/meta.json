@@ -7,6 +7,7 @@
     "[LayoutGrid][Overview](/docs/primitives)",
     "---Components---",
     "accordion",
+    "auto-form",
     "avatar",
     "badge",
     "breadcrumb",
@@ -19,12 +20,16 @@
     "icon-box",
     "input",
     "label",
+    "number-field",
     "pagination",
     "placeholder",
+    "product-form",
     "select",
     "separator",
     "tabs",
     "textarea",
+    "theme-script",
+    "theme-toggle",
     "toggle-group"
   ]
 }

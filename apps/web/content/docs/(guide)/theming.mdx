@@ -131,6 +131,15 @@ So `bg-primary-surface`, `text-destructive-muted-foreground` and `outline-destru
 | Error alerts, sale labels | `bg-destructive-muted`, `border-destructive-border`, `text-destructive-muted-foreground` |
 | Delete buttons | `bg-destructive`, `hover:bg-destructive-hover`, `text-destructive-foreground` |
 
+## Light and dark mode
+
+The page is dark when `<html>` has the `dark` class. Two primitives handle it:
+
+- [Theme Script](/docs/primitives/theme-script) follows the reader's system and remembers their choice, with no flash on load. `tenso create` sets it up.
+- [Theme Toggle](/docs/primitives/theme-toggle) is the button to switch.
+
+Without them, a site is always light. To keep a new site that way, remove `<ThemeScript />` from the `<head>`, or the script in `index.html` with Vite.
+
 ## Section colors
 
 Blocks use the page colors, and a few have their own: [Header 1](/docs/blocks/header-1) is a surface band and [CTA 3](/docs/blocks/cta-3) a band in the primary color. To change a block's colors, pass classes to it:

@@ -8,24 +8,23 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { NumberField } from "@/components/ui/number-field";
 import { Placeholder } from "@/components/ui/placeholder";
+import {
+  type ProductOption,
+  type ProductVariant,
+  ProductForm,
+  ProductOptions,
+  ProductPrice,
+  ProductProvider,
+  ProductSubmit,
+} from "@/components/ui/product-form";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 
-export interface ProductOption {
-  /** Heading of the option, such as `"Color"`. */
-  label: string;
-  /** Name sent with the form, such as `"color"`. */
-  name: string;
-  /** Choices, shown as buttons. The first one starts picked. */
-  values: string[];
-}
+export type { ProductOption, ProductVariant };
 
 export interface ProductDetailSection {
   /** Heading of the section. */
@@ -51,6 +50,8 @@ export interface ProductDetail3Props {
   image?: React.ReactNode;
   /** Choices such as color and size, each described below. Shows sample options when left out. */
   options?: ProductOption[];
+  /** Price and stock of each combination of options, each described below. Leave it out when every choice costs the same and can be bought. */
+  variants?: ProductVariant[];
   /**
    * Shows the quantity field next to the button.
    * @defaultValue true
@@ -61,9 +62,14 @@ export interface ProductDetail3Props {
    * @defaultValue "Add to cart"
    */
   addToCartLabel?: string;
+  /**
+   * Text of the button when the picked variant is out of stock.
+   * @defaultValue "Sold out"
+   */
+  soldOutLabel?: string;
   /** Sent with the form as `product`, so your cart knows which product it is. */
   productId?: string;
-  /** Where the form goes: a URL or a server action. A URL gets a POST request. It sends `product`, each option by its `name` and `quantity`. */
+  /** Where the form goes: a URL or a server action. A URL gets a POST request. It sends `product`, `variant`, each option by its `name` and `quantity`. */
   action?: React.ComponentProps<"form">["action"];
   /** Short lines under the button, such as shipping or returns. Shows sample lines when left out. */
   highlights?: string[];
@@ -122,130 +128,97 @@ export function ProductDetail3({
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.",
   image = <Placeholder className="aspect-square" />,
   options = sampleOptions,
+  variants,
   quantity = true,
   addToCartLabel = "Add to cart",
+  soldOutLabel = "Sold out",
   productId,
   action,
   highlights = ["Free shipping on orders over $50", "Free returns within 30 days"],
   details = sampleDetails,
   className,
 }: ProductDetail3Props) {
-  const quantityId = React.useId();
   return (
-    <section data-slot="product-detail" className={cn("w-full bg-background py-12 md:py-16", className)}>
-      <Container className="flex flex-col gap-12 md:gap-16">
-        <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-12">
-          <div data-slot="product-gallery">{image}</div>
+    <ProductProvider options={options} variants={variants}>
+      <section data-slot="product-detail" className={cn("w-full bg-background py-12 md:py-16", className)}>
+        <Container className="flex flex-col gap-12 md:gap-16">
+          <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-12">
+            <div data-slot="product-gallery">{image}</div>
 
-          <div className="flex flex-col gap-6">
-            {breadcrumbs.length > 0 && (
-              <Breadcrumb>
-                <BreadcrumbList>
-                  {breadcrumbs.map((crumb) => (
-                    <React.Fragment key={crumb.href}>
-                      <BreadcrumbItem>
-                        <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
-                      </BreadcrumbItem>
-                      <BreadcrumbSeparator />
-                    </React.Fragment>
-                  ))}
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{name}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-            )}
-
-            <div className="flex flex-col items-start gap-3">
-              {badge && <Badge>{badge}</Badge>}
-              <Heading as="h1">{name}</Heading>
-              <p className="flex flex-wrap items-baseline gap-3 text-xl">
-                <span className="font-medium text-foreground">{price}</span>
-                {compareAtPrice && <s className="text-base text-muted-foreground">{compareAtPrice}</s>}
-              </p>
-            </div>
-
-            {description && <p className="text-muted-foreground">{description}</p>}
-
-            {/* A URL needs POST, or the browser puts the fields in the query string. A server action
-
-                posts on its own, and React rejects a method next to it. */}
-
-            <form
-              action={action}
-              method={typeof action === "string" ? "post" : undefined}
-              className="flex flex-col gap-6"
-            >
-              {productId && <input type="hidden" name="product" value={productId} />}
-              {options.map((option) => (
-                <fieldset key={option.name}>
-                  <legend className="mb-3 text-sm font-medium text-foreground">{option.label}</legend>
-                  <ToggleGroup name={option.name} defaultValue={option.values[0]}>
-                    {option.values.map((value) => (
-                      <ToggleGroupItem key={value} value={value}>
-                        {value}
-                      </ToggleGroupItem>
+            <div className="flex flex-col gap-6">
+              {breadcrumbs.length > 0 && (
+                <Breadcrumb>
+                  <BreadcrumbList>
+                    {breadcrumbs.map((crumb) => (
+                      <React.Fragment key={crumb.href}>
+                        <BreadcrumbItem>
+                          <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator />
+                      </React.Fragment>
                     ))}
-                  </ToggleGroup>
-                </fieldset>
-              ))}
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>{name}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
+              )}
 
-              <div className="flex gap-3">
-                {quantity && (
-                  <div className="w-20 shrink-0">
-                    <Label htmlFor={quantityId} className="sr-only">
-                      Quantity
-                    </Label>
-                    <Input
-                      id={quantityId}
-                      name="quantity"
-                      type="number"
-                      min={1}
-                      defaultValue={1}
-                      className="h-12 text-center"
-                    />
-                  </div>
-                )}
-                <Button type="submit" size="lg" className="flex-1">
-                  {addToCartLabel}
-                </Button>
+              <div className="flex flex-col items-start gap-3">
+                {badge && <Badge>{badge}</Badge>}
+                <Heading as="h1">{name}</Heading>
+                <ProductPrice price={price} compareAtPrice={compareAtPrice} />
               </div>
-            </form>
 
-            {highlights.length > 0 && (
-              <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
-                {highlights.map((line) => (
-                  <li key={line} className="flex gap-2">
-                    {checkIcon}
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            )}
+              {description && <p className="text-muted-foreground">{description}</p>}
+
+              <ProductForm action={action} productId={productId}>
+                <ProductOptions />
+                <div className="flex gap-3">
+                  {quantity && (
+                    <NumberField name="quantity" min={1} defaultValue={1} aria-label="Quantity" className="h-12" />
+                  )}
+                  <ProductSubmit soldOutLabel={soldOutLabel} className="flex-1">
+                    {addToCartLabel}
+                  </ProductSubmit>
+                </div>
+              </ProductForm>
+
+              {highlights.length > 0 && (
+                <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+                  {highlights.map((line) => (
+                    <li key={line} className="flex gap-2">
+                      {checkIcon}
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
-        </div>
 
-        {details.length > 0 && (
-          <Tabs defaultValue="0">
-            <TabsList variant="underline">
+          {details.length > 0 && (
+            <Tabs defaultValue="0">
+              <TabsList variant="underline">
+                {details.map((section, index) => (
+                  <TabsTrigger key={section.title} value={String(index)}>
+                    {section.title}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
               {details.map((section, index) => (
-                <TabsTrigger key={section.title} value={String(index)}>
-                  {section.title}
-                </TabsTrigger>
+                <TabsContent
+                  key={section.title}
+                  value={String(index)}
+                  className="max-w-3xl leading-7 text-muted-foreground"
+                >
+                  {section.content}
+                </TabsContent>
               ))}
-            </TabsList>
-            {details.map((section, index) => (
-              <TabsContent
-                key={section.title}
-                value={String(index)}
-                className="max-w-3xl leading-7 text-muted-foreground"
-              >
-                {section.content}
-              </TabsContent>
-            ))}
-          </Tabs>
-        )}
-      </Container>
-    </section>
+            </Tabs>
+          )}
+        </Container>
+      </section>
+    </ProductProvider>
   );
 }

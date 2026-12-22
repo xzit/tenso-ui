@@ -1,0 +1,60 @@
+---
+title: Cart 2
+description: "Narrow cart in one column, made to fill a side sheet."
+full: true
+seoTitle: "Cart 2: side cart for Tailwind CSS"
+seoDescription: "Narrow shopping cart in one column, made to fill a side sheet. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="cart-2" height={800} />
+
+## Installation
+
+<InstallCommand name="cart-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Cart2 } from "@/components/blocks/cart-2";
+import { buttonClass } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { startCheckout, updateCart } from "./actions";
+
+export default function Page() {
+  return (
+    <Dialog>
+      <DialogTrigger className={buttonClass({ variant: "outline" })}>Open cart</DialogTrigger>
+      <DialogContent side="right" className="w-96">
+        <DialogTitle>Cart</DialogTitle>
+        <Cart2 title="" action={updateCart} checkoutAction={startCheckout} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+In a [Dialog](/docs/primitives/dialog), the items scroll and the total stays in view. [Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar. It takes the same props and sends the same fields as [Cart 1](/docs/blocks/cart-1#usage). To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/cart-2.tsx" name="Cart2Props" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/cart-2.tsx" name="CartItem" />
+
+### Each summary row
+
+<AutoTypeTable path="components/blocks/cart-2.tsx" name="CartSummaryRow" />
+
+### Discount field
+
+<AutoTypeTable path="components/blocks/cart-2.tsx" name="CartDiscount" />
+
+### Empty cart
+
+<AutoTypeTable path="components/blocks/cart-2.tsx" name="CartEmpty" />
+
+## Parts
+
+`cart` (the cart), `cart-items` (the list), `cart-item` (each line) and `cart-summary` (the amounts).

@@ -1,0 +1,56 @@
+---
+title: Order 1
+description: "Order confirmation with its status, items, totals and shipping details."
+full: true
+seoTitle: "Order 1: order confirmation for Tailwind CSS"
+seoDescription: "Order confirmation with its status, items, totals and shipping details. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="order-1" height={1000} />
+
+## Installation
+
+<InstallCommand name="order-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Order1 } from "@/components/blocks/order-1";
+
+export default function Page() {
+  return (
+    <Order1
+      status="pending"
+      title="We're waiting for your payment"
+      description="Bank transfers take up to two days. We'll email you when it arrives."
+      reference="Order #1024"
+      items={[{ name: "Linen shirt", variant: "Sand / M", quantity: 2, total: "$96.00" }]}
+      summary={[{ label: "Subtotal", value: "$96.00" }]}
+      total="$96.00"
+      details={[{ title: "Payment method", lines: ["Bank transfer"] }]}
+    />
+  );
+}
+```
+
+`status` sets the icon and its color, and the text is yours to match it. To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+
+## Props
+
+<AutoTypeTable path="components/blocks/order-1.tsx" name="Order1Props" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/order-1.tsx" name="OrderItem" />
+
+### Each summary row
+
+<AutoTypeTable path="components/blocks/order-1.tsx" name="OrderSummaryRow" />
+
+### Each detail
+
+<AutoTypeTable path="components/blocks/order-1.tsx" name="OrderDetail" />
+
+## Parts
+
+`order` (the section, with `data-status`), `order-items` (the list), `order-summary` (the amounts) and `order-details` (the facts under them).

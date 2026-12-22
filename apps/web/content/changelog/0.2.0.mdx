@@ -1,0 +1,26 @@
+---
+title: 0.2.0
+description: Light and dark mode, a cart and an order page, and variants for products.
+date: 2026-12-22
+---
+
+### Light and dark mode
+
+- [Theme Toggle](/docs/primitives/theme-toggle) is a button that switches the page between light and dark mode, and [Theme Script](/docs/primitives/theme-script) remembers the choice with no flash on load.
+- New projects made with `tenso create` follow the reader's system. Projects you already have stay as they are until you [add the script](/docs/theming#light-and-dark-mode).
+- Every navbar takes your own controls inside it, such as the toggle.
+
+### Online stores
+
+- [Cart 1](/docs/blocks/cart-1) is a cart page and [Cart 2](/docs/blocks/cart-2) a narrow one for a side sheet, with quantities, a discount code and totals. [Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar.
+- [Order 1](/docs/blocks/order-1) confirms an order that is paid, pending or failed.
+- The three [product detail](/docs/blocks/product-detail) blocks take `variants`: a price and stock for each combination, such as black in size M. Sold out choices are crossed out.
+- The sort menu of [Product list 1](/docs/blocks/product-list-1) works on its own, and [Product list 2](/docs/blocks/product-list-2) can apply its filters without the button. Both can show the current sort.
+- /builder has page templates for the cart and the order.
+
+### Primitives
+
+- [Number Field](/docs/primitives/number-field) is a number input with buttons, now used for quantities in the product blocks.
+- [Auto Form](/docs/primitives/auto-form) sends itself when a field changes, and [Product Form](/docs/primitives/product-form) has the parts of a product page with variants.
+- [Dialog](/docs/primitives/dialog#open-it-from-elsewhere) takes `open` and `onOpenChange`, so you can open it from your own code.
+- [Badge](/docs/primitives/badge) has a `count` size for a number over an icon.

@@ -152,7 +152,7 @@ const homeJsonLd = [
  * change it with each one; null hides it.
  */
 const announcement: { text: string; href: string } | null = {
-  text: "0.1.1: a skill for AI coding agents",
+  text: "0.2.0: dark mode, carts and product variants",
   href: "/docs/changelog",
 };
 

@@ -1,0 +1,81 @@
+---
+title: Product Form
+description: "Options, price and add to cart button of a product, with price and stock for each variant."
+seoTitle: "Tailwind CSS product variant picker"
+seoDescription: "Options, price and add to cart button of a product, with price and stock for each variant. A free Tailwind CSS component for your project."
+---
+
+<ComponentPreview name="product-form" height={380} />
+
+## Installation
+
+<InstallCommand name="product-form" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { ProductForm, ProductOptions, ProductPrice, ProductProvider, ProductSubmit } from "@/components/ui/product-form";
+import { addToCart } from "./actions";
+
+export default function Page() {
+  return (
+    <ProductProvider
+      options={[
+        { label: "Color", name: "color", values: ["Black", "White"] },
+        { label: "Size", name: "size", values: ["S", "M"] },
+      ]}
+      variants={[
+        { id: "black-s", options: { color: "Black", size: "S" }, price: "$48.00" },
+        { id: "black-m", options: { color: "Black", size: "M" }, price: "$52.00", available: false },
+        { id: "white-s", options: { color: "White", size: "S" }, price: "$48.00" },
+      ]}
+    >
+      <ProductPrice price="$48.00" />
+      <ProductForm action={addToCart} productId="linen-shirt">
+        <ProductOptions />
+        <ProductSubmit>Add to cart</ProductSubmit>
+      </ProductForm>
+    </ProductProvider>
+  );
+}
+```
+
+The [product detail](/docs/blocks/product-detail) blocks are built with it. Use it on its own to lay out a product page your way. The form sends `product`, `variant` (the `id`), each option by its `name` and any field you put inside, such as a [Number Field](/docs/primitives/number-field).
+
+| A choice | Shows |
+| --- | --- |
+| Can be bought with the other picked choices | As usual |
+| Sold out or missing with the other picked choices | Crossed out, but it can be picked |
+| Sold out in every combination | Disabled |
+
+`useProductVariant()` gives the picked variant to parts of your own, such as a gallery.
+
+## Props
+
+`ProductProvider` takes these:
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductProviderProps" />
+
+`ProductForm` takes these, plus every prop of `<form>`:
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductFormOwnProps" />
+
+`ProductPrice` takes these, plus every prop of `<p>`:
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductPriceOwnProps" />
+
+`ProductSubmit` takes these, plus every prop of [Button](/docs/primitives/button):
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductSubmitOwnProps" />
+
+### Each option
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductOption" />
+
+### Each variant
+
+<AutoTypeTable path="components/ui/product-form.tsx" name="ProductVariant" />
+
+## Parts
+
+`product-form` (the form), `product-form-price`, `product-form-option` (each option, with `data-stock` on its choices).

@@ -33,6 +33,8 @@ export interface Navbar1Props {
   menuIcon?: React.ReactNode;
   /** Icon of the button that closes the mobile menu. */
   closeIcon?: React.ReactNode;
+  /** Your own controls at the end, such as a theme toggle. They stay visible on phones. */
+  children?: React.ReactNode;
   /** Classes added to the header. */
   className?: string;
 }
@@ -62,6 +64,7 @@ export function Navbar1({
   primaryCta = { label: "Sign up", href: "#" },
   menuIcon = defaultMenuIcon,
   closeIcon = defaultCloseIcon,
+  children,
   className,
 }: Navbar1Props) {
   return (
@@ -86,55 +89,58 @@ export function Navbar1({
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 justify-self-end md:flex">
-          {secondaryCta && (
-            <ButtonLink href={secondaryCta.href} size="sm" variant="ghost">
-              {secondaryCta.label}
-            </ButtonLink>
-          )}
-          {primaryCta && (
-            <ButtonLink href={primaryCta.href} size="sm">
-              {primaryCta.label}
-            </ButtonLink>
-          )}
-        </div>
+        <div className="flex items-center gap-2 justify-self-end">
+          {children}
+          <div className="hidden items-center gap-2 md:flex">
+            {secondaryCta && (
+              <ButtonLink href={secondaryCta.href} size="sm" variant="ghost">
+                {secondaryCta.label}
+              </ButtonLink>
+            )}
+            {primaryCta && (
+              <ButtonLink href={primaryCta.href} size="sm">
+                {primaryCta.label}
+              </ButtonLink>
+            )}
+          </div>
 
-        <Dialog>
-          <DialogTrigger
-            aria-label="Open menu"
-            className={buttonClass({ variant: "ghost", size: "icon", className: "justify-self-end md:hidden" })}
-          >
-            {menuIcon}
-          </DialogTrigger>
-          <DialogContent side="right" aria-label="Menu">
-            <div className="flex items-center justify-between">
-              <DialogTitle className="text-base">Menu</DialogTitle>
-              <DialogClose aria-label="Close menu" className={buttonClass({ variant: "ghost", size: "icon" })}>
-                {closeIcon}
-              </DialogClose>
-            </div>
-            <nav aria-label="Mobile" className="flex flex-col gap-1">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-            <Separator />
-            <div className="flex flex-col gap-2">
-              {secondaryCta && (
-                <ButtonLink href={secondaryCta.href} variant="outline">
-                  {secondaryCta.label}
-                </ButtonLink>
-              )}
-              {primaryCta && <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>}
-            </div>
-          </DialogContent>
-        </Dialog>
+          <Dialog>
+            <DialogTrigger
+              aria-label="Open menu"
+              className={buttonClass({ variant: "ghost", size: "icon", className: "md:hidden" })}
+            >
+              {menuIcon}
+            </DialogTrigger>
+            <DialogContent side="right" aria-label="Menu">
+              <div className="flex items-center justify-between">
+                <DialogTitle className="text-base">Menu</DialogTitle>
+                <DialogClose aria-label="Close menu" className={buttonClass({ variant: "ghost", size: "icon" })}>
+                  {closeIcon}
+                </DialogClose>
+              </div>
+              <nav aria-label="Mobile" className="flex flex-col gap-1">
+                {links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+              <Separator />
+              <div className="flex flex-col gap-2">
+                {secondaryCta && (
+                  <ButtonLink href={secondaryCta.href} variant="outline">
+                    {secondaryCta.label}
+                  </ButtonLink>
+                )}
+                {primaryCta && <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>}
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
       </Container>
     </header>
   );

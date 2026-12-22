@@ -1,0 +1,42 @@
+---
+title: Auto Form
+description: "A form that sends itself when one of its fields changes."
+seoTitle: "Tailwind CSS auto-submit form component"
+seoDescription: "A form that sends itself when one of its fields changes. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="auto-form" height={200} />
+
+## Installation
+
+<InstallCommand name="auto-form" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { AutoForm } from "@/components/ui/auto-form";
+import { Select } from "@/components/ui/select";
+
+export default function Page() {
+  return (
+    <AutoForm method="get">
+      <Select name="sort" aria-label="Sort">
+        <option value="featured">Featured</option>
+        <option value="newest">Newest</option>
+      </Select>
+    </AutoForm>
+  );
+}
+```
+
+Use it for sort menus, filters and quantities. It waits a moment after a change and sends only when every field is valid. Without JavaScript it shows a button instead.
+
+## Props
+
+<AutoTypeTable path="components/ui/auto-form.tsx" name="AutoFormOwnProps" />
+
+It also takes every prop of `<form>`.
+
+## Parts
+
+`auto-form`, `auto-form-submit` (the button shown without JavaScript).

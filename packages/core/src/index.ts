@@ -1,6 +1,7 @@
 export * from "./config.js";
 export * from "./registry.js";
 export * from "./theme.js";
+export * from "./theme-script.js";
 export * from "./palette.js";
 export * from "./color.js";
 export * from "./palette-generator.js";

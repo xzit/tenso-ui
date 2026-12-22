@@ -1,0 +1,41 @@
+---
+title: Theme Toggle
+description: "Button that switches the page between light and dark mode."
+seoTitle: "Tailwind CSS dark mode toggle component"
+seoDescription: "Button that switches the page between light and dark mode. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="theme-toggle" height={140} />
+
+## Installation
+
+<InstallCommand name="theme-toggle" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Navbar1 } from "@/components/blocks/navbar-1";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+
+export default function Page() {
+  return (
+    <Navbar1>
+      <ThemeToggle />
+    </Navbar1>
+  );
+}
+```
+
+Every navbar shows what you put inside it at its end, on phones too. The choice is saved in the browser. Going back to the system's mode forgets it, so the page follows the system again.
+
+Add [Theme Script](/docs/primitives/theme-script) as well, or the choice is lost on the next page.
+
+## Props
+
+<AutoTypeTable path="components/ui/theme-toggle.tsx" name="ThemeToggleOwnProps" />
+
+It also takes every prop of `<button>`.
+
+## Parts
+
+`theme-toggle` (the button), `theme-toggle-light` and `theme-toggle-dark` (its two icons).

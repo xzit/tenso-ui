@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Badge } from "@/components/ui/badge";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -35,6 +36,8 @@ export interface Navbar3Props {
   menuIcon?: React.ReactNode;
   /** Icon of the button that closes the mobile menu. */
   closeIcon?: React.ReactNode;
+  /** Your own controls after the icons, such as a theme toggle or a button that opens the cart. They stay visible on phones. */
+  children?: React.ReactNode;
   /** Classes added to the header. */
   className?: string;
 }
@@ -107,6 +110,7 @@ export function Navbar3({
   actions = sampleActions,
   menuIcon = defaultMenuIcon,
   closeIcon = defaultCloseIcon,
+  children,
   className,
 }: Navbar3Props) {
   return (
@@ -170,15 +174,13 @@ export function Navbar3({
             >
               {action.icon}
               {action.count ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute end-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-none font-medium text-primary-foreground"
-                >
+                <Badge aria-hidden="true" variant="primary" size="count" className="absolute end-1 top-1">
                   {action.count}
-                </span>
+                </Badge>
               ) : null}
             </a>
           ))}
+          {children}
         </div>
       </Container>
     </header>

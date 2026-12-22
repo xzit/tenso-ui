@@ -68,5 +68,19 @@
     "description": "One product with its gallery and options, and featured products.",
     "route": "/product",
     "blocks": ["product-detail-1", "product-list-3"]
+  },
+  {
+    "id": "cart",
+    "title": "Cart",
+    "description": "The items in the cart with a summary, and more products.",
+    "route": "/cart",
+    "blocks": ["cart-1", "product-list-3"]
+  },
+  {
+    "id": "order",
+    "title": "Order",
+    "description": "Confirmation of a paid order with its items and shipping details.",
+    "route": "/order",
+    "blocks": ["order-1"]
   }
 ]

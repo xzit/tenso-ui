@@ -16,6 +16,14 @@ import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { IconBox } from "@/components/ui/icon-box";
 import { Input } from "@/components/ui/input";
+import { NumberField } from "@/components/ui/number-field";
+import {
+  ProductForm,
+  ProductOptions,
+  ProductPrice,
+  ProductProvider,
+  ProductSubmit,
+} from "@/components/ui/product-form";
 import { Label } from "@/components/ui/label";
 import {
   Pagination,
@@ -31,8 +39,10 @@ import { Select } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { AutoFormDemo } from "./auto-form-demo";
 import { DialogDemo } from "./dialog-demo";
 import { TabsDemo } from "./tabs-demo";
+import { ThemeToggleDemo } from "./theme-toggle-demo";
 
 export function ButtonDemo() {
   return (
@@ -82,6 +92,9 @@ export function BadgeDemo() {
       <Badge variant="primary">Primary</Badge>
       <Badge variant="secondary">Secondary</Badge>
       <Badge variant="outline">Outline</Badge>
+      <Badge variant="primary" size="count">
+        3
+      </Badge>
     </div>
   );
 }
@@ -186,7 +199,7 @@ export function AccordionDemo() {
   );
 }
 
-export { DialogDemo };
+export { AutoFormDemo, DialogDemo, ThemeToggleDemo };
 
 export function BreadcrumbDemo() {
   return (
@@ -300,5 +313,40 @@ export function ToggleGroupDemo() {
         ))}
       </ToggleGroup>
     </fieldset>
+  );
+}
+
+export function NumberFieldDemo() {
+  return (
+    <div className="mx-auto flex w-fit flex-col gap-2">
+      <Label htmlFor="guests">Guests</Label>
+      <NumberField id="guests" name="guests" min={1} max={8} defaultValue={2} />
+    </div>
+  );
+}
+
+export function ProductFormDemo() {
+  return (
+    <div className="mx-auto flex w-fit flex-col gap-6">
+      <ProductProvider
+        options={[
+          { label: "Color", name: "color", values: ["Black", "White"] },
+          { label: "Size", name: "size", values: ["S", "M", "L"] },
+        ]}
+        variants={[
+          { id: "black-s", options: { color: "Black", size: "S" }, price: "$48.00" },
+          { id: "black-m", options: { color: "Black", size: "M" }, price: "$52.00", available: false },
+          { id: "white-s", options: { color: "White", size: "S" }, price: "$48.00" },
+          { id: "white-m", options: { color: "White", size: "M" }, price: "$42.00", compareAtPrice: "$52.00" },
+          { id: "black-l", options: { color: "Black", size: "L" }, available: false },
+        ]}
+      >
+        <ProductPrice price="$48.00" />
+        <ProductForm>
+          <ProductOptions />
+          <ProductSubmit>Add to cart</ProductSubmit>
+        </ProductForm>
+      </ProductProvider>
+    </div>
   );
 }

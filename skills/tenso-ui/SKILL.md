@@ -49,6 +49,7 @@ Each file has Incorrect/Correct pairs. Read the one that matches the task.
 | Blog index, article                                   | `blog-list`, `blog-post`         |
 | Privacy policy, terms, guides                         | `long-form`                      |
 | Catalog, product page                                 | `product-list`, `product-detail` |
+| Cart, order confirmation                              | `cart`, `order`                  |
 | Questions and answers                                 | `faq`                            |
 | Closing call to action                                | `cta`                            |
 | Email sign-up                                         | `newsletter`                     |
@@ -57,7 +58,7 @@ Each file has Incorrect/Correct pairs. Read the one that matches the task.
 | 404 page                                              | `not-found`                      |
 | Buttons, fields, cards, tabs… inside your own section | primitives (`list --type ui`)    |
 
-Compare the three blocks of a category by their descriptions (`list_items` with `category`), then read the closest one with `view_item`.
+Compare the blocks of a category by their descriptions (`list_items` with `category`), then read the closest one with `view_item`.
 
 ## Build a page
 
