@@ -99,6 +99,18 @@ claude mcp add tenso --scope project -- npx -y tenso-ui mcp
 
 Setup for other clients and the list of tools: https://ui.tenso.co/docs/mcp
 
+## Skill
+
+This package ships the tenso/ui agent skill, which teaches agents how to choose
+blocks, fill them and theme a site. Set it up with:
+
+```bash
+npx skills add xzit/tenso-ui
+```
+
+or, with `tenso-ui` installed in the project, `npx skills sync -y`. More:
+https://ui.tenso.co/docs/skills
+
 ## wireframe.json
 
 ```json

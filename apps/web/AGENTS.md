@@ -83,6 +83,7 @@ Each behavior is explained on one page; every other page says it in one line and
 | What `add page` writes and keeps, presets, layouts, content as props | `(guide)/pages.mdx`                                                                                                                                       |
 | Theme values: picks, scales, roles, fields, corners, fonts           | `(guide)/theming.mdx`                                                                                                                                     |
 | Names kept stable between versions                                   | `(guide)/contract.mdx`, which links to Theming for the tokens instead of listing them                                                                     |
+| Installing the agent skill and what its files cover                  | `(guide)/skills.mdx`                                                                                                                                      |
 | MCP setup and tools                                                  | `(guide)/mcp.mdx`: one line per tool, naming the CLI command it matches                                                                                   |
 | Behavior every block shares                                          | `blocks/index.mdx` and the contract                                                                                                                       |
 

@@ -60,7 +60,7 @@ test/package.test.ts     LICENSE and THIRD_PARTY_NOTICES.md match the repo's own
 - **Pages:** `add page`, `add layout` and `create --page` only create files. Never edit the user's router or root layout; print the line to add instead. `--overwrite` replaces only the page (`add page`) or only the layout file (`add layout`): components already in the project are always kept (`tenso add <name> --overwrite` replaces them). Without it, an existing page stops `add page` before anything is installed, so no block is left without a page; an existing layout is kept and nothing is installed. Routes are static. Adapters live in `operations/page.ts`, one per `app`. Each block is written with its registry `example` as props (`jsxElementLines` in core), unless `--no-content` / `content: false`; a future `ui` gets its own writer for the same example.
 - **`create`** runs the official starter (create-next-app, create-react-router, `@tanstack/cli create`, create-vite, create-astro), adds Tailwind v4 and the alias where missing, resets the starter CSS, runs `init`, loads the default font or `--theme`, and writes the `--page` pages (or a starter home page). The target folder must be empty. Every code and the theme id are checked before the starter runs, and starter files are removed only when a page replaces them (`removeStarterFiles`), so `--no-example` still builds.
 - **MCP (`tenso mcp`):** stdout carries JSON-RPC only. Tools return data instead of printing it; logic shared with a command lives in `src/operations/` with no console output, and package installs run with `quiet` so their output goes to stderr. A new tool needs a test in `test/mcp.test.ts` and a row in `apps/web/content/docs/(guide)/mcp.mdx`.
-- **New command or option:** register it in `src/index.ts`, add tests, and document it in `apps/web/content/docs/(guide)/cli.mdx` (and `CONTRIBUTING.md` when it changes the dev workflow; `README.md` and this package's `README.md` when it changes how people use the CLI).
+- **New command or option:** register it in `src/index.ts`, add tests, update `skills/tenso-ui` when it changes how agents should work, and document it in `apps/web/content/docs/(guide)/cli.mdx` (and `CONTRIBUTING.md` when it changes the dev workflow; `README.md` and this package's `README.md` when it changes how people use the CLI).
 
 ## Tests
 
@@ -70,7 +70,7 @@ Tests build real projects in temp folders and use the built registry through a `
 
 ```bash
 cd packages/cli
-pnpm pack       # inspect the tarball: dist/index.js, package.json, README.md, LICENSE, THIRD_PARTY_NOTICES.md
+pnpm pack       # inspect the tarball: dist/index.js, package.json, README.md, LICENSE, THIRD_PARTY_NOTICES.md, skills/
 pnpm publish    # prepublishOnly runs the full build
 ```
 

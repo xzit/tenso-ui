@@ -116,8 +116,17 @@ Every command runs without prompts with `--yes`, and the ones that print data ta
 claude mcp add tenso --scope project -- npx -y tenso-ui mcp
 ```
 
-Setup for Cursor, VS Code and other clients is in [MCP server](https://ui.tenso.co/docs/mcp). The docs are also listed
-for language models at [/llms.txt](https://ui.tenso.co/llms.txt).
+Setup for Cursor, VS Code and other clients is in [MCP server](https://ui.tenso.co/docs/mcp).
+
+The agent skill teaches agents how to choose blocks, fill them with your content and theme the site. It works in Claude
+Code, Cursor, Codex and other agents that read [Agent Skills](https://agentskills.io):
+
+```bash
+npx skills add xzit/tenso-ui
+```
+
+See [Skills](https://ui.tenso.co/docs/skills). The docs are also listed for language models at
+[/llms.txt](https://ui.tenso.co/llms.txt).
 
 ## Updates
 
