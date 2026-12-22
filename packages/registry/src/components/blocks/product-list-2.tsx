@@ -91,6 +91,8 @@ export interface ProductList2Props {
   action?: string;
   /** Options of the sort menu over the grid. An empty list hides the menu. Shows sample options when left out. */
   sortOptions?: SortOption[];
+  /** Other URL parameters to keep when the form is sent, by name, such as the text of a search: `{ q: "shirt" }`. */
+  params?: Record<string, string>;
   /** Page links under the grid. `false` hides them. Shows three sample pages when left out. */
   pagination?: ProductPagination | false;
   /** Classes added to the section. */
@@ -161,6 +163,7 @@ export function ProductList2({
   applyLabel = "Apply filters",
   autoApply = false,
   action,
+  params = {},
   sortOptions = sampleSortOptions,
   pagination = samplePagination,
   className,
@@ -212,6 +215,9 @@ export function ProductList2({
           )}
 
           <div className="flex flex-col gap-8">
+            {Object.entries(params).map(([name, value]) => (
+              <input key={name} type="hidden" name={name} value={value} form={formId} />
+            ))}
             <div className="flex flex-wrap items-center justify-between gap-4">
               {resultCount && <p className="text-sm text-muted-foreground">{resultCount}</p>}
               {/* With no sidebar there is no filter form, so the sort menu gets one of its own. */}

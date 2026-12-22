@@ -61,6 +61,8 @@ export interface ProductList1Props {
   sortOptions?: SortOption[];
   /** URL the sort menu goes to. Leave it out to reload the same page. */
   action?: string;
+  /** Other URL parameters to keep when the form is sent, by name, such as the text of a search: `{ q: "shirt" }`. */
+  params?: Record<string, string>;
   /** Page links under the grid. `false` hides them. Shows three sample pages when left out. */
   pagination?: ProductPagination | false;
   /** Classes added to the section. */
@@ -98,6 +100,7 @@ export function ProductList1({
   products = sampleProducts,
   sortOptions = sampleSortOptions,
   action,
+  params = {},
   pagination = samplePagination,
   className,
 }: ProductList1Props) {
@@ -111,6 +114,9 @@ export function ProductList1({
           </div>
           {sortOptions.length > 0 && (
             <AutoForm method="get" action={action} className="flex items-center gap-2 sm:w-56">
+              {Object.entries(params).map(([name, value]) => (
+                <input key={name} type="hidden" name={name} value={value} />
+              ))}
               <Select
                 name="sort"
                 aria-label="Sort products"
