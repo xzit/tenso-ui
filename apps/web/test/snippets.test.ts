@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 // A tsx example with a file title ("app/page.tsx") stands for a whole file, so readers can paste
 // it. This test compiles every one of them against the real components, so an example can't keep
 // a prop or an import that a component no longer has. Untitled tsx blocks are fragments and are
-// skipped. Local modules the examples import (./actions, ./icons, MDX posts) get small stubs.
+// skipped. Local modules the examples import (./actions, ./icons, MDX posts) get small stubs, and so
+// do the routers of other frameworks, which this site doesn't install.
 const web = new URL("../", import.meta.url);
 const docs = new URL("content/docs/", web);
 // Inside apps/web, so the examples resolve react and the @/ aliases from its node_modules and tsconfig.
@@ -27,6 +28,30 @@ const STUBS: Record<string, string> = {
     "export const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} />;",
   ].join("\n"),
 };
+
+const MODULES = `
+declare module "*.mdx" {
+  const Post: () => React.JSX.Element;
+  export default Post;
+}
+declare module "*.css";
+declare module "*.css?url" {
+  const url: string;
+  export default url;
+}
+declare module "react-router" {
+  type Part = () => React.JSX.Element;
+  export const Links: Part, Meta: Part, Outlet: Part, Scripts: Part, ScrollRestoration: Part;
+}
+declare module "@tanstack/react-router" {
+  type Part = () => React.JSX.Element;
+  export const HeadContent: Part, Scripts: Part;
+  export function createRootRoute(options: {
+    head: () => { meta: object[]; links: object[] };
+    shellComponent: (props: { children: React.ReactNode }) => React.JSX.Element;
+  }): unknown;
+}
+`;
 
 function pages(dir: URL): URL[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -54,17 +79,14 @@ describe("docs examples", () => {
         files.push(fileURLToPath(new URL("example.tsx", dir)));
       });
     }
-    writeFileSync(
-      new URL("mdx.d.ts", out),
-      'declare module "*.mdx" {\n  const Post: () => React.JSX.Element;\n  export default Post;\n}\n',
-    );
+    writeFileSync(new URL("modules.d.ts", out), MODULES);
     writeFileSync(
       new URL("tsconfig.json", out),
       JSON.stringify({
         extends: fileURLToPath(new URL("tsconfig.json", web)),
         compilerOptions: { incremental: false, noEmit: true },
         // Listed one by one: the base config's exclude would drop a node_modules glob.
-        files: [fileURLToPath(new URL("mdx.d.ts", out)), ...files],
+        files: [fileURLToPath(new URL("modules.d.ts", out)), ...files],
         include: [],
       }),
     );
