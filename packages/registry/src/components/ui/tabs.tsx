@@ -52,7 +52,7 @@ export function Tabs({
 
 const listVariants = {
   pills: "inline-flex w-fit items-center gap-1 rounded-lg bg-muted p-1",
-  underline: "flex w-full items-center gap-6 border-b border-border",
+  underline: "flex w-full items-center gap-6 shadow-[inset_0_-1px_0_var(--color-border)]",
 };
 
 export type TabsListVariant = keyof typeof listVariants;
@@ -132,7 +132,7 @@ export function TabsTrigger({
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4",
         "group-data-[variant=pills]/tabs-list:h-8 group-data-[variant=pills]/tabs-list:rounded-md group-data-[variant=pills]/tabs-list:px-3",
         "group-data-[variant=pills]/tabs-list:aria-selected:bg-background group-data-[variant=pills]/tabs-list:aria-selected:shadow-(--surface-shadow)",
-        "group-data-[variant=underline]/tabs-list:-mb-px group-data-[variant=underline]/tabs-list:h-10 group-data-[variant=underline]/tabs-list:border-b-2 group-data-[variant=underline]/tabs-list:border-transparent",
+        "group-data-[variant=underline]/tabs-list:h-10 group-data-[variant=underline]/tabs-list:border-b-2 group-data-[variant=underline]/tabs-list:border-transparent",
         "group-data-[variant=underline]/tabs-list:aria-selected:border-primary",
         "aria-selected:text-foreground",
         className,
