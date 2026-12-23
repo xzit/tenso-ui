@@ -23,6 +23,7 @@ const STUBS: Record<string, string> = {
     "export const startCheckout = async (_: FormData) => {};",
     "type Fields = { name?: string; email?: string; message?: string };",
     "export const checkMessage = async (_: unknown, _form: FormData): Promise<{ errors?: Fields; values?: Fields }> => ({});",
+    "export const checkEmail = async (_: unknown, _form: FormData): Promise<{ error?: string; value?: string }> => ({});",
     "export const saveNote = async (_: FormData) => {};",
   ].join("\n"),
   "icons.tsx": [

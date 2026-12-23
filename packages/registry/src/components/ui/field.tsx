@@ -12,6 +12,8 @@ interface ControlProps {
 export interface FieldOwnProps {
   /** Name of the field, over it. */
   label: React.ReactNode;
+  /** Hides the label from view, for a field whose placeholder already says it. Screen readers still say it. */
+  hideLabel?: boolean;
   /** Short help under the field, such as what the value is for. */
   description?: React.ReactNode;
   /** What is wrong with the value. Turns the field red and shows under it. */
@@ -28,6 +30,7 @@ export interface FieldOwnProps {
  */
 export function Field({
   label,
+  hideLabel = false,
   description,
   error,
   end,
@@ -56,7 +59,9 @@ export function Field({
       className={cn("flex flex-col gap-2", className)}
       {...props}
     >
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id} className={hideLabel ? "sr-only" : undefined}>
+        {label}
+      </Label>
       {end ? (
         <div className="flex gap-2">
           {control}

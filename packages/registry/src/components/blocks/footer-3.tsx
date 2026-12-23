@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,10 @@ export interface FooterNewsletter {
   buttonLabel?: string;
   /** URL or server action the form sends its `email` field to. Without it the form submits to the current page. */
   action?: React.ComponentProps<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`, because React empties the form after a server action. */
+  value?: string;
 }
 
 export interface Footer3Props {
@@ -117,15 +122,23 @@ export function Footer3({
             <div className="flex flex-col gap-3">
               <h2 className="text-sm font-semibold text-foreground">{newsletter.title}</h2>
               {newsletter.description && <p className="text-sm text-muted-foreground">{newsletter.description}</p>}
-              <form action={newsletter.action} className="flex flex-col gap-3 sm:flex-row">
-                <Input
-                  type="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                  placeholder={placeholder}
-                  aria-label={placeholder}
-                />
+              {/* A URL needs POST, or the browser puts the email in the query string. A server action posts on its
+own, and React rejects a method next to it. */}
+              <form
+                action={newsletter.action}
+                method={typeof newsletter.action === "string" ? "post" : undefined}
+                className="flex flex-col gap-3 sm:flex-row sm:items-start"
+              >
+                <Field label={placeholder} hideLabel error={newsletter.error} className="flex-1">
+                  <Input
+                    type="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                    placeholder={placeholder}
+                    defaultValue={newsletter.value}
+                  />
+                </Field>
                 <Button type="submit">{newsletter.buttonLabel ?? "Subscribe"}</Button>
               </form>
             </div>

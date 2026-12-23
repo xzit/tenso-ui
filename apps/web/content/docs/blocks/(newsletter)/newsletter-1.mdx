@@ -29,6 +29,36 @@ export default function Page() {
 }
 ```
 
+### Show an error
+
+The browser checks that it is an email. For what only your server knows, `error` shows a message under the field, and `value` gives back what the reader wrote:
+
+```tsx title="components/newsletter.tsx"
+"use client";
+
+import { useActionState } from "react";
+import { Newsletter1 } from "@/components/blocks/newsletter-1";
+import { checkEmail } from "./actions";
+
+export default function Newsletter() {
+  const [state, action] = useActionState(checkEmail, {});
+  return <Newsletter1 action={action} error={state.error} value={state.value} />;
+}
+```
+
+```ts title="components/actions.ts"
+"use server";
+
+const subscribed = new Set(["ana@example.com"]);
+
+export async function checkEmail(_: unknown, form: FormData) {
+  const email = String(form.get("email"));
+  if (subscribed.has(email)) return { error: "This email is already subscribed.", value: email };
+  // Save the email here.
+  return {};
+}
+```
+
 To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
 
 ## Props
