@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Badge } from "@/components/ui/badge";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -174,9 +173,12 @@ export function Navbar3({
             >
               {action.icon}
               {action.count ? (
-                <Badge aria-hidden="true" variant="primary" size="count" className="absolute end-1 top-1">
+                <span
+                  aria-hidden="true"
+                  className="absolute end-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-none font-medium text-primary-foreground"
+                >
                   {action.count}
-                </Badge>
+                </span>
               ) : null}
             </a>
           ))}
