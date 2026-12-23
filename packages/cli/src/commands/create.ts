@@ -327,7 +327,8 @@ function scaffoldAstro(name: string, parent: string, pm: PackageManager) {
  * nothing is removed, so the starter's own home page still builds.
  */
 export function removeStarterFiles(dir: string, starter: Starter, specs: PageSpec[]) {
-  if (specs.some((spec) => spec.segments.length === 0)) {
+  // React Router only knows the routes in app/routes.ts, which any page rewrites without the starter's.
+  if (specs.some((spec) => spec.segments.length === 0) || (starter.app === "react-router" && specs.length > 0)) {
     for (const file of starter.home) rmSync(path.join(dir, file), { recursive: true, force: true });
     // create-next-app generates route types for the starter page; drop them so tsc doesn't look for it.
     if (starter.app === "next") rmSync(path.join(dir, ".next"), { recursive: true, force: true });

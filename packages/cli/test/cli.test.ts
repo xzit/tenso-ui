@@ -1324,9 +1324,8 @@ describe("create", () => {
     const rr = starter(["app/routes/home.tsx", "app/welcome/welcome.tsx"]);
     const reactRouter = findStarter("react-router", "react");
     removeStarterFiles(rr, reactRouter, []);
-    removeStarterFiles(rr, reactRouter, parsePageSpecs(["/pricing=GpU5c2"]));
     assert.ok(has(rr, "app/welcome/welcome.tsx"), "the starter home.tsx still imports it");
-    removeStarterFiles(rr, reactRouter, parsePageSpecs(["/=j9wepu"]));
+    removeStarterFiles(rr, reactRouter, parsePageSpecs(["/pricing=GpU5c2"]));
     assert.equal(has(rr, "app/routes/home.tsx"), false);
     assert.equal(has(rr, "app/welcome"), false);
 
