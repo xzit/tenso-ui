@@ -60,20 +60,22 @@ import { Cart1 } from "@/components/blocks/cart-1";
 import { AutoForm } from "@/components/ui/auto-form";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
-import { saveNote, startCheckout, updateCart } from "./actions";
+import { getNote, saveNote, startCheckout, updateCart } from "./actions";
 
-export default function Page() {
+export default async function Page() {
   return (
     <Cart1 action={updateCart} checkoutAction={startCheckout}>
       <AutoForm action={saveNote}>
         <Field label="Note for your order">
-          <Textarea name="note" rows={2} maxLength={500} />
+          <Textarea name="note" defaultValue={await getNote()} rows={2} maxLength={500} />
         </Field>
       </AutoForm>
     </Cart1>
   );
 }
 ```
+
+React empties a form after its server action, so `defaultValue` puts the saved note back. Refresh the page at the end of `saveNote`, with `revalidatePath` in Next.js.
 
 It uses [Auto Form](/docs/primitives/auto-form), [Field](/docs/primitives/field) and [Textarea](/docs/primitives/textarea).
 
