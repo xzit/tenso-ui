@@ -58,6 +58,13 @@ Every block and primitive takes `className`, merged last, so your classes win: `
 <Navbar1 className="bg-background/90 backdrop-blur" />
 ```
 
+To change a block's colors, `bg-surface` gives it a soft band, and `dark` or `light` turns the whole block to that mode:
+
+```tsx
+<Features1 className="bg-surface" />
+<Stats1 className="dark" />
+```
+
 Edges and sticky navbars:
 
 - Only navbars and page headers (bottom) and footers (top) draw a line at their edge, so blocks never stack lines. Add one with `border-y`, `border-t` or `border-b`.
@@ -67,6 +74,6 @@ Edges and sticky navbars:
 
 Components use only token classes (`bg-surface`, `text-muted-foreground`, `rounded-control`) and token variables (`shadow-(--surface-shadow)`), so every look is set from your CSS.
 
-Every color role and token named in [Theming](/docs/theming) is part of the contract: the [roles](/docs/theming#roles) of each scale and the default roles, and the tokens for [fields](/docs/theming#fields), [corners](/docs/theming#corners) and [lines, shadows and type](/docs/theming#lines-shadows-and-type). Their values come from the theme.
+Their names stay the same between versions: the [color roles](/docs/theming#roles), and the variables that `init` adds to your CSS, such as `--radius-factor`. Their values come from the theme.
 
-Scale steps are not part of the contract, so name a role: `text-destructive`, not `text-red-500`. To recolor a block or a section, see [Section colors](/docs/theming#section-colors).
+Color steps such as `--gray-3` are not part of the contract, so name a role: `text-destructive`, not `text-red-500`.

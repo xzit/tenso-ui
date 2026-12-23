@@ -36,17 +36,11 @@ const DEVICE_FIT = 0.75;
 export function DocsPreview({
   name,
   title,
-  variant,
-  theme,
   height,
   viewports = true,
 }: {
   name: string;
-  /** A variant the preview registry lists for `name`, such as "dark". "default" is the item itself. */
-  variant?: string;
   title: string;
-  /** Theme id to show the preview in. Left out, it uses the default theme. */
-  theme?: string;
   height: number;
   viewports?: boolean;
 }) {
@@ -65,9 +59,9 @@ export function DocsPreview({
         className={cn("overflow-hidden", device ? "bg-fd-muted p-6" : mode === "dark" ? "bg-neutral-950" : "bg-white")}
       >
         <PreviewFrame
-          src={`/preview/${variant && variant !== "default" ? `${name}/${variant}` : name}?center`}
+          src={`/preview/${name}?center`}
           title={title}
-          appearance={{ theme: theme ?? null, mode }}
+          appearance={{ theme: null, mode }}
           viewport={viewports ? viewport : "desktop"}
           // Primitives show at their real size; blocks render at desktop width and scale down.
           actualSize={!viewports}

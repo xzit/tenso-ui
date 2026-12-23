@@ -83,7 +83,7 @@ npx tenso-ui add page /pricing GpU5c2
 ```
 
 A code is the whole page, so you can paste it in a message or a prompt. See
-[Pages and presets](https://ui.tenso.co/docs/pages).
+[Pages and layouts](https://ui.tenso.co/docs/pages).
 
 ## Running the CLI
 

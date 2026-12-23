@@ -80,4 +80,14 @@ Every result has an id and a /themes link. Share the link, so the user can keep 
 
 ## Changing one token by hand
 
-Only when no pick covers it. Set the role in the base layer with `--theme()` and a scale role, for the page and for `dark` and `light` sections, so classes still win. See https://ui.tenso.co/docs/theming.
+Only when no pick covers it. Set the role in the base layer with `--theme()` and a scale role, for the page and for `dark` and `light` sections, so classes still win:
+
+```css
+@layer base {
+  :root,
+  .light,
+  .dark {
+    --border: --theme(--color-gray-input);
+  }
+}
+```

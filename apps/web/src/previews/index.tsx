@@ -70,11 +70,6 @@ import * as demos from "./primitives";
 export interface Preview {
   component: ComponentType;
   kind: "primitive" | "block";
-  /**
-   * Other looks of the same component, each at /preview/<name>/<variant> (e.g. "dark"),
-   * for the docs to show next to the default one.
-   */
-  variants?: Record<string, { component: ComponentType }>;
 }
 
 const primitive = (component: ComponentType): Preview => ({ component, kind: "primitive" });
@@ -167,14 +162,7 @@ export const previews: Record<string, Preview> = {
   "cta-3": block(() => <Cta3 />),
   "newsletter-1": block(() => <Newsletter1 />),
   "newsletter-2": block(() => <Newsletter2 />),
-  // The examples on /docs/theming#section-colors.
-  "newsletter-3": {
-    ...block(() => <Newsletter3 />),
-    variants: {
-      surface: { component: () => <Newsletter3 className="bg-surface" /> },
-      dark: { component: () => <Newsletter3 className="dark" /> },
-    },
-  },
+  "newsletter-3": block(() => <Newsletter3 />),
   "contact-1": block(() => <Contact1 />),
   "contact-2": block(() => <Contact2 />),
   "contact-3": block(() => <Contact3 />),
