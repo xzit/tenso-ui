@@ -58,12 +58,12 @@ export function Cart1({
     <section
       data-slot="cart"
       className={cn(
-        "@container w-full bg-background px-4 py-12 text-foreground sm:px-6 md:py-16 lg:px-8",
+        "w-full bg-background py-12 text-foreground md:py-16",
         "in-data-[slot=dialog-content]:flex in-data-[slot=dialog-content]:min-h-0 in-data-[slot=dialog-content]:flex-1 in-data-[slot=dialog-content]:flex-col in-data-[slot=dialog-content]:p-0!",
         className,
       )}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 in-data-[slot=dialog-content]:min-h-0 in-data-[slot=dialog-content]:flex-1">
+      <div className="@container mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 in-data-[slot=dialog-content]:min-h-0 in-data-[slot=dialog-content]:flex-1 in-data-[slot=dialog-content]:px-0! sm:px-6 lg:px-8">
         {title && <Heading as="h1">{title}</Heading>}
         {items.length === 0 ? (
           <CartEmpty {...empty} />
