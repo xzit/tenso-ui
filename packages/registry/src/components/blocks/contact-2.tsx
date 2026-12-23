@@ -40,6 +40,8 @@ export interface Contact2Props {
   errors?: ContactErrors;
   /** What each field starts with, by `name`, `email` or `message`. Give back what the reader wrote along with `errors`, because React empties the form after a server action. */
   values?: ContactValues;
+  /** Your own content over the button, such as an `Alert` once the message is sent, or more fields. */
+  children?: React.ReactNode;
   /** Classes added to the section. */
   className?: string;
 }
@@ -98,6 +100,7 @@ export function Contact2({
   action,
   errors,
   values,
+  children,
   className,
 }: Contact2Props) {
   return (
@@ -151,6 +154,7 @@ export function Contact2({
           <Field label="Message" error={errors?.message}>
             <Textarea name="message" rows={5} required defaultValue={values?.message} />
           </Field>
+          {children}
           <Button type="submit" className="w-full">
             {buttonLabel}
           </Button>

@@ -29,20 +29,27 @@ export default function Page() {
 }
 ```
 
-### Show an error
+### Say how it went
 
-The browser checks that it is an email. For what only your server knows, `error` shows a message under the field, and `value` gives back what the reader wrote:
+The browser checks that it is an email. For what only your server knows, `error` shows a message under the field, and `value` gives back what the reader wrote. Once it works, change the `note`:
 
 ```tsx title="components/newsletter.tsx"
 "use client";
 
 import { useActionState } from "react";
 import { Newsletter1 } from "@/components/blocks/newsletter-1";
-import { checkEmail } from "./actions";
+import { submitEmail } from "./actions";
 
 export default function Newsletter() {
-  const [state, action] = useActionState(checkEmail, {});
-  return <Newsletter1 action={action} error={state.error} value={state.value} />;
+  const [state, action] = useActionState(submitEmail, {});
+  return (
+    <Newsletter1
+      action={action}
+      error={state.error}
+      value={state.value}
+      note={<span role="status">{state.done ? "Thanks! You're on the list." : "Unsubscribe at any time."}</span>}
+    />
+  );
 }
 ```
 
@@ -51,11 +58,17 @@ export default function Newsletter() {
 
 const subscribed = new Set(["ana@example.com"]);
 
-export async function checkEmail(_: unknown, form: FormData) {
+interface State {
+  error?: string;
+  value?: string;
+  done?: boolean;
+}
+
+export async function submitEmail(_: State, form: FormData): Promise<State> {
   const email = String(form.get("email"));
   if (subscribed.has(email)) return { error: "This email is already subscribed.", value: email };
   // Save the email here.
-  return {};
+  return { done: true };
 }
 ```
 

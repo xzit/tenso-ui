@@ -28,6 +28,8 @@ export interface Contact1Props {
   errors?: ContactErrors;
   /** What each field starts with, by `name`, `email` or `message`. Give back what the reader wrote along with `errors`, because React empties the form after a server action. */
   values?: ContactValues;
+  /** Your own content over the button, such as an `Alert` once the message is sent, or more fields. */
+  children?: React.ReactNode;
   /** Classes added to the section. */
   className?: string;
 }
@@ -40,6 +42,7 @@ export function Contact1({
   action,
   errors,
   values,
+  children,
   className,
 }: Contact1Props) {
   return (
@@ -72,6 +75,7 @@ export function Contact1({
               defaultValue={values?.message}
             />
           </Field>
+          {children && <div className="flex flex-col gap-6 empty:hidden sm:col-span-2">{children}</div>}
           <Button type="submit" className="sm:col-span-2 sm:justify-self-center">
             {buttonLabel}
           </Button>

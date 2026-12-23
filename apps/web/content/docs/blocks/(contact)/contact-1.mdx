@@ -22,20 +22,34 @@ export default function Page() {
 }
 ```
 
-### Show errors
+### Say how it went
 
-The browser checks the fields first. For what only your server knows, `errors` shows a message under each field, and `values` gives back what the reader wrote:
+The browser checks the fields first. For what only your server knows, `errors` shows a message under each field, and `values` gives back what the reader wrote. What you put inside the block goes over the button, such as an [Alert](/docs/primitives/alert) that says the message was sent:
 
 ```tsx title="components/contact.tsx"
 "use client";
 
 import { useActionState } from "react";
 import { Contact1 } from "@/components/blocks/contact-1";
-import { checkMessage } from "./actions";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { submitMessage } from "./actions";
 
 export default function Contact() {
-  const [state, action] = useActionState(checkMessage, {});
-  return <Contact1 action={action} errors={state.errors} values={state.values} />;
+  const [state, action] = useActionState(submitMessage, {});
+  return (
+    <Contact1 action={action} errors={state.errors} values={state.values}>
+      {state.sent && (
+        <Alert role="status">
+          <AlertDescription>Thanks! We'll write back soon.</AlertDescription>
+        </Alert>
+      )}
+      {state.failed && (
+        <Alert variant="destructive">
+          <AlertDescription>We couldn't send your message. Try again in a moment.</AlertDescription>
+        </Alert>
+      )}
+    </Contact1>
+  );
 }
 ```
 
@@ -44,7 +58,14 @@ export default function Contact() {
 
 import type { ContactErrors, ContactValues } from "@/components/blocks/contact-1";
 
-export async function checkMessage(_: unknown, form: FormData) {
+interface State {
+  errors?: ContactErrors;
+  values?: ContactValues;
+  sent?: boolean;
+  failed?: boolean;
+}
+
+export async function submitMessage(_: State, form: FormData): Promise<State> {
   const values: ContactValues = {
     name: String(form.get("name")),
     email: String(form.get("email")),
@@ -53,8 +74,12 @@ export async function checkMessage(_: unknown, form: FormData) {
   const errors: ContactErrors = {};
   if (values.message!.length < 20) errors.message = "Tell us a bit more: at least 20 characters.";
   if (Object.keys(errors).length > 0) return { errors, values };
-  // Send the message here.
-  return {};
+  try {
+    // Send the message here.
+    return { sent: true };
+  } catch {
+    return { failed: true, values };
+  }
 }
 ```
 
