@@ -173,7 +173,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 ```tsx title="app/root.tsx"
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
-import { ThemeScript } from "@/lib/theme-script";
+import { ThemeScript } from "~/lib/theme-script";
 import "./app.css";
 
 export function Layout({ children }: { children: ReactNode }) {

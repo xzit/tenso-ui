@@ -13,6 +13,7 @@ const web = new URL("../", import.meta.url);
 const docs = new URL("content/docs/", web);
 // Inside apps/web, so the examples resolve react and the @/ aliases from its node_modules and tsconfig.
 const out = new URL("node_modules/.cache/doc-snippets/", web);
+const registry = fileURLToPath(new URL("../../packages/registry/src/", web));
 
 const STUBS: Record<string, string> = {
   "actions.ts": [
@@ -72,7 +73,10 @@ describe("docs examples", () => {
     const files: string[] = [];
     for (const page of pages(docs)) {
       const source = readFileSync(page, "utf8");
-      const examples = [...source.matchAll(/```tsx title="[^"]+"\n([\s\S]*?)```/g)].map((match) => match[1]!);
+      const examples = [...source.matchAll(/```tsx title="([^"]+)"\n([\s\S]*?)```/g)].map(([, title, code]) => {
+        if (title === "app/root.tsx") assert.doesNotMatch(code!, /"@\//, `${page.pathname}: React Router uses "~/"`);
+        return code!;
+      });
       examples.forEach((code, index) => {
         const name = page.pathname.slice(docs.pathname.length).replace(/[^a-z0-9]+/gi, "_");
         const dir = new URL(`${name}_${index}/`, out);
@@ -87,7 +91,12 @@ describe("docs examples", () => {
       new URL("tsconfig.json", out),
       JSON.stringify({
         extends: fileURLToPath(new URL("tsconfig.json", web)),
-        compilerOptions: { incremental: false, noEmit: true },
+        // React Router's projects use "~/" where the others use "@/".
+        compilerOptions: {
+          incremental: false,
+          noEmit: true,
+          paths: { "@/*": [`${registry}*`], "~/*": [`${registry}*`] },
+        },
         // Listed one by one: the base config's exclude would drop a node_modules glob.
         files: [fileURLToPath(new URL("modules.d.ts", out)), ...files],
         include: [],
