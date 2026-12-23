@@ -46,7 +46,7 @@ Prices are text you format yourself, and the block doesn't add them up. `action`
 
 | Change | Fields |
 | --- | --- |
-| Quantity, sent by itself | `item`, `quantity` |
+| One more or one less | `intent=increase` or `intent=decrease`, `item` |
 | Remove | `intent=remove`, `item` |
 | Apply a code | `intent=add-discount`, `code` |
 | Remove a code | `intent=remove-discount`, `code` |
@@ -72,7 +72,7 @@ export default function Page() {
 }
 ```
 
-It uses [Field](/docs/primitives/field) and [Textarea](/docs/primitives/textarea). To save the note before the checkout, or when the checkout is a link, put the field in an [Auto Form](/docs/primitives/auto-form) instead.
+It uses [Field](/docs/primitives/field) and [Textarea](/docs/primitives/textarea).
 
 ### In a side sheet
 

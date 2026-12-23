@@ -1,11 +1,9 @@
 import * as React from "react";
-import { AutoForm } from "@/components/ui/auto-form";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ItemDescription, ItemTitle } from "@/components/ui/item";
 import type { MediaSource } from "@/components/ui/media";
-import { NumberField } from "@/components/ui/number-field";
 import type { SummaryRow } from "@/components/ui/summary";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +28,7 @@ export interface CartItem {
   total: string;
   /** How many are in the cart. */
   quantity: number;
-  /** Most the reader can pick, such as what is left in stock. */
+  /** Most the reader can have, such as what is left in stock. */
   maxQuantity?: number;
   /** Short notice under the line, such as `"Only 3 left"`. */
   note?: string;
@@ -72,8 +70,8 @@ export interface CartProps {
    */
   totalLabel?: string;
   /**
-   * Where changes go: a URL, which gets a POST request, or a server action. A new quantity sends `item` and `quantity`,
-   * by itself. The other buttons add an `intent`: `remove` with `item`, `add-discount` or `remove-discount` with `code`.
+   * Where changes go: a URL, which gets a POST request, or a server action. Every button sends an
+   * `intent`: `increase`, `decrease` or `remove` with `item`, `add-discount` or `remove-discount` with `code`.
    */
   action?: React.ComponentProps<"form">["action"];
   /** Discount code field, described below. `null` hides it. Shows a sample field when left out. */
@@ -126,26 +124,70 @@ export interface CartLineProps {
   action?: FormAction;
 }
 
-/** The quantity of a line. Sends `item` and `quantity` by itself when the number changes. */
+const quantityButton =
+  "flex h-full w-10 cursor-pointer items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring active:bg-muted-hover disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4";
+
+/**
+ * The quantity of a line, between two buttons. They send `item` with `intent=decrease` or `intent=increase`, and not
+ * the new number, so fast presses all count.
+ */
 export function CartQuantity({ item, action }: CartLineProps) {
   // Without an action there is nowhere to send a change, so the sample cart stays still.
-  const Form = action ? AutoForm : "form";
+  const type = action ? "submit" : "button";
   return (
-    <Form action={action} method={methodFor(action)}>
+    <form
+      data-slot="cart-form-quantity"
+      role="group"
+      aria-label={`Quantity of ${item.name}`}
+      action={action}
+      method={methodFor(action)}
+      className="inline-flex h-10 items-center overflow-hidden rounded-field border-(length:--border-width-control) border-field-edge border-b-field-bottom bg-field text-sm text-foreground"
+    >
       <input type="hidden" name="item" value={item.id} />
-      <NumberField
-        name="quantity"
-        min={1}
-        max={item.maxQuantity}
-        defaultValue={item.quantity}
-        required
-        aria-label={`Quantity of ${item.name}`}
-      />
-    </Form>
+      <button
+        type={type}
+        name="intent"
+        value="decrease"
+        aria-label="Decrease"
+        disabled={item.quantity <= 1}
+        className={quantityButton}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <path d="M5 12h14" />
+        </svg>
+      </button>
+      <output className="min-w-10 text-center tabular-nums">{item.quantity}</output>
+      <button
+        type={type}
+        name="intent"
+        value="increase"
+        aria-label="Increase"
+        disabled={item.maxQuantity !== undefined && item.quantity >= item.maxQuantity}
+        className={quantityButton}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </button>
+    </form>
   );
 }
 
-/** Sends `intent=remove` and `item`. It's a form of its own, so Enter in the quantity never removes the line. */
+/** Sends `intent=remove` and `item`. */
 export function CartRemove({ item, action }: CartLineProps) {
   return (
     <form action={action} method={methodFor(action)}>

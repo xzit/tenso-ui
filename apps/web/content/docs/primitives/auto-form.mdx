@@ -29,9 +29,7 @@ export default function Page() {
 }
 ```
 
-Use it for sort menus, filters and quantities. It waits a moment after a change and sends only when every field is valid. Without JavaScript it shows a button instead.
-
-A change that is still waiting goes out before any other form on the page, such as the checkout. This needs an `action` that is a server action: with a URL, the browser only follows the last form sent, so a change made right before the checkout can be lost.
+Use it for sort menus and filters, which send their fields in the URL. It waits a moment after a change. Without JavaScript it shows a button instead.
 
 ## Props
 
