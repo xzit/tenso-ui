@@ -114,13 +114,13 @@ export function Contact2({
             {description && <p className="text-muted-foreground">{description}</p>}
           </div>
           {details.length > 0 && (
-            <dl className="flex flex-col gap-5">
+            <ul className="flex flex-col gap-5">
               {details.map((detail) => (
-                <div key={detail.label} className="flex gap-4">
+                <li key={detail.label} className="flex gap-4">
                   {detail.icon && <IconBox>{detail.icon}</IconBox>}
                   <div className="flex flex-col">
-                    <dt className="text-sm text-muted-foreground">{detail.label}</dt>
-                    <dd className="font-medium text-foreground">
+                    <p className="text-sm text-muted-foreground">{detail.label}</p>
+                    <p className="font-medium text-foreground">
                       {detail.href ? (
                         <a href={detail.href} className="underline-offset-4 hover:underline">
                           {detail.value}
@@ -128,11 +128,11 @@ export function Contact2({
                       ) : (
                         detail.value
                       )}
-                    </dd>
+                    </p>
                   </div>
-                </div>
+                </li>
               ))}
-            </dl>
+            </ul>
           )}
         </div>
         {/* A URL needs POST, or the browser puts the fields in the query string. A server action
