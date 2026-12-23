@@ -74,6 +74,17 @@ export function NumberField({
 
   React.useImperativeHandle(ref, () => inputRef.current!);
 
+  // A new default, such as a quantity the server changed, shows unless the reader has changed the number. The browser
+  // alone doesn't do it for an input React created on the client.
+  const lastDefault = React.useRef(defaultValue);
+  React.useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    if (input.value === String(lastDefault.current ?? "")) input.value = String(defaultValue ?? "");
+    lastDefault.current = defaultValue;
+    setTyped(input.value);
+  }, [defaultValue]);
+
   // A form reset (React also resets a form after its server action) changes the input without an event of its own.
   React.useEffect(() => {
     const onReset = (event: Event) => {

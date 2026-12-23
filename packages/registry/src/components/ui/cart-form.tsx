@@ -174,8 +174,15 @@ export function CartItemText({ item, priceClassName }: CartItemTextProps) {
   );
 }
 
+export interface CartPriceProps {
+  /** The line of the cart. */
+  item: CartItem;
+  /** Classes added to the price. */
+  className?: string;
+}
+
 /** The price of one, with the one before a discount. */
-export function CartPrice({ item, className }: { item: CartItem; className?: string }) {
+export function CartPrice({ item, className }: CartPriceProps) {
   return (
     <p data-slot="cart-form-price" className={cn("flex flex-wrap gap-2 text-muted-foreground", className)}>
       {item.price}

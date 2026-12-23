@@ -15,9 +15,9 @@ command.
 
 ## What you get
 
-- **Blocks:** 63 full-width page sections in 22 categories, such as navbars, heroes, features, pricing, blog lists,
+- **Blocks:** 66 full-width page sections in 22 categories, such as navbars, heroes, features, pricing, blog lists,
   product pages, carts and footers.
-- **Primitives:** the 25 small pieces the blocks are built from, such as Button, Card, Input, Tabs, Accordion and
+- **Primitives:** the 28 small pieces the blocks are built from, such as Button, Card, Input, Tabs, Accordion and
   Dialog.
 - **Themes:** pick a color, gray, fonts, radius and field style on [/themes](https://ui.tenso.co/themes) and apply them
   with a short id.

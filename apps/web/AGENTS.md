@@ -14,7 +14,7 @@ pnpm build:web                             # build packages + next build (static
 pnpm previews                              # build:web + framed Playwright screenshots of every block and page template (WebP)
 pnpm build:web && pnpm --filter web previews hero-1   # screenshots of some blocks only
 pnpm --filter web typecheck
-pnpm --filter web test                     # node:test via tsx, test/*.test.ts (project codes, storage, links, data-slot parts, code examples in the docs and block examples)
+pnpm --filter web test                     # node:test via tsx, test/*.test.ts and *.test.tsx (project codes, storage, links, data-slot parts, code examples in the docs, block examples and primitives; number-field needs Chromium and is skipped without it)
 ```
 
 `dev` and `build` first run `scripts/sync-registry.mjs` (registry and schema into `public/r` and `public/schema`) and `scripts/sync-fonts.mjs` (one woff2 per catalog font into `public/fonts`). Those folders are generated: don't edit or commit them. A font added to the catalog needs its Fontsource package in this app's devDependencies, or the script fails.
@@ -35,7 +35,7 @@ src/lib/                      project.ts and project-store.ts (the builder's pro
 public/previews/              <block>-light.webp and <block>-dark.webp screenshots (committed)
 previews.config.json          screenshot size, shared by capture-previews.mjs and the site
 scripts/                      sync-registry.mjs, sync-fonts.mjs, capture-previews.mjs
-test/                         tests of src/lib and of the docs content (no browser, no Next)
+test/                         tests of src/lib and of the docs content (no Next; only number-field.test.tsx opens a browser)
 ```
 
 Imports: `~/` is this app's `src/`. `@/components/ui`, `@/components/blocks` and `@/lib` point at `packages/registry/src`, so the site renders the real registry source.
