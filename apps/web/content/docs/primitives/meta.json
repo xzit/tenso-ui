@@ -7,6 +7,7 @@
     "[LayoutGrid][Overview](/docs/primitives)",
     "---Components---",
     "accordion",
+    "alert",
     "auto-form",
     "avatar",
     "badge",

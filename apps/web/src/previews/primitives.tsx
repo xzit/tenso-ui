@@ -3,6 +3,7 @@ import { Field } from "@/components/ui/field";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { Summary } from "@/components/ui/summary";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -87,6 +88,47 @@ export function LabelDemo() {
     <div className="mx-auto grid max-w-sm gap-2">
       <Label htmlFor="label-demo">Email</Label>
       <Input id="label-demo" type="email" placeholder="you@example.com" />
+    </div>
+  );
+}
+
+const infoIcon = (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4M12 8h.01" />
+  </svg>
+);
+
+export function AlertDemo() {
+  return (
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+      <Alert>
+        {infoIcon}
+        <AlertTitle>Alert title</AlertTitle>
+        <AlertDescription>A short message for the reader, with a button to act on it.</AlertDescription>
+        <AlertAction>
+          <Button size="sm" variant="outline">
+            Button
+          </Button>
+        </AlertAction>
+      </Alert>
+      <Alert>
+        {infoIcon}
+        <AlertDescription>A message with no title.</AlertDescription>
+      </Alert>
+      <Alert variant="destructive">
+        {infoIcon}
+        <AlertTitle>Something went wrong</AlertTitle>
+        <AlertDescription>Say what happened and what to do next.</AlertDescription>
+      </Alert>
     </div>
   );
 }

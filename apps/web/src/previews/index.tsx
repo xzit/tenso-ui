@@ -97,6 +97,7 @@ export const previews: Record<string, Preview> = {
   container: primitive(demos.ContainerDemo),
   placeholder: primitive(demos.PlaceholderDemo),
   media: primitive(demos.MediaDemo),
+  alert: primitive(demos.AlertDemo),
   accordion: primitive(demos.AccordionDemo),
   dialog: primitive(demos.DialogDemo),
   breadcrumb: primitive(demos.BreadcrumbDemo),

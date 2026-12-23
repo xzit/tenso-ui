@@ -85,6 +85,14 @@
       "files": ["src/components/ui/cart-form.tsx"]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message for the reader, with an optional icon, title and button.",
+      "category": "display",
+      "files": ["src/components/ui/alert.tsx"]
+    },
+    {
       "name": "item",
       "type": "registry:ui",
       "title": "Item",
