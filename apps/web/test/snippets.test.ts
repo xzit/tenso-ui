@@ -21,6 +21,8 @@ const STUBS: Record<string, string> = {
     "export const addToCart = async (_: FormData) => {};",
     "export const updateCart = async (_: FormData) => {};",
     "export const startCheckout = async (_: FormData) => {};",
+    "type Fields = { name?: string; email?: string; message?: string };",
+    "export const checkMessage = async (_: unknown, _form: FormData): Promise<{ errors?: Fields; values?: Fields }> => ({});",
     "export const saveNote = async (_: FormData) => {};",
   ].join("\n"),
   "icons.tsx": [

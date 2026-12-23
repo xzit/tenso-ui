@@ -58,23 +58,24 @@ What you put inside the cart goes over the total. This field saves itself when t
 ```tsx title="app/page.tsx"
 import { Cart1 } from "@/components/blocks/cart-1";
 import { AutoForm } from "@/components/ui/auto-form";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { saveNote, startCheckout, updateCart } from "./actions";
 
 export default function Page() {
   return (
     <Cart1 action={updateCart} checkoutAction={startCheckout}>
-      <AutoForm action={saveNote} className="flex flex-col gap-2">
-        <Label htmlFor="note">Note for your order</Label>
-        <Textarea id="note" name="note" rows={2} maxLength={500} />
+      <AutoForm action={saveNote}>
+        <Field label="Note for your order">
+          <Textarea name="note" rows={2} maxLength={500} />
+        </Field>
       </AutoForm>
     </Cart1>
   );
 }
 ```
 
-It uses [Auto Form](/docs/primitives/auto-form), [Label](/docs/primitives/label) and [Textarea](/docs/primitives/textarea).
+It uses [Auto Form](/docs/primitives/auto-form), [Field](/docs/primitives/field) and [Textarea](/docs/primitives/textarea).
 
 ### In a side sheet
 

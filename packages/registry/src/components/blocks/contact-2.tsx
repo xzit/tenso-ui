@@ -1,10 +1,10 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Field } from "@/components/ui/field";
 import { Heading } from "@/components/ui/heading";
 import { IconBox } from "@/components/ui/icon-box";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +18,9 @@ export interface ContactDetail {
   /** Icon before the detail, in a tinted box. Pass your own SVG or icon component. Without it the detail has no icon. */
   icon?: React.ReactNode;
 }
+
+export type ContactErrors = Partial<Record<"name" | "email" | "message", string>>;
+export type ContactValues = Partial<Record<"name" | "email" | "message", string>>;
 
 export interface Contact2Props {
   /** Heading on the left. Shows sample text when left out. */
@@ -33,6 +36,10 @@ export interface Contact2Props {
   buttonLabel?: string;
   /** URL or server action the form sends `name`, `email` and `message` to. A URL gets a POST request. Without it the form submits to the current page. */
   action?: React.ComponentProps<"form">["action"];
+  /** What is wrong with each field, from your action, by `name`, `email` or `message`. Each one shows under its field. */
+  errors?: ContactErrors;
+  /** What each field starts with, by `name`, `email` or `message`. Give back what the reader wrote along with `errors`, because React empties the form after a server action. */
+  values?: ContactValues;
   /** Classes added to the section. */
   className?: string;
 }
@@ -89,9 +96,10 @@ export function Contact2({
   details = sampleDetails,
   buttonLabel = "Send message",
   action,
+  errors,
+  values,
   className,
 }: Contact2Props) {
-  const id = React.useId();
   return (
     <section
       id="contact"
@@ -134,18 +142,15 @@ export function Contact2({
           method={typeof action === "string" ? "post" : undefined}
           className="flex flex-col gap-5 rounded-xl border border-border p-6 shadow-(--surface-shadow) sm:p-8 bg-surface"
         >
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={`${id}-name`}>Name</Label>
-            <Input id={`${id}-name`} name="name" autoComplete="name" required />
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={`${id}-email`}>Email</Label>
-            <Input id={`${id}-email`} name="email" type="email" autoComplete="email" required />
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={`${id}-message`}>Message</Label>
-            <Textarea id={`${id}-message`} name="message" rows={5} required />
-          </div>
+          <Field label="Name" error={errors?.name}>
+            <Input name="name" autoComplete="name" required defaultValue={values?.name} />
+          </Field>
+          <Field label="Email" error={errors?.email}>
+            <Input name="email" type="email" autoComplete="email" required defaultValue={values?.email} />
+          </Field>
+          <Field label="Message" error={errors?.message}>
+            <Textarea name="message" rows={5} required defaultValue={values?.message} />
+          </Field>
           <Button type="submit" className="w-full">
             {buttonLabel}
           </Button>

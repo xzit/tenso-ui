@@ -14,14 +14,15 @@ seoDescription: "Native number input with buttons to lower and raise it. A free 
 ## Usage
 
 ```tsx title="app/page.tsx"
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/ui/field";
 import { NumberField } from "@/components/ui/number-field";
 
 export default function Page() {
   return (
     <form>
-      <Label htmlFor="guests">Guests</Label>
-      <NumberField id="guests" name="guests" min={1} max={8} defaultValue={2} />
+      <Field label="Guests">
+        <NumberField name="guests" min={1} max={8} defaultValue={2} />
+      </Field>
     </form>
   );
 }

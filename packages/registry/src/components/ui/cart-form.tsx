@@ -1,9 +1,9 @@
 import * as React from "react";
 import { AutoForm } from "@/components/ui/auto-form";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ItemDescription, ItemTitle } from "@/components/ui/item";
-import { Label } from "@/components/ui/label";
 import { NumberField } from "@/components/ui/number-field";
 import type { SummaryRow } from "@/components/ui/summary";
 import { cn } from "@/lib/utils";
@@ -193,30 +193,21 @@ export interface CartDiscountProps {
 
 /** Sends `intent=add-discount` or `intent=remove-discount`, with `code`. */
 export function CartDiscount({ discount, action }: CartDiscountProps) {
-  const id = React.useId();
   return (
     <div data-slot="cart-form-discount" className="flex flex-col gap-3">
-      <form action={action} method={methodFor(action)} className="flex flex-col gap-2">
+      <form action={action} method={methodFor(action)}>
         <input type="hidden" name="intent" value="add-discount" />
-        <Label htmlFor={id}>{discount.label}</Label>
-        <div className="flex gap-2">
-          <Input
-            id={id}
-            name="code"
-            required
-            autoComplete="off"
-            aria-invalid={discount.error ? true : undefined}
-            aria-describedby={discount.error ? `${id}-error` : undefined}
-          />
-          <Button type="submit" variant="outline">
-            {discount.applyLabel}
-          </Button>
-        </div>
-        {discount.error && (
-          <p id={`${id}-error`} className="text-sm text-destructive-muted-foreground">
-            {discount.error}
-          </p>
-        )}
+        <Field
+          label={discount.label}
+          error={discount.error}
+          end={
+            <Button type="submit" variant="outline">
+              {discount.applyLabel}
+            </Button>
+          }
+        >
+          <Input name="code" required autoComplete="off" />
+        </Field>
       </form>
       {discount.codes && discount.codes.length > 0 && (
         <ul className="flex flex-wrap gap-2">

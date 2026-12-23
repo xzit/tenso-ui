@@ -109,6 +109,14 @@
       "files": ["src/components/ui/product-form.tsx"]
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A control with its label, help text and error.",
+      "category": "forms",
+      "files": ["src/components/ui/field.tsx"]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",

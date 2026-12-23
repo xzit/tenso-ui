@@ -22,6 +22,42 @@ export default function Page() {
 }
 ```
 
+### Show errors
+
+The browser checks the fields first. For what only your server knows, `errors` shows a message under each field, and `values` gives back what the reader wrote:
+
+```tsx title="components/contact.tsx"
+"use client";
+
+import { useActionState } from "react";
+import { Contact1 } from "@/components/blocks/contact-1";
+import { checkMessage } from "./actions";
+
+export default function Contact() {
+  const [state, action] = useActionState(checkMessage, {});
+  return <Contact1 action={action} errors={state.errors} values={state.values} />;
+}
+```
+
+```ts title="components/actions.ts"
+"use server";
+
+import type { ContactErrors, ContactValues } from "@/components/blocks/contact-1";
+
+export async function checkMessage(_: unknown, form: FormData) {
+  const values: ContactValues = {
+    name: String(form.get("name")),
+    email: String(form.get("email")),
+    message: String(form.get("message")),
+  };
+  const errors: ContactErrors = {};
+  if (values.message!.length < 20) errors.message = "Tell us a bit more: at least 20 characters.";
+  if (Object.keys(errors).length > 0) return { errors, values };
+  // Send the message here.
+  return {};
+}
+```
+
 To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
 
 ## Props

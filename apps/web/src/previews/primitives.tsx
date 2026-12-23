@@ -1,4 +1,5 @@
 import { CartDiscount, CartQuantity, CartRemove } from "@/components/ui/cart-form";
+import { Field } from "@/components/ui/field";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { Summary } from "@/components/ui/summary";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -406,6 +407,19 @@ export function CartFormDemo() {
         <CartRemove item={item} />
       </div>
       <CartDiscount discount={{ label: "Discount code", applyLabel: "Apply", codes: ["WELCOME"] }} />
+    </div>
+  );
+}
+
+export function FieldDemo() {
+  return (
+    <div className="mx-auto flex w-full max-w-sm flex-col gap-6">
+      <Field label="Name" description="As it should appear on the order.">
+        <Input name="name" autoComplete="off" />
+      </Field>
+      <Field label="Email" error="Write an email such as name@example.com.">
+        <Input name="email" type="email" defaultValue="name@" autoComplete="off" />
+      </Field>
     </div>
   );
 }

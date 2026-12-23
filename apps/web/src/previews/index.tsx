@@ -89,6 +89,7 @@ export const previews: Record<string, Preview> = {
   "auto-form": primitive(demos.AutoFormDemo),
   "cart-form": primitive(demos.CartFormDemo),
   item: primitive(demos.ItemDemo),
+  field: primitive(demos.FieldDemo),
   "product-form": primitive(demos.ProductFormDemo),
   summary: primitive(demos.SummaryDemo),
   textarea: primitive(demos.TextareaDemo),
