@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/cart-form";
 import { Heading } from "@/components/ui/heading";
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia } from "@/components/ui/item";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media } from "@/components/ui/media";
 import { Summary } from "@/components/ui/summary";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +47,7 @@ export function Cart1({
   checkoutLabel = "Checkout",
   checkoutAction,
   checkoutHref,
+  checkoutId,
   note = "Taxes are calculated at checkout.",
   children,
   empty = { text: "Your cart is empty.", link: { label: "Continue shopping", href: "/" } },
@@ -82,7 +83,7 @@ export function Cart1({
                   className="first:pt-0 @3xl:gap-6 @3xl:py-6 @3xl:first:pt-6"
                 >
                   <ItemMedia size="lg" className="@3xl:size-28">
-                    {item.image ?? <Placeholder />}
+                    <Media source={item.image} />
                   </ItemMedia>
                   <ItemContent className="gap-3 @3xl:min-h-28 @3xl:justify-between">
                     <div className="flex justify-between gap-4">
@@ -106,7 +107,7 @@ export function Cart1({
               {discount && <CartDiscount discount={discount} action={action} />}
               {children}
               <Summary rows={summary} total={total} totalLabel={totalLabel} />
-              <CartCheckout label={checkoutLabel} action={checkoutAction} href={checkoutHref} />
+              <CartCheckout label={checkoutLabel} action={checkoutAction} href={checkoutHref} id={checkoutId} />
               {note && <p className="text-center text-xs text-muted-foreground">{note}</p>}
             </div>
           </div>

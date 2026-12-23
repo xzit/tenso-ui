@@ -13,7 +13,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { NumberField } from "@/components/ui/number-field";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import {
   type ProductOption,
   type ProductPlan,
@@ -43,8 +43,8 @@ export interface ProductDetail1Props {
   badge?: string;
   /** Text under the price. Shows sample text when left out. */
   description?: string;
-  /** Images of the product. The first one is shown large, all of them as thumbnails. Shows four placeholders when left out. */
-  images?: React.ReactNode[];
+  /** Images of the product: `{ src, alt }`, or elements of your own. The first one is shown large, all of them as thumbnails. Shows four placeholders when left out. */
+  images?: MediaSource[];
   /** Choices such as color and size, each described below. Shows sample options when left out. */
   options?: ProductOption[];
   /** Price and stock of each combination of options, each described below. Leave it out when every choice costs the same and can be bought. */
@@ -104,7 +104,7 @@ const checkIcon = (
 );
 
 /** Large image with thumbnails. Picking a variant with an image of its own shows it. */
-function ProductGallery({ images }: { images: React.ReactNode[] }) {
+function ProductGallery({ images }: { images: MediaSource[] }) {
   const variant = useProductVariant();
   const [active, setActive] = React.useState(variant?.image ?? 0);
   const [shownFor, setShownFor] = React.useState(variant?.id);
@@ -114,7 +114,9 @@ function ProductGallery({ images }: { images: React.ReactNode[] }) {
   }
   return (
     <div data-slot="product-gallery" className="flex flex-col gap-4">
-      <div>{images[active] ?? images[0]}</div>
+      <div>
+        <Media source={images[active] ?? images[0]} className="aspect-square" />
+      </div>
       {images.length > 1 && (
         <div className="grid grid-cols-4 gap-3">
           {images.map((image, index) => (
@@ -129,7 +131,7 @@ function ProductGallery({ images }: { images: React.ReactNode[] }) {
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_[data-slot=placeholder]_svg]:size-5",
               )}
             >
-              {image}
+              <Media source={image} className="aspect-square" />
             </button>
           ))}
         </div>
@@ -148,7 +150,7 @@ export function ProductDetail1({
   compareAtPrice,
   badge = "New",
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.",
-  images = Array.from({ length: 4 }, (_, i) => <Placeholder key={i} className="aspect-square" />),
+  images = Array.from<MediaSource>({ length: 4 }),
   options = sampleOptions,
   variants,
   plans,

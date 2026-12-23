@@ -12,7 +12,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { NumberField } from "@/components/ui/number-field";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import {
   type ProductOption,
   type ProductPlan,
@@ -48,8 +48,8 @@ export interface ProductDetail2Props {
   badge?: string;
   /** Text under the price. Shows sample text when left out. */
   description?: string;
-  /** Images of the product, stacked: the first one full width, the rest two by two. Shows three placeholders when left out. */
-  images?: React.ReactNode[];
+  /** Images of the product: `{ src, alt }`, or elements of your own. The first one goes full width, the rest two by two. Shows three placeholders when left out. */
+  images?: MediaSource[];
   /** Choices such as color and size, each described below. Shows sample options when left out. */
   options?: ProductOption[];
   /** Price and stock of each combination of options, each described below. Leave it out when every choice costs the same and can be bought. */
@@ -137,7 +137,7 @@ export function ProductDetail2({
   compareAtPrice,
   badge = "New",
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.",
-  images = Array.from({ length: 3 }, (_, i) => <Placeholder key={i} className="aspect-square" />),
+  images = Array.from<MediaSource>({ length: 3 }),
   options = sampleOptions,
   variants,
   plans,
@@ -159,7 +159,7 @@ export function ProductDetail2({
           <div data-slot="product-gallery" className="grid grid-cols-2 gap-4">
             {images.map((image, index) => (
               <div key={index} className={cn(index === 0 && "col-span-2")}>
-                {image}
+                <Media source={image} className="aspect-square" />
               </div>
             ))}
           </div>

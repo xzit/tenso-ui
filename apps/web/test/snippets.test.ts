@@ -25,8 +25,6 @@ const STUBS: Record<string, string> = {
     "type Fields = { name?: string; email?: string; message?: string };",
     "export const checkMessage = async (_: unknown, _form: FormData): Promise<{ errors?: Fields; values?: Fields }> => ({});",
     "export const checkEmail = async (_: unknown, _form: FormData): Promise<{ error?: string; value?: string }> => ({});",
-    "export const saveNote = async (_: FormData) => {};",
-    'export const getNote = async () => "";',
   ].join("\n"),
   "icons.tsx": [
     'import type * as React from "react";',

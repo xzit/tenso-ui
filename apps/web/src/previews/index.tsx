@@ -101,6 +101,7 @@ export const previews: Record<string, Preview> = {
   separator: primitive(demos.SeparatorDemo),
   container: primitive(demos.ContainerDemo),
   placeholder: primitive(demos.PlaceholderDemo),
+  media: primitive(demos.MediaDemo),
   accordion: primitive(demos.AccordionDemo),
   dialog: primitive(demos.DialogDemo),
   breadcrumb: primitive(demos.BreadcrumbDemo),

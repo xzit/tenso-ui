@@ -14,7 +14,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
@@ -31,8 +31,8 @@ export interface ProductSummary {
   subtitle?: string;
   /** Small label over the image, such as `"New"` or `"Sale"`. */
   badge?: string;
-  /** Image of the product. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the product: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface ProductFilter {
@@ -243,7 +243,7 @@ export function ProductList2({
               {products.map((product, index) => (
                 <li key={`${product.href}-${index}`} className="relative flex flex-col gap-3">
                   <div className="relative">
-                    {product.image ?? <Placeholder className="aspect-[3/4]" />}
+                    <Media source={product.image} className="aspect-[3/4]" />
                     {product.badge && (
                       <Badge variant="outline" className="absolute start-3 top-3 bg-background">
                         {product.badge}

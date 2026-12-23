@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/cart-form";
 import { Heading } from "@/components/ui/heading";
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia } from "@/components/ui/item";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media } from "@/components/ui/media";
 import { Summary } from "@/components/ui/summary";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +47,7 @@ export function Cart3({
   checkoutLabel = "Checkout",
   checkoutAction,
   checkoutHref,
+  checkoutId,
   note = "Taxes are calculated at checkout.",
   children,
   empty = { text: "Your cart is empty.", link: { label: "Continue shopping", href: "/" } },
@@ -74,7 +75,7 @@ export function Cart3({
                 {items.map((item) => (
                   <Item key={item.id} as="li" variant="outline" data-slot="cart-item">
                     <ItemMedia size="lg" className="@md:size-28">
-                      {item.image ?? <Placeholder />}
+                      <Media source={item.image} />
                     </ItemMedia>
                     <ItemContent className="gap-3 self-stretch">
                       <div className="flex flex-1 justify-between gap-2">
@@ -110,7 +111,7 @@ export function Cart3({
                 <span className="text-xl font-medium">{total}</span>
               </p>
               <div className="ms-auto w-full max-w-xs">
-                <CartCheckout label={checkoutLabel} action={checkoutAction} href={checkoutHref} />
+                <CartCheckout label={checkoutLabel} action={checkoutAction} href={checkoutHref} id={checkoutId} />
               </div>
               {note && <p className="col-span-2 text-xs text-muted-foreground">{note}</p>}
             </div>

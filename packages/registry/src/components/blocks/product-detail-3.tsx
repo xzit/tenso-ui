@@ -11,7 +11,7 @@ import {
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { NumberField } from "@/components/ui/number-field";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import {
   type ProductOption,
   type ProductPlan,
@@ -48,8 +48,8 @@ export interface ProductDetail3Props {
   badge?: string;
   /** Text under the price. Shows sample text when left out. */
   description?: string;
-  /** Image of the product. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the product: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
   /** Choices such as color and size, each described below. Shows sample options when left out. */
   options?: ProductOption[];
   /** Price and stock of each combination of options, each described below. Leave it out when every choice costs the same and can be bought. */
@@ -137,7 +137,7 @@ export function ProductDetail3({
   compareAtPrice,
   badge = "New",
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.",
-  image = <Placeholder className="aspect-square" />,
+  image,
   options = sampleOptions,
   variants,
   plans,
@@ -157,7 +157,9 @@ export function ProductDetail3({
       <section data-slot="product-detail" className={cn("w-full bg-background py-12 md:py-16", className)}>
         <Container className="flex flex-col gap-12 md:gap-16">
           <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-12">
-            <div data-slot="product-gallery">{image}</div>
+            <div data-slot="product-gallery">
+              <Media source={image} className="aspect-square" />
+            </div>
 
             <div className="flex flex-col gap-6">
               {breadcrumbs.length > 0 && (

@@ -25,7 +25,10 @@ export default function Page() {
       price="$48.00"
       productId="linen-shirt"
       action={addToCart}
-      images={[<img key="front" src="/shirt-front.jpg" alt="Front" />, <img key="back" src="/shirt-back.jpg" alt="Back" />]}
+      images={[
+        { src: "/shirt-front.jpg", alt: "Front" },
+        { src: "/shirt-back.jpg", alt: "Back" },
+      ]}
       options={[{ label: "Size", name: "size", values: ["S", "M", "L"] }]}
       variants={[
         { id: "shirt-s", options: { size: "S" } },

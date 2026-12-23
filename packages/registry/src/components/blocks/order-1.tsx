@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { IconBox } from "@/components/ui/icon-box";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { Summary, type SummaryRow } from "@/components/ui/summary";
 import { cn } from "@/lib/utils";
 
@@ -21,8 +21,8 @@ export interface OrderItem {
   quantity: number;
   /** Price of the whole line, already formatted. */
   total: string;
-  /** Image of the product. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the product: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface OrderDetail {
@@ -135,7 +135,9 @@ export function Order1({
             <ItemGroup data-slot="order-items">
               {items.map((item, index) => (
                 <Item key={`${item.name}-${index}`} as="li" className="items-center">
-                  <ItemMedia>{item.image ?? <Placeholder />}</ItemMedia>
+                  <ItemMedia>
+                    <Media source={item.image} />
+                  </ItemMedia>
                   <ItemContent>
                     <ItemTitle>{item.name}</ItemTitle>
                     {item.variant && <ItemDescription>{item.variant}</ItemDescription>}

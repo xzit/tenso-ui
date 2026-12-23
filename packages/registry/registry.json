@@ -181,6 +181,14 @@
       "files": ["src/components/ui/placeholder.tsx"]
     },
     {
+      "name": "media",
+      "type": "registry:ui",
+      "title": "Media",
+      "description": "An image from plain data or an element of your own, with a placeholder until there is one.",
+      "category": "display",
+      "files": ["src/components/ui/media.tsx"]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",

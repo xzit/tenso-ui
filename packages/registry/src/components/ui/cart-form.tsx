@@ -4,6 +4,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ItemDescription, ItemTitle } from "@/components/ui/item";
+import type { MediaSource } from "@/components/ui/media";
 import { NumberField } from "@/components/ui/number-field";
 import type { SummaryRow } from "@/components/ui/summary";
 import { cn } from "@/lib/utils";
@@ -33,8 +34,8 @@ export interface CartItem {
   maxQuantity?: number;
   /** Short notice under the line, such as `"Only 3 left"`. */
   note?: string;
-  /** Image of the product. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the product: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface CartCodes {
@@ -86,6 +87,11 @@ export interface CartProps {
   checkoutAction?: React.ComponentProps<"form">["action"];
   /** URL of the checkout, when it's a plain link. Used in place of `checkoutAction`. */
   checkoutHref?: string;
+  /**
+   * `id` of the checkout form. A field of yours inside the cart with the same `form`, such as
+   * `<Textarea name="note" form="checkout" />`, is sent with the checkout.
+   */
+  checkoutId?: string;
   /** Short line under the checkout button. Shows sample text when left out. */
   note?: string;
   /** Your own controls over the total, such as a note for the order. */
@@ -252,9 +258,11 @@ export interface CartCheckoutProps {
   action?: FormAction;
   /** URL of the checkout, when it's a plain link. Used in place of `action`. */
   href?: string;
+  /** `id` of the form, for fields elsewhere on the page that set it as their `form`. */
+  id?: string;
 }
 
-export function CartCheckout({ label, action, href }: CartCheckoutProps) {
+export function CartCheckout({ label, action, href, id }: CartCheckoutProps) {
   if (href) {
     return (
       <ButtonLink href={href} size="lg" className="w-full">
@@ -263,7 +271,7 @@ export function CartCheckout({ label, action, href }: CartCheckoutProps) {
     );
   }
   return (
-    <form action={action} method={methodFor(action)}>
+    <form id={id} action={action} method={methodFor(action)}>
       <Button type="submit" size="lg" className="w-full">
         {label}
       </Button>

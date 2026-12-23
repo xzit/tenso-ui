@@ -30,7 +30,7 @@ export default function Page() {
           price: "$48.00",
           total: "$96.00",
           quantity: 2,
-          image: <img src="/shirt-front.jpg" alt="" />,
+          image: { src: "/shirt-front.jpg" },
         },
       ]}
       summary={[{ label: "Subtotal", value: "$96.00" }]}
@@ -53,41 +53,26 @@ Prices are text you format yourself, and the block doesn't add them up. `action`
 
 ### A note for the order
 
-What you put inside the cart goes over the total. This field saves itself when the reader leaves it:
+What you put inside the cart goes over the total. A field with the `checkoutId` as its `form` is sent with the checkout, as `note` here:
 
 ```tsx title="app/page.tsx"
-import { Suspense } from "react";
 import { Cart1 } from "@/components/blocks/cart-1";
-import { AutoForm } from "@/components/ui/auto-form";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
-import { getNote, saveNote, startCheckout, updateCart } from "./actions";
-
-async function OrderNote() {
-  const note = await getNote();
-  return (
-    <AutoForm action={saveNote}>
-      <Field label="Note for your order">
-        <Textarea name="note" defaultValue={note} rows={2} maxLength={500} />
-      </Field>
-    </AutoForm>
-  );
-}
+import { startCheckout, updateCart } from "./actions";
 
 export default function Page() {
   return (
-    <Cart1 action={updateCart} checkoutAction={startCheckout}>
-      <Suspense>
-        <OrderNote />
-      </Suspense>
+    <Cart1 action={updateCart} checkoutAction={startCheckout} checkoutId="checkout">
+      <Field label="Note for your order">
+        <Textarea name="note" form="checkout" rows={2} maxLength={500} />
+      </Field>
     </Cart1>
   );
 }
 ```
 
-React empties a form after its server action, so `defaultValue` puts the saved note back. Refresh the page at the end of `saveNote`, with `revalidatePath` in Next.js.
-
-It uses [Auto Form](/docs/primitives/auto-form), [Field](/docs/primitives/field) and [Textarea](/docs/primitives/textarea).
+It uses [Field](/docs/primitives/field) and [Textarea](/docs/primitives/textarea). To save the note before the checkout, or when the checkout is a link, put the field in an [Auto Form](/docs/primitives/auto-form) instead.
 
 ### In a side sheet
 

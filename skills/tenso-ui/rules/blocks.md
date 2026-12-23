@@ -40,7 +40,7 @@ export default function Page() {
 }
 ```
 
-Props that hold elements (`media`, logos, icons) take your own JSX to replace the placeholder.
+Props that hold elements (`media`, logos, icons) take your own JSX to replace the placeholder. The `image` of a product, a cart line or an order line also takes `{ src, alt }`; use that in `.astro` pages, where JSX in props fails.
 
 ## One navbar and one footer, in the layout
 

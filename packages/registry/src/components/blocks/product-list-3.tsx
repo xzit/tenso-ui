@@ -1,10 +1,9 @@
-import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
 
 export interface ProductSummary {
@@ -20,8 +19,8 @@ export interface ProductSummary {
   subtitle?: string;
   /** Small label over the image, such as `"New"` or `"Sale"`. */
   badge?: string;
-  /** Image of the product. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the product: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface ProductList3Props {
@@ -78,7 +77,7 @@ export function ProductList3({
             <li key={`${product.href}-${index}`} className="flex w-64 shrink-0 snap-start lg:w-auto">
               <Card className="relative flex-1 gap-0 overflow-hidden p-0">
                 <div className="relative">
-                  {product.image ?? <Placeholder className="aspect-square rounded-none border-0 border-b" />}
+                  <Media source={product.image} className="aspect-square rounded-none border-0 border-b" />
                   {product.badge && (
                     <Badge variant="outline" className="absolute start-3 top-3 bg-background">
                       {product.badge}

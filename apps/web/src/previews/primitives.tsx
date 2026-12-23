@@ -39,6 +39,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Media } from "@/components/ui/media";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Select } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
@@ -184,6 +185,15 @@ export function ContainerDemo() {
     <Container size="md">
       <Placeholder className="h-32">Container md</Placeholder>
     </Container>
+  );
+}
+
+export function MediaDemo() {
+  return (
+    <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
+      <Media source={{ src: "/previews/cart-1-light.webp", alt: "Screenshot of a cart" }} className="aspect-square" />
+      <Media className="aspect-square" />
+    </div>
   );
 }
 
