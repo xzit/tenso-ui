@@ -56,20 +56,30 @@ Prices are text you format yourself, and the block doesn't add them up. `action`
 What you put inside the cart goes over the total. This field saves itself when the reader leaves it:
 
 ```tsx title="app/page.tsx"
+import { Suspense } from "react";
 import { Cart1 } from "@/components/blocks/cart-1";
 import { AutoForm } from "@/components/ui/auto-form";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { getNote, saveNote, startCheckout, updateCart } from "./actions";
 
-export default async function Page() {
+async function OrderNote() {
+  const note = await getNote();
+  return (
+    <AutoForm action={saveNote}>
+      <Field label="Note for your order">
+        <Textarea name="note" defaultValue={note} rows={2} maxLength={500} />
+      </Field>
+    </AutoForm>
+  );
+}
+
+export default function Page() {
   return (
     <Cart1 action={updateCart} checkoutAction={startCheckout}>
-      <AutoForm action={saveNote}>
-        <Field label="Note for your order">
-          <Textarea name="note" defaultValue={await getNote()} rows={2} maxLength={500} />
-        </Field>
-      </AutoForm>
+      <Suspense>
+        <OrderNote />
+      </Suspense>
     </Cart1>
   );
 }
