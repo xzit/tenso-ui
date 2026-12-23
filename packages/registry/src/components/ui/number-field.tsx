@@ -49,56 +49,23 @@ const buttonClasses =
 
 /**
  * Native `<input type="number">` between two buttons, for quantities, guests or seats. `className` goes to the
- * wrapper; every other prop goes to the `<input>`. The buttons stay out of the tab order, since the arrow keys
- * already step the input.
+ * wrapper; every other prop goes to the `<input>`. The buttons stop at its `min` and `max`, and stay out of the tab
+ * order, since the arrow keys already step the input.
  */
 export function NumberField({
   className,
   decreaseIcon = defaultDecreaseIcon,
   increaseIcon = defaultIncreaseIcon,
-  value,
-  defaultValue,
-  min,
-  max,
-  disabled,
-  readOnly,
-  onChange,
-  ref,
   ...props
 }: Omit<React.ComponentProps<"input">, "type"> & NumberFieldOwnProps) {
-  const inputRef = React.useRef<HTMLInputElement>(null);
-  // Only to disable a button at its limit: the number itself lives in the input.
-  const [typed, setTyped] = React.useState(defaultValue);
-  const current = value ?? typed;
-  const number = current === undefined || current === "" ? undefined : Number(current);
-
-  React.useImperativeHandle(ref, () => inputRef.current!);
-
-  // A new default, such as a quantity the server changed, shows unless the reader has changed the number. The browser
-  // alone doesn't do it for an input React created on the client.
-  const lastDefault = React.useRef(defaultValue);
-  React.useEffect(() => {
-    const input = inputRef.current;
-    if (!input) return;
-    if (input.value === String(lastDefault.current ?? "")) input.value = String(defaultValue ?? "");
-    lastDefault.current = defaultValue;
-    setTyped(input.value);
-  }, [defaultValue]);
-
-  // A form reset (React also resets a form after its server action) changes the input without an event of its own.
-  React.useEffect(() => {
-    const onReset = (event: Event) => {
-      const input = inputRef.current;
-      if (!input || event.target !== input.form) return;
-      queueMicrotask(() => setTyped(input.value));
-    };
-    document.addEventListener("reset", onReset);
-    return () => document.removeEventListener("reset", onReset);
-  }, []);
-
-  const step = (direction: 1 | -1) => {
-    if (inputRef.current) stepInput(inputRef.current, direction);
-  };
+  const button = (direction: 1 | -1) => ({
+    type: "button" as const,
+    tabIndex: -1,
+    disabled: props.disabled || props.readOnly,
+    onClick: (event: React.MouseEvent<HTMLButtonElement>) =>
+      stepInput(event.currentTarget.parentElement!.querySelector("input")!, direction),
+    className: buttonClasses,
+  });
 
   return (
     <span
@@ -110,44 +77,17 @@ export function NumberField({
         className,
       )}
     >
-      <button
-        data-slot="number-field-decrease"
-        type="button"
-        tabIndex={-1}
-        aria-label="Decrease"
-        disabled={disabled || readOnly || (min !== undefined && number !== undefined && number <= Number(min))}
-        onClick={() => step(-1)}
-        className={buttonClasses}
-      >
+      <button data-slot="number-field-decrease" aria-label="Decrease" {...button(-1)}>
         {decreaseIcon}
       </button>
       <input
-        ref={inputRef}
         data-slot="number-field-input"
         type="number"
         inputMode="numeric"
-        value={value}
-        defaultValue={defaultValue}
-        min={min}
-        max={max}
-        disabled={disabled}
-        readOnly={readOnly}
-        onChange={(event) => {
-          setTyped(event.target.value);
-          onChange?.(event);
-        }}
         className="h-full w-10 min-w-0 flex-1 [appearance:textfield] bg-transparent text-center tabular-nums outline-none disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         {...props}
       />
-      <button
-        data-slot="number-field-increase"
-        type="button"
-        tabIndex={-1}
-        aria-label="Increase"
-        disabled={disabled || readOnly || (max !== undefined && number !== undefined && number >= Number(max))}
-        onClick={() => step(1)}
-        className={buttonClasses}
-      >
+      <button data-slot="number-field-increase" aria-label="Increase" {...button(1)}>
         {increaseIcon}
       </button>
     </span>

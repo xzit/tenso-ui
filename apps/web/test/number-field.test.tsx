@@ -8,19 +8,20 @@ import { chromium } from "playwright";
 // The registry build already brings esbuild; this app has no other use for it.
 const { build } = createRequire(new URL("../../../packages/registry/package.json", import.meta.url))("esbuild");
 
-// The buttons depend on what the browser keeps in the input, so this one needs a real page.
+// The browser steps the number, so this one needs a real page.
 const skip = existsSync(chromium.executablePath()) ? false : "Chromium isn't installed";
 
 const page = `
 import * as React from "react";
 import { createRoot } from "react-dom/client";
-import { flushSync } from "react-dom";
 import { NumberField } from "@/components/ui/number-field";
-const root = createRoot(document.getElementById("root"));
-window.show = (quantity) => flushSync(() => root.render(<NumberField min={1} max={5} defaultValue={quantity} />));
+window.log = [];
+createRoot(document.getElementById("root")).render(
+  <NumberField min={1} max={3} defaultValue={1} onChange={(event) => window.log.push(event.target.value)} />,
+);
 `;
 
-test("number field buttons follow a new default, and what the reader typed over it", { skip }, async () => {
+test("number field buttons step the input, tell onChange and stop at its limits", { skip }, async () => {
   const web = fileURLToPath(new URL("../", import.meta.url));
   const { outputFiles } = await build({
     stdin: { contents: page, loader: "tsx", resolveDir: web },
@@ -35,25 +36,14 @@ test("number field buttons follow a new default, and what the reader typed over 
     const tab = await browser.newPage();
     await tab.setContent('<div id="root"></div>');
     await tab.addScriptTag({ content: outputFiles[0].text });
-    const show = (quantity: number) => tab.evaluate(`show(${quantity})`);
-    const state = async () => {
-      // Lets effects and the render they ask for finish.
-      await tab.evaluate("new Promise((done) => requestAnimationFrame(() => setTimeout(done)))");
-      return [
-        await tab.locator("input").inputValue(),
-        await tab.getByLabel("Decrease").isDisabled(),
-        await tab.getByLabel("Increase").isDisabled(),
-      ];
+    const press = async (name: string) => {
+      for (let i = 0; i < 3; i++) await tab.getByLabel(name).click();
     };
-    await show(1);
-    assert.deepEqual(await state(), ["1", true, false]);
-    await show(2);
-    assert.deepEqual(await state(), ["2", false, false]);
-    await show(5);
-    assert.deepEqual(await state(), ["5", false, true]);
-    await tab.locator("input").fill("3");
-    await show(1);
-    assert.deepEqual(await state(), ["3", false, false]);
+    await press("Increase");
+    assert.equal(await tab.locator("input").inputValue(), "3");
+    await press("Decrease");
+    assert.equal(await tab.locator("input").inputValue(), "1");
+    assert.deepEqual(await tab.evaluate("window.log"), ["2", "3", "2", "1"]);
   } finally {
     await browser.close();
   }
