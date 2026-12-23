@@ -43,9 +43,7 @@ Put your own controls inside it, such as a [Theme Toggle](/docs/primitives/theme
 
 To open the cart over the page, leave it out of `actions` and put a [Dialog](/docs/primitives/dialog) with [Cart 1](/docs/blocks/cart-1) inside the navbar.
 
-<CliCommand args="add navbar-3 cart-1 badge" />
-
-If your project already had Badge from 0.1, [replace it](/docs/cli#add) with `add badge --overwrite`: the `count` size is new in 0.2.
+<CliCommand args="add navbar-3 cart-1" />
 
 ```tsx title="components/cart-sheet.tsx"
 import { Cart1, type Cart1Props } from "@/components/blocks/cart-1";
