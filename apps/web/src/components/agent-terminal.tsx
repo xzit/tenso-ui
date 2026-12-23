@@ -44,6 +44,9 @@ const THINK_MS = 1000;
 const FILE_MS = 250;
 const HOLD_MS = 2500;
 
+const card = "w-full rounded-lg border bg-fd-background transition-[border-color,box-shadow] duration-300";
+const glow = "border-sky-500 shadow-[0_0_16px_--alpha(var(--color-sky-500)/50%)]";
+
 /**
  * A terminal where a prompt is typed, then a beam carries it to the tenso/ui mark, which
  * pings and spins a ring while it works, and a second beam carries it on to the files it adds.
@@ -94,8 +97,7 @@ export function AgentTerminal() {
     <div aria-hidden="true" className="relative isolate my-auto flex flex-col items-center pt-2 font-mono text-xs">
       {/* Dots fade out at the edges and leave a clear column for the beams. */}
       <span className="absolute -inset-4 -z-10 bg-[radial-gradient(var(--color-fd-border)_1px,transparent_1px)] [background-size:14px_14px] [mask-composite:intersect] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%),linear-gradient(to_right,black_calc(50%-1.5rem),transparent_calc(50%-1rem),transparent_calc(50%+1rem),black_calc(50%+1.5rem))]" />
-      <div className="relative w-full rounded-lg border bg-fd-background">
-        <Glow active={phase === "typing"} />
+      <div className={cn(card, phase === "typing" && glow)}>
         <div className="flex gap-1.5 border-b px-3 py-2">
           <span className="size-2 rounded-full bg-fd-muted-foreground/30" />
           <span className="size-2 rounded-full bg-fd-muted-foreground/30" />
@@ -129,8 +131,7 @@ export function AgentTerminal() {
         </span>
       </span>
       <Beam active={phase === "to-files"} />
-      <div className="relative w-full rounded-lg border bg-fd-background">
-        <Glow active={phase === "files"} />
+      <div className={cn(card, phase === "files" && glow)}>
         <ul className="flex min-h-[6.5rem] flex-col gap-1.5 px-3 py-2">
           {example.files.slice(0, shown).map((file) => (
             <li key={file} className="flex animate-[file-in_0.3s_ease-out] items-center gap-2">
@@ -141,25 +142,6 @@ export function AgentTerminal() {
         </ul>
       </div>
     </div>
-  );
-}
-
-/** A light that runs around a card's border, with a soft glow, while its step is active. */
-function Glow({ active }: { active: boolean }) {
-  return (
-    <span
-      className={cn(
-        "pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 shadow-[0_0_16px_--alpha(var(--color-sky-500)/30%)] transition-opacity duration-300",
-        active && "opacity-100",
-      )}
-    >
-      <span
-        className={cn(
-          "absolute inset-0 rounded-[inherit] bg-[conic-gradient(from_var(--glow-angle),--alpha(var(--color-sky-500)/25%)_50%,var(--color-sky-500)_85%,--alpha(var(--color-sky-500)/25%))] p-px [mask-composite:exclude] [mask-image:linear-gradient(black,black),linear-gradient(black,black)] [mask-clip:content-box,border-box]",
-          active && "animate-[glow-spin_1.4s_linear_infinite]",
-        )}
-      />
-    </span>
   );
 }
 

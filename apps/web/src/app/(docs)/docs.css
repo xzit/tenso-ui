@@ -142,19 +142,6 @@
   }
 }
 
-/* Registered, so the angle of the gradient can animate. */
-@property --glow-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes glow-spin {
-  to {
-    --glow-angle: 360deg;
-  }
-}
-
 @keyframes file-in {
   from {
     opacity: 0;
