@@ -5,10 +5,19 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Logo } from "~/components/logo";
 
-/** Prompts the home page's AI agents tile cycles through, with the files the CLI adds for each. */
+/** Prompts the home page's AI agents tile cycles through, with the theme and files the CLI adds for each. */
 const examples = [
   {
-    prompt: "Add a pricing page with plans and an FAQ",
+    prompt: "Create a healthy recipe blog",
+    files: [
+      "Organic theme → app/globals.css",
+      "app/blog/page.tsx",
+      "components/blocks/blog-list-2.tsx",
+      "components/blocks/blog-post-1.tsx",
+    ],
+  },
+  {
+    prompt: "Add a pricing page with an FAQ",
     files: [
       "app/pricing/page.tsx",
       "components/blocks/pricing-1.tsx",
@@ -17,21 +26,12 @@ const examples = [
     ],
   },
   {
-    prompt: "Add a contact form to the home page",
+    prompt: "Build an online jewelry store",
     files: [
-      "components/blocks/contact-1.tsx",
-      "components/ui/input.tsx",
-      "components/ui/textarea.tsx",
-      "components/ui/label.tsx",
-    ],
-  },
-  {
-    prompt: "Add a blog with an index and post pages",
-    files: [
-      "app/blog/page.tsx",
-      "app/blog/[slug]/page.tsx",
-      "components/blocks/blog-list-1.tsx",
-      "components/blocks/blog-post-1.tsx",
+      "Luxury theme → app/globals.css",
+      "app/shop/page.tsx",
+      "components/blocks/product-list-2.tsx",
+      "components/blocks/cart-1.tsx",
     ],
   },
 ];
