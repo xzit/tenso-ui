@@ -80,6 +80,18 @@
         "Leaves the cart link out of Navbar3's actions",
         "Uses a cart block inside a Dialog with side=\"right\""
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Add a light and dark mode button to the navbar of this Astro site.",
+      "expected_output": "theme-toggle added inside the navbar with its own client:load, and ThemeScript in every head of the site.",
+      "files": [],
+      "expectations": [
+        "Adds theme-toggle from the registry instead of writing its own script or button",
+        "Gives ThemeToggle its own client:load, even though the navbar already has one",
+        "Puts ThemeScript in the head of the layout, without a client: directive",
+        "Passes the toggle as a child of the navbar, without editing its source"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { THEME_SCRIPT, type App } from "@tenso-ui/core";
-import { loadConfig } from "../config.js";
+import { THEME_SCRIPT, type App, type TensoConfig } from "@tenso-ui/core";
+import { aliasToFsPath, loadConfig } from "../config.js";
 
 const TAG = "<ThemeScript />";
 
@@ -35,6 +35,22 @@ function withAstroThemeScript(source: string, module: string) {
   return next.replace("---\n", `---\nimport { ThemeScript } from "${module}";\n`);
 }
 
+/** Import path of theme-script, which is installed next to utils. */
+function themeScriptModule(config: TensoConfig) {
+  return `${path.posix.dirname(config.aliases.utils)}/theme-script`;
+}
+
+/**
+ * Adds the script to an Astro file the CLI is about to write, when the project already has theme-script: each page
+ * outside a layout has a `<head>` of its own, so one without it would stay light on a dark site.
+ */
+export function withInstalledThemeScript(source: string, cwd: string, config: TensoConfig) {
+  const module = themeScriptModule(config);
+  return existsSync(path.join(cwd, `${aliasToFsPath(module, cwd)}.tsx`))
+    ? withAstroThemeScript(source, module)
+    : source;
+}
+
 function astroFiles(dir: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -56,8 +72,7 @@ const ROOT_DOCUMENTS: Partial<Record<App, string>> = {
  * a flash. Only for new projects: elsewhere the root document is the user's. Returns the files it changed.
  */
 export function addThemeScript(cwd: string, app: App): string[] {
-  // It is installed next to utils.
-  const module = `${path.posix.dirname(loadConfig(cwd).aliases.utils)}/theme-script`;
+  const module = themeScriptModule(loadConfig(cwd));
   const edits: { file: string; edit: (source: string) => string | null }[] = [];
   const root = ROOT_DOCUMENTS[app];
   if (root) edits.push({ file: path.join(cwd, root), edit: (source) => withThemeScript(source, module) });

@@ -31,7 +31,7 @@ export interface FooterNewsletter {
   placeholder?: string;
   /** Label of the submit button. */
   buttonLabel?: string;
-  /** URL or server action the form sends its `email` field to. Without it the form submits to the current page. */
+  /** URL or server action the form sends its `email` field to. A URL gets a POST request. Without it the form submits to the current page. */
   action?: React.ComponentProps<"form">["action"];
   /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
   error?: string;
@@ -122,8 +122,8 @@ export function Footer3({
             <div className="flex flex-col gap-3">
               <h2 className="text-sm font-semibold text-foreground">{newsletter.title}</h2>
               {newsletter.description && <p className="text-sm text-muted-foreground">{newsletter.description}</p>}
-              {/* A URL needs POST, or the browser puts the email in the query string. A server action posts on its
-own, and React rejects a method next to it. */}
+              {/* A URL needs POST, or the browser puts the email in the query string. A server action posts
+                  on its own, and React rejects a method next to it. */}
               <form
                 action={newsletter.action}
                 method={typeof newsletter.action === "string" ? "post" : undefined}

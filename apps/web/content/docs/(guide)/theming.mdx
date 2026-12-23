@@ -280,7 +280,7 @@ import "../styles/global.css";
 
 - **Content Security Policy:** when yours blocks inline scripts, pass its `nonce` to `<ThemeScript />`.
 - **Vite:** a single-page app has no server render, so the script itself goes in the HTML.
-- **Astro:** leave out the `client:` directive. If you use `<ClientRouter />`, it replaces the classes of `<html>` when you change pages: run the script again on the `astro:after-swap` event.
+- **Astro:** leave the `client:` directive out of `<ThemeScript />`, but [give one to the toggle](/docs/primitives/theme-toggle#in-astro). If you use `<ClientRouter />`, it replaces the classes of `<html>` when you change pages: run the script again on the `astro:after-swap` event.
 
 ## Section colors
 

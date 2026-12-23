@@ -28,6 +28,7 @@ src/commands/            one file per command: create, init, add, page (add page
 src/operations/add.ts    add logic with no console output (plan, write, install), shared by `add` and `mcp`
 src/operations/page.ts   page presets: resolve a code, plan and write a page or the shared layout with one adapter per `app`
 src/operations/theme.ts  plan and apply a theme to the token layer with no console output, shared by `theme` and `mcp`
+src/operations/theme-script.ts  put the light/dark script in the root document of a new project (`create`) and in Astro files `add` writes
 src/config.ts            read/write wireframe.json, resolve aliases to paths (an alias with no tsconfig `paths` match, "@/" included, fails)
 src/registry-client.ts   fetch items (http, https, file://), TENSO_REGISTRY_URL override, Pro route
 src/auth.ts              which site gets the account token (authOrigin), TENSO_API_KEY or a saved session as headers

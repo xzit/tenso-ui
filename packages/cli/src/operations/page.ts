@@ -14,6 +14,7 @@ import { hasProAccess } from "../auth.js";
 import { detectApp } from "../commands/init.js";
 import { fetchRegistryIds, fetchRegistryIndex, proLockedMessage } from "../registry-client.js";
 import { tensoCommand } from "../invocation.js";
+import { withInstalledThemeScript } from "./theme-script.js";
 import {
   installPlanDependencies,
   planAdd,
@@ -490,13 +491,22 @@ const astroAdapter: Adapter = {
           "</html>",
           "",
         ];
-    return { page: { kind: "page", path: pagePath, content: content.join("\n") }, hints: [], conflicts: [] };
+    const source = content.join("\n");
+    return {
+      page: {
+        kind: "page",
+        path: pagePath,
+        content: inLayout ? source : withInstalledThemeScript(source, cwd, config),
+      },
+      hints: [],
+      conflicts: [],
+    };
   },
   buildLayout(input) {
     const { cwd, config, blocks, interactive, examples } = input;
     const layoutPath = this.layoutPath(cwd, config);
     const hydrate = (name: string) => (interactive.has(name) ? ["client:load"] : []);
-    return [
+    const source = [
       "---",
       `import "${relativeImport(layoutPath, path.join(cwd, config.tailwind.css))}";`,
       ...importLines([...blocks.header, ...blocks.footer], config),
@@ -520,6 +530,7 @@ const astroAdapter: Adapter = {
       "</html>",
       "",
     ].join("\n");
+    return withInstalledThemeScript(source, cwd, config);
   },
   layoutHints: () => [],
   pages: (cwd) => ({ dir: path.join(cwd, "src/pages"), match: /\.astro$/ }),

@@ -50,7 +50,7 @@ Routes are static, such as `/`, `/pricing` or `/docs/intro`. The file depends on
 - With a `src/` folder, Next.js pages go under `src/app`.
 - Astro pages, React Router routes and TanStack routes get a title from the route: `Pricing` for `/pricing`, `Home` for `/`.
 - TanStack routes register themselves: the router plugin adds them to `src/routeTree.gen.ts` the next time `dev` or `build` runs. Until then, your editor may flag the route id.
-- In Astro, blocks that need JavaScript in the browser, such as a navbar with a mobile menu, get `client:load`.
+- In Astro, blocks that need JavaScript in the browser, such as a navbar with a mobile menu, get `client:load`. A page or layout with its own `<head>` gets the [theme script](/docs/theming#light-and-dark-mode) when the project has it.
 - Without a layout, a navbar at the start of the code goes before `<main>`, a footer at the end goes after it, and the rest inside.
 - A route is a plain page, `/404` included. Only Astro serves `src/pages/404.astro` as the not-found page; in the other frameworks, show the page from their own not-found route.
 

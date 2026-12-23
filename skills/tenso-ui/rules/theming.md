@@ -62,6 +62,8 @@ Mid-tone colors can give weak text contrast on buttons. Check them after applyin
 </Navbar1>
 ```
 
+In Astro, the toggle needs its own `client:load`, even inside a navbar that has one: `<ThemeToggle client:load />`.
+
 In an existing project, add `<ThemeScript />` to the root document as https://ui.tenso.co/docs/theming#light-and-dark-mode shows for its framework.
 
 ## Preview, then apply
