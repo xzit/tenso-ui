@@ -28,6 +28,8 @@ export default function Page() {
 
 Put one control inside: [Input](/docs/primitives/input), [Textarea](/docs/primitives/textarea), [Select](/docs/primitives/select) or [Number Field](/docs/primitives/number-field). You don't write any `id`: a press on the label focuses the control, and screen readers say the help and the error with it.
 
+In Astro, use it inside a React component, as the blocks do: written straight in an `.astro` page, it can't reach its control.
+
 With `error`, the control and the text turn to the theme's `destructive` color. Leave it out when the value is right. Checks such as `required` and `type="email"` run in the browser first; `error` is for what only your server knows, and [Contact 1](/docs/blocks/contact-1#show-errors) has a whole example.
 
 `end` puts something in the same row, such as a button:
