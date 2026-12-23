@@ -46,14 +46,18 @@ To open the cart over the page, leave it out of `actions` and put a [Dialog](/do
 <CliCommand args="add navbar-3 cart-1" />
 
 ```tsx title="components/cart-sheet.tsx"
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Cart1, type Cart1Props } from "@/components/blocks/cart-1";
 import { Badge } from "@/components/ui/badge";
 import { buttonClass } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 export default function CartSheet({ count, ...cart }: Cart1Props & { count: number }) {
+  const pathname = usePathname();
   return (
-    <Dialog>
+    <Dialog key={pathname}>
       <DialogTrigger
         aria-label={`Cart (${count})`}
         className={buttonClass({ variant: "ghost", size: "icon", className: "relative [&_svg]:size-5" })}
@@ -79,6 +83,8 @@ export default function CartSheet({ count, ...cart }: Cart1Props & { count: numb
   );
 }
 ```
+
+The `key` closes the sheet when the page changes, such as after the checkout. With React Router or TanStack Start, take the path from `useLocation()`.
 
 Then use it as `<Navbar3 actions={[…]}><CartSheet count={2} items={items} /></Navbar3>`.
 
