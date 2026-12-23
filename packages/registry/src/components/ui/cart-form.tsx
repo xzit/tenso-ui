@@ -135,54 +135,54 @@ export function CartQuantity({ item, action }: CartLineProps) {
   // Without an action there is nowhere to send a change, so the sample cart stays still.
   const type = action ? "submit" : "button";
   return (
-    <form
-      data-slot="cart-form-quantity"
-      role="group"
-      aria-label={`Quantity of ${item.name}`}
-      action={action}
-      method={methodFor(action)}
-      className="inline-flex h-10 items-center overflow-hidden rounded-field border-(length:--border-width-control) border-field-edge border-b-field-bottom bg-field text-sm text-foreground"
-    >
+    <form action={action} method={methodFor(action)}>
       <input type="hidden" name="item" value={item.id} />
-      <button
-        type={type}
-        name="intent"
-        value="decrease"
-        aria-label="Decrease"
-        disabled={item.quantity <= 1}
-        className={quantityButton}
+      <div
+        data-slot="cart-form-quantity"
+        role="group"
+        aria-label={`Quantity of ${item.name}`}
+        className="inline-flex h-10 items-center overflow-hidden rounded-field border-(length:--border-width-control) border-field-edge border-b-field-bottom bg-field text-sm text-foreground"
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
+        <button
+          type={type}
+          name="intent"
+          value="decrease"
+          aria-label="Decrease"
+          disabled={item.quantity <= 1}
+          className={quantityButton}
         >
-          <path d="M5 12h14" />
-        </svg>
-      </button>
-      <output className="min-w-10 text-center tabular-nums">{item.quantity}</output>
-      <button
-        type={type}
-        name="intent"
-        value="increase"
-        aria-label="Increase"
-        disabled={item.maxQuantity !== undefined && item.quantity >= item.maxQuantity}
-        className={quantityButton}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+        <output className="min-w-10 text-center tabular-nums">{item.quantity}</output>
+        <button
+          type={type}
+          name="intent"
+          value="increase"
+          aria-label="Increase"
+          disabled={item.maxQuantity !== undefined && item.quantity >= item.maxQuantity}
+          className={quantityButton}
         >
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-      </button>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </div>
     </form>
   );
 }
