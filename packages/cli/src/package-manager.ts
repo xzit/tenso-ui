@@ -9,10 +9,15 @@ export type PackageManager = "pnpm" | "yarn" | "bun" | "npm";
  * (`npm exec --package`) exports npm_config_package to its children, so a
  * nested `npx -y create-astro@latest` would look for a `create-astro@latest`
  * binary inside <pkg> instead of fetching the starter.
+ *
+ * pnpm 11 exits with an error when any dependency has build scripts nobody
+ * approved, even though it installed everything. Turning that off here, and not
+ * with a flag, also reaches the pnpm that other tools start, like astro add.
+ * pnpm still leaves those scripts out and says so.
  */
 export function childEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   const { npm_config_package: _package, ...rest } = env;
-  return rest;
+  return { ...rest, pnpm_config_strict_dep_builds: "false" };
 }
 
 const LOCKFILES_BY_PM: Record<PackageManager, string[]> = {
@@ -56,23 +61,6 @@ function alreadyInstalled(cwd: string, pkgName: string): boolean {
   } catch {
     return false;
   }
-}
-
-/**
- * Whether every package is both listed in package.json and present in the
- * project's own node_modules. pnpm 11 exits with an error when any dependency
- * has build scripts nobody approved, even though it installed everything, so a
- * failed install only counts when this is false. pnpm already printed how to
- * approve them.
- */
-export function areInPlace(cwd: string, packages: string[]): boolean {
-  return packages.every((p) => alreadyInstalled(cwd, p) && existsSync(path.join(cwd, "node_modules", p)));
-}
-
-/** Every package in the project's package.json. */
-export function listedPackages(cwd: string): string[] {
-  const pkg = JSON.parse(readFileSync(path.join(cwd, "package.json"), "utf-8"));
-  return Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
 }
 
 /** The packages of `packages` that package.json doesn't list yet. */
@@ -127,8 +115,7 @@ export function installDependencies(
     stdio: opts.quiet ? ["ignore", process.stderr, process.stderr] : "inherit",
   });
 
-  const failed = result.error || result.status !== 0;
-  if (failed && !areInPlace(cwd, pending)) {
+  if (result.error || result.status !== 0) {
     return {
       installed: [],
       skipped,

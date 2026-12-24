@@ -1,12 +1,16 @@
 import { afterEach, beforeEach, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { install } from "../src/commands/create.js";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { createCommand } from "../src/commands/create.js";
 import { installDependencies } from "../src/package-manager.js";
+import { REGISTRY_ENV } from "../src/registry-client.js";
 
+const registryDir = fileURLToPath(new URL("../../registry/dist/r/", import.meta.url));
 const originalPath = process.env.PATH;
+const originalRegistry = process.env[REGISTRY_ENV];
 let root: string;
 let project: string;
 
@@ -20,24 +24,27 @@ beforeEach(() => {
 
 afterEach(() => {
   process.env.PATH = originalPath;
+  if (originalRegistry === undefined) delete process.env[REGISTRY_ENV];
+  else process.env[REGISTRY_ENV] = originalRegistry;
   rmSync(root, { recursive: true, force: true });
 });
 
-/** Puts a pnpm first on the PATH that runs `script` in the project and exits with code 1. */
-function failingPnpm(script: string) {
+/** Puts a pnpm that runs `script` first on the PATH. */
+function fakePnpm(script: string) {
   const bin = path.join(root, "bin");
   mkdirSync(bin);
   const file = path.join(bin, "pnpm");
-  writeFileSync(file, `#!/bin/sh\n${script}\nexit 1\n`);
+  writeFileSync(file, `#!/bin/sh\n${script}\n`);
   chmodSync(file, 0o755);
   process.env.PATH = `${bin}${path.delimiter}${originalPath}`;
 }
 
-const LIST_CN = `echo '{"dependencies":{"cn":"^0.5.2"}}' > package.json`;
+/** How pnpm 11 ends an install that left build scripts out. */
+const IGNORED_BUILDS = `[ "$pnpm_config_strict_dep_builds" = false ]`;
 
 describe("installDependencies", { skip: process.platform === "win32" }, () => {
-  test("a failed exit with every package in place is a success, as with pnpm's ignored build scripts", () => {
-    failingPnpm(`${LIST_CN}\nmkdir -p node_modules/cn`);
+  test("build scripts that pnpm left out aren't a failure", () => {
+    fakePnpm(IGNORED_BUILDS);
     assert.deepEqual(installDependencies(project, ["cn"], { quiet: true }), {
       installed: ["cn"],
       skipped: [],
@@ -45,29 +52,44 @@ describe("installDependencies", { skip: process.platform === "win32" }, () => {
     });
   });
 
-  test("a failed exit that installed nothing is a failure", () => {
-    failingPnpm("");
+  test("a failed exit is a failure", () => {
+    fakePnpm("exit 1");
     const result = installDependencies(project, ["cn"], { quiet: true });
     assert.equal(result.ok, false);
     assert.match(result.error ?? "", /pnpm add cn" exited with code 1/);
   });
-
-  test("a failed exit with a package listed but missing from node_modules is a failure", () => {
-    failingPnpm(LIST_CN);
-    assert.equal(installDependencies(project, ["cn"], { quiet: true }).ok, false);
-  });
 });
 
-describe("install in create", { skip: process.platform === "win32" }, () => {
-  test("goes on after a failed exit with every package in place", () => {
-    failingPnpm(`${LIST_CN}\nmkdir -p node_modules/cn`);
-    install("pnpm", project);
-    install("pnpm", project, ["cn"]);
+describe("create with pnpm", { skip: process.platform === "win32" }, () => {
+  /** An Astro starter whose `astro add` starts its own pnpm, as the real one does. */
+  const astroPnpm = (install: string) => `
+case "$1" in
+  --version) ;;
+  dlx)
+    mkdir "$3" && cd "$3"
+    echo '{"dependencies":{"astro":"^7.0.0"}}' > package.json
+    echo '{}' > tsconfig.json
+    touch pnpm-lock.yaml ;;
+  exec)
+    pnpm add react || exit 1
+    mkdir -p src/styles
+    echo '@import "tailwindcss";' > src/styles/global.css ;;
+  *) ${install} ;;
+esac`;
+  const create = () => createCommand("site", root, { app: "astro", packageManager: "pnpm", example: false, yes: true });
+
+  beforeEach(() => {
+    process.env[REGISTRY_ENV] = `${pathToFileURL(registryDir).href}{name}.json`;
   });
 
-  test("stops when a package is missing", () => {
-    failingPnpm(LIST_CN);
-    assert.throws(() => install("pnpm", project), /pnpm install" exited with code 1/);
-    assert.throws(() => install("pnpm", project, ["cn"], true), /pnpm add -D cn" exited with code 1/);
+  test("build scripts that pnpm left out don't stop it, not even inside astro add", async () => {
+    fakePnpm(astroPnpm(IGNORED_BUILDS));
+    await create();
+    assert.ok(existsSync(path.join(root, "site/wireframe.json")));
+  });
+
+  test("an install that fails stops it", async () => {
+    fakePnpm(astroPnpm("exit 1"));
+    await assert.rejects(create(), /pnpm install" exited with code 1/);
   });
 });
