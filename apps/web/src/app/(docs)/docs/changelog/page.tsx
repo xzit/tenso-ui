@@ -19,7 +19,11 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZon
  */
 export default function ChangelogPage() {
   const releases = getReleases();
-  const toc = releases.map((release) => ({ title: release.title, url: `#v${release.title}`, depth: 2 }));
+  const toc = releases.map((release) => ({
+    title: `${release.version}: ${release.title}`,
+    url: `#v${release.version}`,
+    depth: 2,
+  }));
   return (
     <DocsPage toc={toc}>
       <DocsTitle>Changelog</DocsTitle>
@@ -27,16 +31,17 @@ export default function ChangelogPage() {
       <DocsBody>
         {releases.map((release) => {
           const MDX = release.body;
-          const id = `v${release.title}`;
+          const id = `v${release.version}`;
           return (
-            <section key={release.title} className="not-first:mt-12 not-first:border-t not-first:pt-10">
+            <section key={release.version} className="not-first:mt-12 not-first:border-t not-first:pt-10">
               <h2 id={id} className="mt-0 scroll-mt-24">
-                <a href={`#${id}`}>{release.title}</a>
+                <a href={`#${id}`}>
+                  {release.version}: {release.title}
+                </a>
               </h2>
               <p className="-mt-4 text-sm text-fd-muted-foreground">
                 <time dateTime={release.date}>{dateFormat.format(new Date(release.date))}</time>
               </p>
-              {release.description && <p className="text-fd-muted-foreground">{release.description}</p>}
               <MDX components={getMDXComponents()} />
             </section>
           );

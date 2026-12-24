@@ -7,7 +7,7 @@ const changelog = defineCollections({
   type: "doc",
   dir: "content/changelog",
   async: false,
-  schema: pageSchema.extend({ date: z.iso.date() }),
+  schema: pageSchema.extend({ version: z.string(), date: z.iso.date() }),
 });
 
 /** Releases, newest first. */
