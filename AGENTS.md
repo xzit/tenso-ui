@@ -59,7 +59,7 @@ Dependency order matters: the registry build and the CLI import `@tenso-ui/core`
 - One branch per task (`feat/…`, `fix/…`, `docs/…`, `chore/…`), opened as a pull request and squash-merged into `main`, so each task lands as one commit. Commits on the branch can be as small as needed.
 - The squash commit (the PR title) follows Conventional Commits: `feat: add tenso mcp`, `fix(cli): …`, `docs: …`, `chore: …`. Imperative, in English, with a short body that explains why.
 - Never push directly to `main`, and never rewrite its history.
-- Each CLI release gets a tag (`v0.1.0`) and an entry in `apps/web/content/changelog/<version>.mdx`.
+- Each CLI release gets a tag (`v0.1.0`). One that brings something new also gets an entry in `apps/web/content/changelog/<version>.mdx`; one with only fixes doesn't.
 - Never commit `dist/`, `.next/`, `apps/web/public/r`, `apps/web/public/schema` or `apps/web/public/fonts` (generated). Do commit `apps/web/public/previews/*.webp`: the deploy build has no browser to take them.
 
 ## Agent skill

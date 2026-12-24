@@ -33,6 +33,7 @@ src/components/preview/       PreviewFrame, ThemeBridge, BlocksPreview, DocsPrev
 src/components/editor/        /themes and /builder
 src/lib/                      project.ts and project-store.ts (the builder's project), recent-colors.ts (the color picker's recent colors), preview-protocol.ts, preview-settings.ts, templates.json, metadata.ts, og.tsx, registry readers
 public/previews/              <block>-light.webp and <block>-dark.webp screenshots (committed)
+public/examples/              images for the demos (committed)
 previews.config.json          screenshot size, shared by capture-previews.mjs and the site
 scripts/                      sync-registry.mjs, sync-fonts.mjs, capture-previews.mjs
 test/                         tests of src/lib and of the docs content (no Next; only number-field.test.tsx and auto-form.test.tsx open a browser)
@@ -114,11 +115,11 @@ Registered in `src/components/mdx.tsx`:
 
 ### Changelog
 
-One `content/changelog/<version>.mdx` per release (`title`, `description`, `date`).
+One `content/changelog/<version>.mdx` per release that brings something new (`version`, `title`, `date`). Releases with only fixes have none.
 
 - Group entries by what the reader can do (components, pages, themes, AI agents…), never by package of the repo.
 - One or two sentences per bullet: what changed and why it matters, with a link to the page that explains it. No internals.
-- The `description` shows under the date; don't repeat it in the body.
+- The `title` says what the release brings in a few words, in lowercase because it follows the version ("0.2.0: dark mode, carts and product variants"). Use the same words in the pill of the home page.
 - Verify counts (items, categories, fonts, colors) against `packages/registry/registry.json` and `@tenso-ui/core`.
 
 <!-- BEGIN:nextjs-agent-rules -->

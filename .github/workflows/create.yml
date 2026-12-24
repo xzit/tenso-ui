@@ -1,0 +1,89 @@
+# Creates and builds a real project with every framework. create runs the latest version of each official starter, so
+# it can break without a change here: that is what the weekly run is for.
+name: Create
+
+on:
+  push:
+    paths:
+      - ".github/workflows/create.yml"
+      - "packages/**"
+      - "pnpm-lock.yaml"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: create-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - name: Pack the CLI as it goes to npm
+        run: |
+          mkdir -p e2e
+          pnpm --filter tenso-ui pack --out "$PWD/e2e/tenso-ui.tgz"
+          cp -r packages/registry/dist/r e2e/r
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e2e
+          path: e2e
+
+  create:
+    needs: pack
+    name: ${{ matrix.app }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        app: [next, react-router, tanstack, vite, astro]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: e2e
+          path: e2e
+
+      - name: Install the CLI and the latest pnpm
+        run: |
+          npm install --global pnpm@latest ./e2e/tenso-ui.tgz
+          node -p '"TENSO_REGISTRY_URL=" + url.pathToFileURL("e2e/r").href + "/{name}.json"' >> "$GITHUB_ENV"
+
+      - name: Create and build with npm
+        run: |
+          tenso create with-npm --app ${{ matrix.app }} --pm npm --yes
+          cd with-npm
+          npm run build
+
+      - name: Create and build with pnpm
+        if: ${{ !cancelled() }}
+        run: |
+          tenso create with-pnpm --app ${{ matrix.app }} --pm pnpm --yes
+          cd with-pnpm
+          pnpm run build

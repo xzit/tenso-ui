@@ -1202,7 +1202,8 @@ describe("create", () => {
     // `npx -p tenso-ui tenso create` exports it, and a nested `npx -y create-astro@latest` then fails.
     const { childEnv } = await import("../src/package-manager.js");
     const env = childEnv({ PATH: "/bin", npm_config_package: "tenso-ui", npm_config_yes: "true" });
-    assert.deepEqual(env, { PATH: "/bin", npm_config_yes: "true" });
+    assert.equal("npm_config_package" in env, false);
+    assert.equal(env.npm_config_yes, "true");
   });
 
   test("adds the @/* alias to a tsconfig and keeps its comments", async () => {

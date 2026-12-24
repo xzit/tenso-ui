@@ -9,10 +9,15 @@ export type PackageManager = "pnpm" | "yarn" | "bun" | "npm";
  * (`npm exec --package`) exports npm_config_package to its children, so a
  * nested `npx -y create-astro@latest` would look for a `create-astro@latest`
  * binary inside <pkg> instead of fetching the starter.
+ *
+ * pnpm 11 exits with an error when any dependency has build scripts nobody
+ * approved, even though it installed everything. Turning that off here, and not
+ * with a flag, also reaches the pnpm that other tools start, like astro add.
+ * pnpm still leaves those scripts out and says so.
  */
 export function childEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   const { npm_config_package: _package, ...rest } = env;
-  return rest;
+  return { ...rest, pnpm_config_strict_dep_builds: "false" };
 }
 
 const LOCKFILES_BY_PM: Record<PackageManager, string[]> = {
@@ -56,11 +61,6 @@ function alreadyInstalled(cwd: string, pkgName: string): boolean {
   } catch {
     return false;
   }
-}
-
-/** Whether a package is both listed in package.json and present in the project's own node_modules. */
-function isInPlace(cwd: string, pkgName: string): boolean {
-  return alreadyInstalled(cwd, pkgName) && existsSync(path.join(cwd, "node_modules", pkgName));
 }
 
 /** The packages of `packages` that package.json doesn't list yet. */
@@ -107,24 +107,24 @@ export function installDependencies(
 
   const pm = detectPackageManager(cwd);
   const args = [...ADD_COMMAND[pm], ...pending];
+  const failure = (error: string) => ({ installed: [], skipped, ok: false, error });
+
+  // Package managers are .cmd files on Windows, which only start through a shell. The names come from a registry, so
+  // they can't carry anything the shell would run.
+  const shell = process.platform === "win32";
+  const unsafe = shell && pending.find((p) => !/^[\w@./~:+-]+$/.test(p));
+  if (unsafe) return failure(`"${unsafe}" isn't a package name that can be installed safely`);
 
   // quiet: keep stdout free for callers that own it (tenso mcp speaks JSON-RPC there).
   const result = spawnSync(pm, args, {
     cwd,
     env: childEnv(),
     stdio: opts.quiet ? ["ignore", process.stderr, process.stderr] : "inherit",
+    shell,
   });
 
-  // pnpm 11 exits with an error when any dependency has build scripts nobody approved, even though it installed
-  // everything, so a failed exit only counts when a package is missing. pnpm already printed how to approve them.
-  const failed = result.error || result.status !== 0;
-  if (failed && !pending.every((p) => isInPlace(cwd, p))) {
-    return {
-      installed: [],
-      skipped,
-      ok: false,
-      error: result.error?.message ?? `"${pm} ${args.join(" ")}" exited with code ${result.status}`,
-    };
+  if (result.error || result.status !== 0) {
+    return failure(result.error?.message ?? `"${pm} ${args.join(" ")}" exited with code ${result.status}`);
   }
 
   return { installed: pending, skipped, ok: true };

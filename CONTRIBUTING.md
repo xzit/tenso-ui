@@ -207,5 +207,5 @@ pnpm pack          # check the tarball: dist/index.js, package.json, README.md, 
 pnpm publish       # runs the full build first (prepublishOnly)
 ```
 
-Use `pnpm publish`, not `npm publish`, so `workspace:*` is rewritten. Each release gets a tag (`v0.1.0`) and an entry in
-`apps/web/content/changelog/<version>.mdx`.
+Use `pnpm publish`, not `npm publish`, so `workspace:*` is rewritten. Each release gets a tag (`v0.1.0`). One that
+brings something new also gets an entry in `apps/web/content/changelog/<version>.mdx`; one with only fixes doesn't.

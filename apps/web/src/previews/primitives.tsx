@@ -233,7 +233,10 @@ export function ContainerDemo() {
 export function MediaDemo() {
   return (
     <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
-      <Media source={{ src: "/previews/cart-1-light.webp", alt: "Screenshot of a cart" }} className="aspect-square" />
+      <Media
+        source={{ src: "/examples/photo.webp", alt: "Concrete room lit by vertical lights" }}
+        className="aspect-square"
+      />
       <Media className="aspect-square" />
     </div>
   );
@@ -345,11 +348,11 @@ export function PaginationDemo() {
 export function AvatarDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-6">
-      <Avatar size="sm" fallback="AL" />
+      <Avatar size="lg" src="/people/xzit.webp" alt="Xzit" />
       <Avatar fallback="MR" />
-      <Avatar size="lg" />
+      <Avatar size="sm" />
       <AvatarGroup>
-        <Avatar fallback="AL" />
+        <Avatar src="/people/xzit.webp" alt="Xzit" />
         <Avatar fallback="MR" />
         <Avatar fallback="JK" />
         <Avatar fallback="+5" />
