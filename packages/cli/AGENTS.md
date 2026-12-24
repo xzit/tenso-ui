@@ -69,6 +69,8 @@ test/package.test.ts     LICENSE and THIRD_PARTY_NOTICES.md match the repo's own
 
 Tests build real projects in temp folders and use the built registry through a `file://` registries entry. Pass `{ install: false }` (or `--skip-install`) wherever a command would install packages, so tests stay offline and fast. Add a test for each new behavior and each bug fix.
 
+The Create workflow (`.github/workflows/create.yml`) packs the CLI and runs `create` and a build with every framework on Linux, macOS and Windows, with npm and the latest pnpm. It runs when `packages/` changes and every week, because the starters change on their own.
+
 ## Publishing
 
 ```bash

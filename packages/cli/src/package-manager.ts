@@ -107,21 +107,24 @@ export function installDependencies(
 
   const pm = detectPackageManager(cwd);
   const args = [...ADD_COMMAND[pm], ...pending];
+  const failure = (error: string) => ({ installed: [], skipped, ok: false, error });
+
+  // Package managers are .cmd files on Windows, which only start through a shell. The names come from a registry, so
+  // they can't carry anything the shell would run.
+  const shell = process.platform === "win32";
+  const unsafe = shell && pending.find((p) => !/^[\w@./~:+-]+$/.test(p));
+  if (unsafe) return failure(`"${unsafe}" isn't a package name that can be installed safely`);
 
   // quiet: keep stdout free for callers that own it (tenso mcp speaks JSON-RPC there).
   const result = spawnSync(pm, args, {
     cwd,
     env: childEnv(),
     stdio: opts.quiet ? ["ignore", process.stderr, process.stderr] : "inherit",
+    shell,
   });
 
   if (result.error || result.status !== 0) {
-    return {
-      installed: [],
-      skipped,
-      ok: false,
-      error: result.error?.message ?? `"${pm} ${args.join(" ")}" exited with code ${result.status}`,
-    };
+    return failure(result.error?.message ?? `"${pm} ${args.join(" ")}" exited with code ${result.status}`);
   }
 
   return { installed: pending, skipped, ok: true };

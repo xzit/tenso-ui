@@ -60,6 +60,18 @@ describe("installDependencies", { skip: process.platform === "win32" }, () => {
   });
 });
 
+test("installDependencies on Windows, where it needs a shell, refuses names the shell would run", () => {
+  const platform = Object.getOwnPropertyDescriptor(process, "platform")!;
+  Object.defineProperty(process, "platform", { ...platform, value: "win32" });
+  try {
+    const result = installDependencies(project, ["cn & echo hi"], { quiet: true });
+    assert.equal(result.ok, false);
+    assert.match(result.error ?? "", /isn't a package name/);
+  } finally {
+    Object.defineProperty(process, "platform", platform);
+  }
+});
+
 describe("create with pnpm", { skip: process.platform === "win32" }, () => {
   /** An Astro starter whose `astro add` starts its own pnpm, as the real one does. */
   const astroPnpm = (install: string) => `
