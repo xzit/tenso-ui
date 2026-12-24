@@ -33,6 +33,7 @@ src/components/preview/       PreviewFrame, ThemeBridge, BlocksPreview, DocsPrev
 src/components/editor/        /themes and /builder
 src/lib/                      project.ts and project-store.ts (the builder's project), recent-colors.ts (the color picker's recent colors), preview-protocol.ts, preview-settings.ts, templates.json, metadata.ts, og.tsx, registry readers
 public/previews/              <block>-light.webp and <block>-dark.webp screenshots (committed)
+public/examples/              images for the demos (committed)
 previews.config.json          screenshot size, shared by capture-previews.mjs and the site
 scripts/                      sync-registry.mjs, sync-fonts.mjs, capture-previews.mjs
 test/                         tests of src/lib and of the docs content (no Next; only number-field.test.tsx and auto-form.test.tsx open a browser)

@@ -233,7 +233,10 @@ export function ContainerDemo() {
 export function MediaDemo() {
   return (
     <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
-      <Media source={{ src: "/previews/cart-1-light.webp", alt: "Screenshot of a cart" }} className="aspect-square" />
+      <Media
+        source={{ src: "/examples/photo.webp", alt: "Concrete room lit by vertical lights" }}
+        className="aspect-square"
+      />
       <Media className="aspect-square" />
     </div>
   );
