@@ -153,13 +153,16 @@ const CLOSED_CONNECTION = new Set(["ECONNRESET", "EPIPE", "UND_ERR_SOCKET"]);
  * fetch keeps connections open to reuse them, but installing packages blocks
  * the process (spawnSync), so a connection the server closed meanwhile still
  * looks open. Two turns of the event loop let Node see the close and open a new
- * one. A close can still cross with the request, so it's sent once more: every
- * request here is a read.
+ * one. A close can still cross with the request or cut its answer, so it's sent
+ * once more: every request here is a read.
  */
-async function fetchWithRetry(url: string): Promise<Response> {
+async function fetchWithRetry(url: string): Promise<{ res: Response; body: string }> {
   await nextTurn();
   await nextTurn();
-  const request = () => fetch(url, { headers: authHeaders(url) });
+  const request = async () => {
+    const res = await fetch(url, { headers: authHeaders(url) });
+    return { res, body: await res.text() };
+  };
   try {
     return await request();
   } catch (error) {
@@ -177,8 +180,9 @@ async function fetchText(url: string, itemName: string): Promise<string> {
   if (url.startsWith("http://") || url.startsWith("https://")) {
     // The account token only goes to the tenso/ui registry, never to third-party registries.
     let res: Response;
+    let body: string;
     try {
-      res = await fetchWithRetry(url);
+      ({ res, body } = await fetchWithRetry(url));
     } catch (error) {
       // fetch only says "fetch failed"; the cause has the code (ECONNREFUSED, ENOTFOUND…).
       const cause = (error as { cause?: { code?: string; message?: string } }).cause;
@@ -199,7 +203,7 @@ async function fetchText(url: string, itemName: string): Promise<string> {
       const where = res.redirected ? `${url} redirected to ${res.url}, which` : url;
       throw new Error(`${where} returned an HTML page, not a registry item. Check the registry URL.`);
     }
-    return res.text();
+    return body;
   }
 
   return readLocal(url, itemName);
