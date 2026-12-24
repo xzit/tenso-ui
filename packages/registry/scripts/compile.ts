@@ -49,11 +49,13 @@ const ALLOWED_PEERS = new Set(["react", "react-dom"]);
 
 function targetFor(path: string) {
   if (path === "src/lib/utils.ts") return "{{utils}}.ts";
+  // Next to utils, wherever the project keeps it. A "{{lib}}" of its own would break CLIs already installed.
+  if (path.startsWith("src/lib/")) return `{{utils}}/../${path.slice("src/lib/".length)}`;
   for (const [prefix, placeholder] of TARGETS) {
     if (path.startsWith(prefix)) return placeholder + path.slice(prefix.length);
   }
   throw new Error(
-    `Don't know where "${path}" installs. Put it under src/components/ui, src/components/blocks or src/hooks.`,
+    `Don't know where "${path}" installs. Put it under src/components/ui, src/components/blocks, src/hooks or src/lib.`,
   );
 }
 
@@ -87,7 +89,9 @@ export function compileItem(
   const files = meta.files.map((path) => {
     const source = readFileSync(join(options.root, path), "utf-8");
     for (const specifier of importsOf(source)) {
-      if (specifier.startsWith("@/")) {
+      if (specifier.startsWith("@/lib/") && specifier !== "@/lib/utils") {
+        errors.push(`${meta.name}: "${specifier}" can't be imported, since projects have no alias for its folder`);
+      } else if (specifier.startsWith("@/")) {
         const local = specifier.slice(2);
         const owner = [".ts", ".tsx"].map((ext) => options.ownerOf(`src/${local}${ext}`)).find(Boolean);
         if (!owner) errors.push(`${meta.name}: "${specifier}" is not a registry file`);

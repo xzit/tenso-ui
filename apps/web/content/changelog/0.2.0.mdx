@@ -1,0 +1,41 @@
+---
+title: 0.2.0
+description: Light and dark mode, carts and order pages, and variants for products.
+date: 2026-12-24
+---
+
+### Light and dark mode
+
+- [Theme Toggle](/docs/primitives/theme-toggle) is a button that switches the page between light and dark mode, and a [script](/docs/theming#light-and-dark-mode) remembers the choice with no flash on load.
+- New projects made with `tenso create` follow the reader's system. Projects you already have stay as they are until you [add the script](/docs/theming#light-and-dark-mode).
+- Every navbar takes your own controls inside it, such as the toggle.
+
+### Online stores
+
+- Three [carts](/docs/blocks/cart): with a summary at the side, as a table for many items, and with cards and the checkout always in view. Each one fits a page and a [side sheet](/docs/blocks/cart-1#in-a-side-sheet). [Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar.
+- Three [orders](/docs/blocks/order): [Order 1](/docs/blocks/order-1) and [Order 2](/docs/blocks/order-2) confirm one that is paid, pending or failed, and [Order 3](/docs/blocks/order-3) follows it to the door.
+- The three [product detail](/docs/blocks/product-detail) blocks take `variants`: a price and stock for each combination, such as black in size M. Sold out choices are crossed out.
+- They also take `plans`, to sell the same product once, every month or every year, and fields of your own, such as the text of an engraving.
+- Each item of the cart and the order has `details`, for lines such as "Every month", and the carts take your own controls over the total, such as a [note](/docs/blocks/cart-1#a-note-for-the-order).
+- The sort menu of [Product list 1](/docs/blocks/product-list-1) works on its own, and [Product list 2](/docs/blocks/product-list-2) can apply its filters without the button. Both can show the current sort.
+- Images of products, carts and orders also take `{ src, alt }`, shown by the new [Media](/docs/primitives/media), so they work from an Astro page too.
+- /builder has page templates for the cart and the order.
+
+### Primitives
+
+- [Alert](/docs/primitives/alert) is a message for the reader, with an optional icon, title and button. It has a look for errors.
+- [Field](/docs/primitives/field) joins a control with its label, help and error. The [contact](/docs/blocks/contact-1#say-how-it-went) and [newsletter](/docs/blocks/newsletter-1#say-how-it-went) blocks use it to show what is wrong. The contact blocks also take content over the button, such as an Alert once the message is sent.
+- The forms of [Footer 3](/docs/blocks/footer-3) and [Hero 3](/docs/blocks/hero-3) send the email with POST when their action is a URL, so it stays out of the address. Both can show an error too.
+- [Item](/docs/primitives/item) is a row with an image, text and actions for any list, [Summary](/docs/primitives/summary) shows amounts with a total, and [Cart Form](/docs/primitives/cart-form) has the controls of a cart.
+- [Number Field](/docs/primitives/number-field) is a number input with buttons, now used for the quantity in the product detail blocks.
+- [Auto Form](/docs/primitives/auto-form) sends itself when a sort menu or a filter changes, and [Product Form](/docs/primitives/product-form) has the parts of a product page with variants and [plans](/docs/primitives/product-form#plans).
+- [Dialog](/docs/primitives/dialog#open-it-from-elsewhere) takes `open` and `onOpenChange`, so you can open it from your own code.
+- [Badge](/docs/primitives/badge) has a `count` size for a number over an icon.
+
+### New projects
+
+- [`create`](/docs/cli#create) no longer stops halfway with "Couldn't reach" when installing packages takes more than a minute.
+
+### Installing packages
+
+- `add`, `theme use` and the MCP server no longer say they couldn't install a package when pnpm installed it but skipped the build scripts of another one.

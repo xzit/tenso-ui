@@ -35,7 +35,21 @@ export default function Page() {
 
 Built on the native `<dialog>`: focus stays inside, and Escape, a click on the backdrop or a link inside closes it.
 
+### Open it from elsewhere
+
+Pass `open` and `onOpenChange` to control it from your own state, such as opening the cart when a product is added:
+
+```tsx
+const [open, setOpen] = React.useState(false);
+
+<Dialog open={open} onOpenChange={setOpen}>
+```
+
 ## Props
+
+`Dialog` takes these:
+
+<AutoTypeTable path="components/ui/dialog.tsx" name="DialogOwnProps" />
 
 `DialogContent` takes these, plus every prop of `<dialog>`:
 

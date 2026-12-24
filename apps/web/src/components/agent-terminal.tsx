@@ -5,10 +5,19 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Logo } from "~/components/logo";
 
-/** Prompts the home page's AI agents tile cycles through, with the files the CLI adds for each. */
+/** Prompts the home page's AI agents tile cycles through, with the theme and files the CLI adds for each. */
 const examples = [
   {
-    prompt: "Add a pricing page with plans and an FAQ",
+    prompt: "Create a healthy recipe blog",
+    files: [
+      "Organic theme → app/globals.css",
+      "app/blog/page.tsx",
+      "components/blocks/blog-list-2.tsx",
+      "components/blocks/blog-post-1.tsx",
+    ],
+  },
+  {
+    prompt: "Add a pricing page with an FAQ",
     files: [
       "app/pricing/page.tsx",
       "components/blocks/pricing-1.tsx",
@@ -17,21 +26,12 @@ const examples = [
     ],
   },
   {
-    prompt: "Add a contact form to the home page",
+    prompt: "Build an online jewelry store",
     files: [
-      "components/blocks/contact-1.tsx",
-      "components/ui/input.tsx",
-      "components/ui/textarea.tsx",
-      "components/ui/label.tsx",
-    ],
-  },
-  {
-    prompt: "Add a blog with an index and post pages",
-    files: [
-      "app/blog/page.tsx",
-      "app/blog/[slug]/page.tsx",
-      "components/blocks/blog-list-1.tsx",
-      "components/blocks/blog-post-1.tsx",
+      "Luxury theme → app/globals.css",
+      "app/shop/page.tsx",
+      "components/blocks/product-list-2.tsx",
+      "components/blocks/cart-1.tsx",
     ],
   },
 ];
@@ -44,10 +44,14 @@ const THINK_MS = 1000;
 const FILE_MS = 250;
 const HOLD_MS = 2500;
 
+const card = "w-full rounded-lg border bg-fd-background transition-[border-color,box-shadow] duration-300";
+const glow = "border-sky-500 shadow-[0_0_16px_--alpha(var(--color-sky-500)/50%)]";
+
 /**
  * A terminal where a prompt is typed, then a beam carries it to the tenso/ui mark, which
- * pings and spins a ring while it works, and a second beam carries it on to the files it adds. Decorative: the tile's text says what it means. The server renders the
- * first example in full, and with reduced motion it stays that way.
+ * pings and spins a ring while it works, and a second beam carries it on to the files it adds.
+ * The card of the current step glows. Decorative: the tile's text says what it means. The server
+ * renders the first example in full, and with reduced motion it stays that way.
  */
 export function AgentTerminal() {
   const [index, setIndex] = useState(0);
@@ -93,7 +97,7 @@ export function AgentTerminal() {
     <div aria-hidden="true" className="relative isolate my-auto flex flex-col items-center pt-2 font-mono text-xs">
       {/* Dots fade out at the edges and leave a clear column for the beams. */}
       <span className="absolute -inset-4 -z-10 bg-[radial-gradient(var(--color-fd-border)_1px,transparent_1px)] [background-size:14px_14px] [mask-composite:intersect] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%),linear-gradient(to_right,black_calc(50%-1.5rem),transparent_calc(50%-1rem),transparent_calc(50%+1rem),black_calc(50%+1.5rem))]" />
-      <div className="w-full rounded-lg border bg-fd-background">
+      <div className={cn(card, phase === "typing" && glow)}>
         <div className="flex gap-1.5 border-b px-3 py-2">
           <span className="size-2 rounded-full bg-fd-muted-foreground/30" />
           <span className="size-2 rounded-full bg-fd-muted-foreground/30" />
@@ -127,14 +131,16 @@ export function AgentTerminal() {
         </span>
       </span>
       <Beam active={phase === "to-files"} />
-      <ul className="flex min-h-[6.5rem] w-full flex-col gap-1.5 rounded-lg border bg-fd-background px-3 py-2">
-        {example.files.slice(0, shown).map((file) => (
-          <li key={file} className="flex animate-[file-in_0.3s_ease-out] items-center gap-2">
-            <CheckIcon className="size-3.5 shrink-0 text-emerald-500" />
-            <span className="truncate">{file}</span>
-          </li>
-        ))}
-      </ul>
+      <div className={cn(card, phase === "files" && glow)}>
+        <ul className="flex min-h-[6.5rem] flex-col gap-1.5 px-3 py-2">
+          {example.files.slice(0, shown).map((file) => (
+            <li key={file} className="flex animate-[file-in_0.3s_ease-out] items-center gap-2">
+              <CheckIcon className="size-3.5 shrink-0 text-emerald-500" />
+              <span className="truncate">{file}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

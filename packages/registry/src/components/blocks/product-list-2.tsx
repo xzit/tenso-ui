@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { AutoForm } from "@/components/ui/auto-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -13,7 +14,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
@@ -30,8 +31,8 @@ export interface ProductSummary {
   subtitle?: string;
   /** Small label over the image, such as `"New"` or `"Sale"`. */
   badge?: string;
-  /** Image of the product. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the product: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface ProductFilter {
@@ -53,6 +54,8 @@ export interface SortOption {
   label: string;
   /** Value sent as `sort` when the option is picked. */
   value: string;
+  /** Marks the option the page is sorted by now. The first one shows when none is marked. */
+  selected?: boolean;
 }
 
 export interface ProductPagination {
@@ -79,10 +82,17 @@ export interface ProductList2Props {
    * @defaultValue "Apply filters"
    */
   applyLabel?: string;
+  /**
+   * Sends the form as soon as a filter or the sort menu changes, without the button. The sort menu always does when there are no filters.
+   * @defaultValue false
+   */
+  autoApply?: boolean;
   /** URL the filter form goes to. Leave it out to reload the same page with the new parameters. */
   action?: string;
   /** Options of the sort menu over the grid. An empty list hides the menu. Shows sample options when left out. */
   sortOptions?: SortOption[];
+  /** Other URL parameters to keep when the form is sent, by name, such as the text of a search: `{ q: "shirt" }`. */
+  params?: Record<string, string>;
   /** Page links under the grid. `false` hides them. Shows three sample pages when left out. */
   pagination?: ProductPagination | false;
   /** Classes added to the section. */
@@ -151,12 +161,15 @@ export function ProductList2({
   products = sampleProducts,
   filters = sampleFilters,
   applyLabel = "Apply filters",
+  autoApply = false,
   action,
+  params = {},
   sortOptions = sampleSortOptions,
   pagination = samplePagination,
   className,
 }: ProductList2Props) {
   const formId = React.useId();
+  const FilterForm = autoApply ? AutoForm : "form";
   return (
     <section data-slot="product-list" className={cn("w-full bg-background py-12 md:py-16", className)}>
       <Container>
@@ -167,7 +180,7 @@ export function ProductList2({
         >
           {filters.length > 0 && (
             <aside data-slot="product-filters" aria-label="Filters">
-              <form id={formId} method="get" action={action} className="flex flex-col gap-4">
+              <FilterForm id={formId} method="get" action={action} className="flex flex-col gap-4">
                 <Accordion>
                   {filters.map((filter) => (
                     <AccordionItem key={filter.name} open={filter.open}>
@@ -192,21 +205,29 @@ export function ProductList2({
                     </AccordionItem>
                   ))}
                 </Accordion>
-                <Button type="submit" variant="outline">
-                  {applyLabel}
-                </Button>
-              </form>
+                {!autoApply && (
+                  <Button type="submit" variant="outline">
+                    {applyLabel}
+                  </Button>
+                )}
+              </FilterForm>
             </aside>
           )}
 
           <div className="flex flex-col gap-8">
+            {Object.entries(params).map(([name, value]) => (
+              <input key={name} type="hidden" name={name} value={value} form={formId} />
+            ))}
             <div className="flex flex-wrap items-center justify-between gap-4">
               {resultCount && <p className="text-sm text-muted-foreground">{resultCount}</p>}
+              {/* With no sidebar there is no filter form, so the sort menu gets one of its own. */}
+              {filters.length === 0 && sortOptions.length > 0 && <AutoForm id={formId} method="get" action={action} />}
               {sortOptions.length > 0 && (
                 <Select
                   name="sort"
-                  form={filters.length > 0 ? formId : undefined}
+                  form={formId}
                   aria-label="Sort products"
+                  defaultValue={sortOptions.find((option) => option.selected)?.value}
                   className="w-48"
                 >
                   {sortOptions.map((option) => (
@@ -222,7 +243,7 @@ export function ProductList2({
               {products.map((product, index) => (
                 <li key={`${product.href}-${index}`} className="relative flex flex-col gap-3">
                   <div className="relative">
-                    {product.image ?? <Placeholder className="aspect-[3/4]" />}
+                    <Media source={product.image} className="aspect-[3/4]" />
                     {product.badge && (
                       <Badge variant="outline" className="absolute start-3 top-3 bg-background">
                         {product.badge}

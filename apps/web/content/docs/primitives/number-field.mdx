@@ -1,0 +1,41 @@
+---
+title: Number Field
+description: "Native number input with buttons to lower and raise it."
+seoTitle: "Tailwind CSS number input with buttons"
+seoDescription: "Native number input with buttons to lower and raise it. A free Tailwind CSS component you add to your project with one command."
+---
+
+<ComponentPreview name="number-field" height={200} />
+
+## Installation
+
+<InstallCommand name="number-field" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Field } from "@/components/ui/field";
+import { NumberField } from "@/components/ui/number-field";
+
+export default function Page() {
+  return (
+    <form>
+      <Field label="Guests">
+        <NumberField name="guests" min={1} max={8} defaultValue={2} />
+      </Field>
+    </form>
+  );
+}
+```
+
+It is a real `<input type="number">`, so it goes with the form and takes typing and arrow keys. The buttons follow `min`, `max` and `step`. Name it with a [Label](/docs/primitives/label) or `aria-label`.
+
+## Props
+
+<AutoTypeTable path="components/ui/number-field.tsx" name="NumberFieldOwnProps" />
+
+It also takes every prop of `<input>`. `className` goes to the box around it.
+
+## Parts
+
+`number-field` (the box), `number-field-input`, `number-field-decrease`, `number-field-increase`.

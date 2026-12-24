@@ -1,4 +1,4 @@
-import * as React from "react";
+import { AutoForm } from "@/components/ui/auto-form";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
@@ -10,7 +10,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
@@ -27,8 +27,8 @@ export interface ProductSummary {
   subtitle?: string;
   /** Small label over the image, such as `"New"` or `"Sale"`. */
   badge?: string;
-  /** Image of the product. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the product: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface SortOption {
@@ -36,6 +36,8 @@ export interface SortOption {
   label: string;
   /** Value sent as `sort` when the option is picked. */
   value: string;
+  /** Marks the option the page is sorted by now. The first one shows when none is marked. */
+  selected?: boolean;
 }
 
 export interface ProductPagination {
@@ -54,8 +56,12 @@ export interface ProductList1Props {
   description?: string;
   /** Products shown in the grid. Each product is described below. Shows eight sample products when left out. */
   products?: ProductSummary[];
-  /** Options of the sort menu next to the heading. An empty list hides the menu. Shows sample options when left out. */
+  /** Options of the sort menu next to the heading. Picking one reloads the page with it in the URL, such as `?sort=newest`. An empty list hides the menu. Shows sample options when left out. */
   sortOptions?: SortOption[];
+  /** URL the sort menu goes to. Leave it out to reload the same page. */
+  action?: string;
+  /** Other URL parameters to keep when the form is sent, by name, such as the text of a search: `{ q: "shirt" }`. */
+  params?: Record<string, string>;
   /** Page links under the grid. `false` hides them. Shows three sample pages when left out. */
   pagination?: ProductPagination | false;
   /** Classes added to the section. */
@@ -92,6 +98,8 @@ export function ProductList1({
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   products = sampleProducts,
   sortOptions = sampleSortOptions,
+  action,
+  params = {},
   pagination = samplePagination,
   className,
 }: ProductList1Props) {
@@ -104,13 +112,22 @@ export function ProductList1({
             {description && <p className="text-muted-foreground">{description}</p>}
           </div>
           {sortOptions.length > 0 && (
-            <Select name="sort" aria-label="Sort products" className="sm:w-56">
-              {sortOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
+            <AutoForm method="get" action={action} className="flex items-center gap-2 sm:w-56">
+              {Object.entries(params).map(([name, value]) => (
+                <input key={name} type="hidden" name={name} value={value} />
               ))}
-            </Select>
+              <Select
+                name="sort"
+                aria-label="Sort products"
+                defaultValue={sortOptions.find((option) => option.selected)?.value}
+              >
+                {sortOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            </AutoForm>
           )}
         </div>
 
@@ -118,7 +135,7 @@ export function ProductList1({
           {products.map((product, index) => (
             <li key={`${product.href}-${index}`} className="relative flex flex-col gap-3">
               <div className="relative">
-                {product.image ?? <Placeholder className="aspect-square" />}
+                <Media source={product.image} className="aspect-square" />
                 {product.badge && (
                   <Badge variant="outline" className="absolute start-3 top-3 bg-background">
                     {product.badge}

@@ -48,6 +48,24 @@ npx tenso-ui theme create --style Care --color "#2f7d6d"
 
 Mid-tone colors can give weak text contrast on buttons. Check them after applying.
 
+## Light and dark mode comes with tenso/ui
+
+`theme-script` in the `<head>` follows the system and remembers the choice; `theme-toggle` is the button, and installs the script too, in `lib/theme-script`. `create` already sets up the script.
+
+**Incorrect:** installing `next-themes`, or writing `dark:` classes in blocks.
+
+**Correct:**
+
+```tsx
+<Navbar1>
+  <ThemeToggle />
+</Navbar1>
+```
+
+In Astro, the toggle needs its own `client:load`, even inside a navbar that has one: `<ThemeToggle client:load />`.
+
+In an existing project, add `<ThemeScript />` to the root document as https://ui.tenso.co/docs/theming#light-and-dark-mode shows for its framework.
+
 ## Preview, then apply
 
 **Incorrect:** applying a theme without looking at what it changes.
@@ -62,4 +80,14 @@ Every result has an id and a /themes link. Share the link, so the user can keep 
 
 ## Changing one token by hand
 
-Only when no pick covers it. Set the role in the base layer with `--theme()` and a scale role, for the page and for `dark` and `light` sections, so classes still win. See https://ui.tenso.co/docs/theming.
+Only when no pick covers it. Set the role in the base layer with `--theme()` and a scale role, for the page and for `dark` and `light` sections, so classes still win:
+
+```css
+@layer base {
+  :root,
+  .light,
+  .dark {
+    --border: --theme(--color-gray-input);
+  }
+}
+```

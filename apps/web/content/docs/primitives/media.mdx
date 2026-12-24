@@ -1,0 +1,42 @@
+---
+title: Media
+description: "An image from plain data or an element of your own, with a placeholder until there is one."
+seoTitle: "Tailwind CSS image component with placeholder"
+seoDescription: "An image from plain data or an element of your own, with a placeholder until there is one. A free Tailwind CSS component for your project."
+---
+
+<ComponentPreview name="media" height={260} />
+
+## Installation
+
+<InstallCommand name="media" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Media } from "@/components/ui/media";
+
+export default function Page() {
+  return <Media source={{ src: "/shirt-front.jpg", alt: "Linen shirt" }} className="aspect-square" />;
+}
+```
+
+The product, cart and order blocks show their images with it, so each `image` takes one of these:
+
+| Value | Shows |
+| --- | --- |
+| `{ src, alt }` | The image, cropped to fit. Use it in Astro pages, which can't put elements in props |
+| An element, such as a `next/image` | The element as it is, with its own classes |
+| Nothing | A [placeholder](/docs/primitives/placeholder) |
+
+## Props
+
+<AutoTypeTable path="components/ui/media.tsx" name="MediaProps" />
+
+### The image
+
+<AutoTypeTable path="components/ui/media.tsx" name="MediaImage" />
+
+## Parts
+
+`media` (the image).

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { setImmediate as nextTurn } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import {
   parseRegistryIndex,
@@ -145,6 +146,29 @@ async function fetchJson(url: string, itemName: string): Promise<unknown> {
   }
 }
 
+/** Codes of a connection the server closed, as opposed to one that never opened (ECONNREFUSED, ENOTFOUND…). */
+const CLOSED_CONNECTION = new Set(["ECONNRESET", "EPIPE", "UND_ERR_SOCKET"]);
+
+/**
+ * fetch keeps connections open to reuse them, but installing packages blocks
+ * the process (spawnSync), so a connection the server closed meanwhile still
+ * looks open. Two turns of the event loop let Node see the close and open a new
+ * one. A close can still cross with the request, so it's sent once more: every
+ * request here is a read.
+ */
+async function fetchWithRetry(url: string): Promise<Response> {
+  await nextTurn();
+  await nextTurn();
+  const request = () => fetch(url, { headers: authHeaders(url) });
+  try {
+    return await request();
+  } catch (error) {
+    const code = (error as { cause?: { code?: string } }).cause?.code;
+    if (!code || !CLOSED_CONNECTION.has(code)) throw error;
+    return request();
+  }
+}
+
 async function fetchText(url: string, itemName: string): Promise<string> {
   if (url.startsWith("file://")) {
     return readLocal(fileURLToPath(url), itemName);
@@ -154,7 +178,7 @@ async function fetchText(url: string, itemName: string): Promise<string> {
     // The account token only goes to the tenso/ui registry, never to third-party registries.
     let res: Response;
     try {
-      res = await fetch(url, { headers: authHeaders(url) });
+      res = await fetchWithRetry(url);
     } catch (error) {
       // fetch only says "fetch failed"; the cause has the code (ECONNREFUSED, ENOTFOUND…).
       const cause = (error as { cause?: { code?: string; message?: string } }).cause;

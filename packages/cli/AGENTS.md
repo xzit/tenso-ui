@@ -28,6 +28,7 @@ src/commands/            one file per command: create, init, add, page (add page
 src/operations/add.ts    add logic with no console output (plan, write, install), shared by `add` and `mcp`
 src/operations/page.ts   page presets: resolve a code, plan and write a page or the shared layout with one adapter per `app`
 src/operations/theme.ts  plan and apply a theme to the token layer with no console output, shared by `theme` and `mcp`
+src/operations/theme-script.ts  put the light/dark script in the root document of a new project (`create`) and in Astro files `add` writes
 src/config.ts            read/write wireframe.json, resolve aliases to paths (an alias with no tsconfig `paths` match, "@/" included, fails)
 src/registry-client.ts   fetch items (http, https, file://), TENSO_REGISTRY_URL override, Pro route
 src/auth.ts              which site gets the account token (authOrigin), TENSO_API_KEY or a saved session as headers
@@ -44,6 +45,8 @@ test/cli.test.ts         end-to-end tests on temp folders against packages/regis
 test/page.test.ts        preset vectors, frozen ids, add page and add layout for every app, Pro and retired blocks
 test/mcp.test.ts         MCP tools through an in-memory client, plus one stdio run of the built CLI
 test/pro.test.ts         Pro blocks locked or installed in add and diff, auth headers
+test/registry-client.test.ts  registry connections the server closes: after a blocking install, and mid-request
+test/package-manager.test.ts  package installs that exit with an error, with and without the packages in place
 test/package.test.ts     LICENSE and THIRD_PARTY_NOTICES.md match the repo's own (npm only packs this folder)
 ```
 

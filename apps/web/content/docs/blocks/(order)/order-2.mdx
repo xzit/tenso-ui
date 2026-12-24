@@ -1,0 +1,53 @@
+---
+title: Order 2
+description: "Order confirmation in two columns, with the items and totals in a card that stays in view."
+full: true
+seoTitle: "Order 2: two-column confirmation for Tailwind CSS"
+seoDescription: "Order confirmation in two columns, with the items and totals in a card. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="order-2" height={800} />
+
+## Installation
+
+<InstallCommand name="order-2" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Order2 } from "@/components/blocks/order-2";
+
+export default function Page() {
+  return (
+    <Order2
+      reference="Order #1024"
+      items={[{ name: "Linen shirt", variant: "Sand / M", quantity: 2, total: "$96.00" }]}
+      summary={[{ label: "Subtotal", value: "$96.00" }]}
+      total="$96.00"
+      details={[{ title: "Payment method", lines: ["Card ending in 4242"] }]}
+    />
+  );
+}
+```
+
+It takes the same props as [Order 1](/docs/blocks/order-1), so it can also tell that a payment is pending or failed with `status`.
+
+## Props
+
+<AutoTypeTable path="components/blocks/order-2.tsx" name="Order2Props" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/order-2.tsx" name="OrderItem" />
+
+### Each summary row
+
+<AutoTypeTable path="components/ui/summary.tsx" name="SummaryRow" />
+
+### Each detail
+
+<AutoTypeTable path="components/blocks/order-2.tsx" name="OrderDetail" />
+
+## Parts
+
+`order` (the section, with `data-status`), `order-items` (the list) and `order-details` (the facts at its side).

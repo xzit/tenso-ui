@@ -58,6 +58,11 @@ function alreadyInstalled(cwd: string, pkgName: string): boolean {
   }
 }
 
+/** Whether a package is both listed in package.json and present in the project's own node_modules. */
+function isInPlace(cwd: string, pkgName: string): boolean {
+  return alreadyInstalled(cwd, pkgName) && existsSync(path.join(cwd, "node_modules", pkgName));
+}
+
 /** The packages of `packages` that package.json doesn't list yet. */
 export function pendingPackages(cwd: string, packages: string[]): string[] {
   return packages.filter((p) => !alreadyInstalled(cwd, p));
@@ -110,7 +115,10 @@ export function installDependencies(
     stdio: opts.quiet ? ["ignore", process.stderr, process.stderr] : "inherit",
   });
 
-  if (result.error || result.status !== 0) {
+  // pnpm 11 exits with an error when any dependency has build scripts nobody approved, even though it installed
+  // everything, so a failed exit only counts when a package is missing. pnpm already printed how to approve them.
+  const failed = result.error || result.status !== 0;
+  if (failed && !pending.every((p) => isInPlace(cwd, p))) {
     return {
       installed: [],
       skipped,

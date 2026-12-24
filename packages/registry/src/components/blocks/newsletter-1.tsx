@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Field } from "@/components/ui/field";
 import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,10 @@ export interface Newsletter1Props {
   note?: React.ReactNode;
   /** URL or server action the form sends its `email` field to. A URL gets a POST request. Without it the form submits to the current page. */
   action?: React.ComponentProps<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`, because React empties the form after a server action. */
+  value?: string;
   /** Classes added to the section. */
   className?: string;
 }
@@ -35,6 +40,8 @@ export function Newsletter1({
   buttonLabel = "Subscribe",
   note = "We care about your data. Unsubscribe at any time.",
   action,
+  error,
+  value,
   className,
 }: Newsletter1Props) {
   return (
@@ -52,16 +59,18 @@ export function Newsletter1({
           <form
             action={action}
             method={typeof action === "string" ? "post" : undefined}
-            className="flex flex-col gap-3 sm:flex-row"
+            className="flex flex-col gap-3 text-start sm:flex-row sm:items-start"
           >
-            <Input
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              placeholder={placeholder}
-              aria-label={placeholder}
-            />
+            <Field label={placeholder} hideLabel error={error} className="flex-1">
+              <Input
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                placeholder={placeholder}
+                defaultValue={value}
+              />
+            </Field>
             <Button type="submit">{buttonLabel}</Button>
           </form>
           {note && <p className="text-xs text-muted-foreground">{note}</p>}

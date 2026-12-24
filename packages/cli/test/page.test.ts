@@ -563,6 +563,23 @@ describe("add page: TanStack", () => {
 });
 
 describe("add page: Astro", () => {
+  test("pages and layouts with their own head get the theme script when the project has it", async () => {
+    const dir = await project({ astro: "5", "@astrojs/react": "4", react: "19" });
+    const importLine = 'import { ThemeScript } from "@/lib/theme-script";';
+    await quiet(() => addPageCommand("/before", MAIN, dir, { skipInstall: true }));
+    assert.doesNotMatch(read(dir, "src/pages/before.astro"), /ThemeScript/);
+
+    await quiet(() => addCommand(["theme-script"], dir, { skipInstall: true }));
+    await quiet(() => addPageCommand("/alone", MAIN, dir, { skipInstall: true }));
+    await quiet(() => addLayoutCommand(STARTER_LAYOUT, dir, { skipInstall: true }));
+    await quiet(() => addPageCommand("/inside", MAIN, dir, { skipInstall: true }));
+    for (const file of ["src/pages/alone.astro", "src/layouts/SiteLayout.astro"]) {
+      assert.ok(read(dir, file).includes(importLine), file);
+      assert.match(read(dir, file), /<head>\n {4}<ThemeScript \/>\n/);
+    }
+    assert.doesNotMatch(read(dir, "src/pages/inside.astro"), /ThemeScript/, "the layout already has it");
+  });
+
   test("writes .astro pages that hydrate interactive blocks and import the global CSS", async () => {
     const dir = await project({ astro: "5", "@astrojs/react": "4", react: "19" });
     await quiet(() => runPage("/", PAGE, dir, { skipInstall: true }));

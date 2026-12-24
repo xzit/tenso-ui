@@ -1,0 +1,64 @@
+---
+title: Order 3
+description: "Order tracking with the steps from the payment to the door, items, totals and shipping details."
+full: true
+seoTitle: "Order 3: order tracking page for Tailwind CSS"
+seoDescription: "Order tracking page with its steps, items, totals and shipping details. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="order-3" height={900} />
+
+## Installation
+
+<InstallCommand name="order-3" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Order3 } from "@/components/blocks/order-3";
+
+export default function Page() {
+  return (
+    <Order3
+      reference="Order #1024"
+      steps={[
+        { label: "Paid", note: "March 3" },
+        { label: "Prepared", note: "March 4" },
+        { label: "Shipped", note: "March 5" },
+        { label: "Delivered" },
+      ]}
+      currentStep={3}
+      cta={{ label: "Track package", href: "https://example.com/track/1024" }}
+      items={[{ name: "Linen shirt", variant: "Sand / M", quantity: 2, total: "$96.00" }]}
+      summary={[{ label: "Subtotal", value: "$96.00" }]}
+      total="$96.00"
+    />
+  );
+}
+```
+
+The steps are yours: use the ones your store goes through, and move `currentStep` as the order advances. For the page right after paying, see [Order 1](/docs/blocks/order-1).
+
+## Props
+
+<AutoTypeTable path="components/blocks/order-3.tsx" name="Order3Props" />
+
+### Each step
+
+<AutoTypeTable path="components/blocks/order-3.tsx" name="OrderStep" />
+
+### Each item
+
+<AutoTypeTable path="components/blocks/order-3.tsx" name="OrderItem" />
+
+### Each summary row
+
+<AutoTypeTable path="components/ui/summary.tsx" name="SummaryRow" />
+
+### Each detail
+
+<AutoTypeTable path="components/blocks/order-3.tsx" name="OrderDetail" />
+
+## Parts
+
+`order` (the section), `order-steps` (the steps, each with `data-state` as `done`, `current` or `next`), `order-items` (the list) and `order-details` (the facts under it).

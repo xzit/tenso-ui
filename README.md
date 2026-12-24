@@ -15,9 +15,9 @@ command.
 
 ## What you get
 
-- **Blocks:** 60 full-width page sections in 20 categories, such as navbars, heroes, features, pricing, blog lists,
-  product pages and footers.
-- **Primitives:** the 20 small pieces the blocks are built from, such as Button, Card, Input, Tabs, Accordion and
+- **Blocks:** 66 full-width page sections in 22 categories, such as navbars, heroes, features, pricing, blog lists,
+  product pages, carts and footers.
+- **Primitives:** the 28 small pieces the blocks are built from, such as Button, Card, Input, Tabs, Accordion and
   Dialog.
 - **Themes:** pick a color, gray, fonts, radius and field style on [/themes](https://ui.tenso.co/themes) and apply them
   with a short id.
@@ -83,7 +83,7 @@ npx tenso-ui add page /pricing GpU5c2
 ```
 
 A code is the whole page, so you can paste it in a message or a prompt. See
-[Pages and presets](https://ui.tenso.co/docs/pages).
+[Pages and layouts](https://ui.tenso.co/docs/pages).
 
 ## Running the CLI
 

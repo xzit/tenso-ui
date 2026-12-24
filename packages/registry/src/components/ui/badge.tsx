@@ -8,7 +8,13 @@ const variants = {
   outline: "border border-border text-foreground",
 };
 
+const sizes = {
+  md: "gap-1 rounded-[max(var(--radius-sm),var(--radius-full))] px-2.5 py-0.5 text-xs",
+  count: "h-4 min-w-4 justify-center rounded-full px-1 text-[10px] leading-none",
+};
+
 export type BadgeVariant = keyof typeof variants;
+export type BadgeSize = keyof typeof sizes;
 
 export interface BadgeStyleProps {
   /**
@@ -17,10 +23,16 @@ export interface BadgeStyleProps {
    * @defaultValue "primary-muted"
    */
   variant?: BadgeVariant;
+  /**
+   * `count` is a small round badge for a number over an icon, such as the items in the cart.
+   * @defaultValue "md"
+   */
+  size?: BadgeSize;
 }
 
 export function Badge({
   variant = "primary-muted",
+  size = "md",
   className,
   ...props
 }: React.ComponentProps<"span"> & BadgeStyleProps) {
@@ -28,9 +40,11 @@ export function Badge({
     <span
       data-slot="badge"
       data-variant={variant}
+      data-size={size}
       className={cn(
-        "inline-flex w-fit items-center gap-1 rounded-[max(var(--radius-sm),var(--radius-full))] px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+        "inline-flex w-fit items-center font-medium whitespace-nowrap",
         variants[variant],
+        sizes[size],
         className,
       )}
       {...props}

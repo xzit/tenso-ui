@@ -40,7 +40,7 @@ export default function Page() {
 }
 ```
 
-Props that hold elements (`media`, logos, icons) take your own JSX to replace the placeholder.
+Props that hold elements (`media`, logos, icons) take your own JSX to replace the placeholder. The `image` of a product, a cart line or an order line also takes `{ src, alt }`; use that in `.astro` pages, where JSX in props fails.
 
 ## One navbar and one footer, in the layout
 
@@ -59,6 +59,33 @@ A site has one navbar and one footer, rendered by the shared layout. Pages never
 ```
 
 A navbar only sticks as a direct child of the page or layout. Give a wrapper `className="contents"` if it needs one.
+
+## Your own controls go inside the navbar
+
+A theme toggle or a button that opens the cart goes between the navbar's tags and shows at its end. Don't edit the navbar to add it.
+
+**Correct:** leave the cart out of `actions` when a side sheet replaces its link.
+
+```tsx
+<Navbar3 actions={[{ label: "Search", href: "/search", icon: <SearchIcon /> }]}>
+  <ThemeToggle />
+  <CartSheet />
+</Navbar3>
+```
+
+https://ui.tenso.co/docs/blocks/navbar-3 has the code of a cart in a side sheet, with `cart-1` inside a `Dialog`. The three carts fit both a page and a side sheet.
+
+## Stores: the block shows, the project decides
+
+`product-detail`, `cart` and `order` take text that is already formatted. Stock and prices per combination go in `variants`; leave `available` out when the store doesn't track stock. Subscriptions go in `plans`, and fields such as an engraving inside `product-detail`, over its button. Show both in the cart with `details`. Changes arrive as form fields in `action`, so check prices and quantities again on the server.
+
+**Incorrect:** adding state to a cart block to compute its total.
+
+**Correct:**
+
+```tsx
+<Cart1 items={items} summary={summary} total={total} action={updateCart} checkoutAction={startCheckout} />
+```
 
 ## Icons come from the project
 

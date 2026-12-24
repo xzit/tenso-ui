@@ -3,12 +3,20 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const DialogContext = React.createContext<React.RefObject<HTMLDialogElement | null> | null>(null);
+interface DialogContextValue {
+  ref: React.RefObject<HTMLDialogElement | null>;
+  /** Asks to open or close: the owner decides when `open` is set, otherwise the dialog moves by itself. */
+  requestOpen: (open: boolean) => void;
+  /** Reports a close the browser made on its own, such as a `<form method="dialog">`. */
+  onNativeClose: () => void;
+}
 
-function useDialogRef() {
-  const ref = React.use(DialogContext);
-  if (!ref) throw new Error("Dialog parts must be used inside <Dialog>");
-  return ref;
+const DialogContext = React.createContext<DialogContextValue | null>(null);
+
+function useDialog() {
+  const context = React.use(DialogContext);
+  if (!context) throw new Error("Dialog parts must be used inside <Dialog>");
+  return context;
 }
 
 /**
@@ -34,13 +42,39 @@ function closeDialog(dialog: HTMLDialogElement) {
   Promise.all(dialog.getAnimations().map((animation) => animation.finished)).then(done, done);
 }
 
-export function Dialog({ children }: { children: React.ReactNode }) {
+export interface DialogOwnProps {
+  /** Whether the dialog is open, for a controlled component. Use with `onOpenChange`. */
+  open?: boolean;
+  /** Called with `true` or `false` when the reader opens or closes the dialog. */
+  onOpenChange?: (open: boolean) => void;
+  /** The trigger and the content. */
+  children?: React.ReactNode;
+}
+
+export function Dialog({ open, onOpenChange, children }: DialogOwnProps) {
   const ref = React.useRef<HTMLDialogElement>(null);
-  return <DialogContext value={ref}>{children}</DialogContext>;
+
+  React.useEffect(() => {
+    if (open === undefined || !ref.current) return;
+    if (open) openDialog(ref.current);
+    else closeDialog(ref.current);
+  }, [open]);
+
+  const requestOpen = (next: boolean) => {
+    if (open === undefined && ref.current) {
+      if (next) openDialog(ref.current);
+      else closeDialog(ref.current);
+    }
+    onOpenChange?.(next);
+  };
+
+  return (
+    <DialogContext value={{ ref, requestOpen, onNativeClose: () => onOpenChange?.(false) }}>{children}</DialogContext>
+  );
 }
 
 export function DialogTrigger({ onClick, type = "button", ...props }: React.ComponentProps<"button">) {
-  const ref = useDialogRef();
+  const { requestOpen } = useDialog();
   return (
     <button
       data-slot="dialog-trigger"
@@ -48,7 +82,7 @@ export function DialogTrigger({ onClick, type = "button", ...props }: React.Comp
       aria-haspopup="dialog"
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented && ref.current) openDialog(ref.current);
+        if (!event.defaultPrevented) requestOpen(true);
       }}
       {...props}
     />
@@ -56,14 +90,14 @@ export function DialogTrigger({ onClick, type = "button", ...props }: React.Comp
 }
 
 export function DialogClose({ onClick, type = "button", ...props }: React.ComponentProps<"button">) {
-  const ref = useDialogRef();
+  const { requestOpen } = useDialog();
   return (
     <button
       data-slot="dialog-close"
       type={type}
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented && ref.current) closeDialog(ref.current);
+        if (!event.defaultPrevented) requestOpen(false);
       }}
       {...props}
     />
@@ -96,7 +130,7 @@ export function DialogContent({
   onClose,
   ...props
 }: React.ComponentProps<"dialog"> & DialogContentStyleProps) {
-  const ref = useDialogRef();
+  const { ref, requestOpen, onNativeClose } = useDialog();
   return (
     <dialog
       ref={ref}
@@ -105,18 +139,21 @@ export function DialogContent({
       onClick={(event) => {
         onClick?.(event);
         const target = event.target as HTMLElement;
-        if (target === event.currentTarget || target.closest("a[href]")) closeDialog(event.currentTarget);
+        if (target === event.currentTarget || target.closest("a[href]")) requestOpen(false);
       }}
       onCancel={(event) => {
         onCancel?.(event);
         if (event.defaultPrevented) return;
         // Escape plays the closing transition too.
         event.preventDefault();
-        closeDialog(event.currentTarget);
+        requestOpen(false);
       }}
       onClose={(event) => {
         onClose?.(event);
+        // closeDialog removes data-open first, so finding it here means the browser closed the dialog.
+        if (!event.currentTarget.hasAttribute("data-open")) return;
         event.currentTarget.removeAttribute("data-open");
+        onNativeClose();
       }}
       className={cn(
         "border-border bg-background p-0 text-foreground",

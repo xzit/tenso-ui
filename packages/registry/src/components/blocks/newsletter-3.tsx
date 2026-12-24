@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Field } from "@/components/ui/field";
 import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/input";
 import { Placeholder } from "@/components/ui/placeholder";
@@ -27,6 +28,10 @@ export interface Newsletter3Props {
   note?: React.ReactNode;
   /** URL or server action the form sends its `email` field to. A URL gets a POST request. Without it the form submits to the current page. */
   action?: React.ComponentProps<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`, because React empties the form after a server action. */
+  value?: string;
   /** Image on the side of the card, such as a cover of the newsletter. It fills its half, so give it `size-full object-cover`. Shows a placeholder when left out. */
   media?: React.ReactNode;
   /** Check mark before each benefit. Pass your own SVG or icon component, or `null` for none. */
@@ -58,6 +63,8 @@ export function Newsletter3({
   buttonLabel = "Subscribe",
   note = "We care about your data. Unsubscribe at any time.",
   action,
+  error,
+  value,
   media = <Placeholder className="aspect-auto h-full min-h-56 rounded-none border-0" />,
   checkIcon = defaultCheckIcon,
   className,
@@ -89,16 +96,18 @@ export function Newsletter3({
               <form
                 action={action}
                 method={typeof action === "string" ? "post" : undefined}
-                className="flex flex-col gap-3 sm:flex-row"
+                className="flex flex-col gap-3 text-start sm:flex-row sm:items-start"
               >
-                <Input
-                  type="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                  placeholder={placeholder}
-                  aria-label={placeholder}
-                />
+                <Field label={placeholder} hideLabel error={error} className="flex-1">
+                  <Input
+                    type="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                    placeholder={placeholder}
+                    defaultValue={value}
+                  />
+                </Field>
                 <Button type="submit">{buttonLabel}</Button>
               </form>
               {note && <p className="text-xs text-muted-foreground">{note}</p>}

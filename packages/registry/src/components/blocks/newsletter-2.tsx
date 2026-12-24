@@ -2,6 +2,7 @@ import * as React from "react";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Field } from "@/components/ui/field";
 import { Heading } from "@/components/ui/heading";
 import { IconBox } from "@/components/ui/icon-box";
 import { Input } from "@/components/ui/input";
@@ -35,6 +36,10 @@ export interface Newsletter2Props {
   buttonLabel?: string;
   /** URL or server action the form sends its `email` field to. A URL gets a POST request. Without it the form submits to the current page. */
   action?: React.ComponentProps<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`, because React empties the form after a server action. */
+  value?: string;
   /** A few readers shown as overlapping avatars under the form. Each reader is described below. Pass an empty list to hide them. */
   readers?: NewsletterReader[];
   /** Text next to the avatars. Shows sample text when left out. With an empty string and no `readers`, the row is hidden. */
@@ -73,6 +78,8 @@ export function Newsletter2({
   placeholder = "Enter your email",
   buttonLabel = "Subscribe",
   action,
+  error,
+  value,
   readers = sampleReaders,
   proof = "Join 12,000+ readers",
   className,
@@ -94,16 +101,18 @@ export function Newsletter2({
         <form
           action={action}
           method={typeof action === "string" ? "post" : undefined}
-          className="flex w-full max-w-md flex-col gap-3 sm:flex-row"
+          className="flex w-full max-w-md flex-col gap-3 text-start sm:flex-row sm:items-start"
         >
-          <Input
-            type="email"
-            name="email"
-            required
-            autoComplete="email"
-            placeholder={placeholder}
-            aria-label={placeholder}
-          />
+          <Field label={placeholder} hideLabel error={error} className="flex-1">
+            <Input
+              type="email"
+              name="email"
+              required
+              autoComplete="email"
+              placeholder={placeholder}
+              defaultValue={value}
+            />
+          </Field>
           <Button type="submit">{buttonLabel}</Button>
         </form>
         {(readers.length > 0 || proof) && (

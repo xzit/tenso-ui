@@ -7,8 +7,10 @@ import { childEnv, type PackageManager } from "../package-manager.js";
 import { decodePreset, encodePreset, uiSchema, type App, type Ui } from "@tenso-ui/core";
 import { defaultConfig, loadConfig, saveConfig } from "../config.js";
 import { pageComponentName, resolveLayout, routeSegments } from "../operations/page.js";
+import { addThemeScript } from "../operations/theme-script.js";
 import { parseJsonc } from "../project-paths.js";
 import { resolveTheme } from "../theme-client.js";
+import { addCommand } from "./add.js";
 import { initCommand } from "./init.js";
 import { addLayoutCommand, addPageCommand } from "./page.js";
 import { applyFonts, themeUseCommand } from "./theme.js";
@@ -325,7 +327,8 @@ function scaffoldAstro(name: string, parent: string, pm: PackageManager) {
  * nothing is removed, so the starter's own home page still builds.
  */
 export function removeStarterFiles(dir: string, starter: Starter, specs: PageSpec[]) {
-  if (specs.some((spec) => spec.segments.length === 0)) {
+  // React Router only knows the routes in app/routes.ts, which any page rewrites without the starter's.
+  if (specs.some((spec) => spec.segments.length === 0) || (starter.app === "react-router" && specs.length > 0)) {
     for (const file of starter.home) rmSync(path.join(dir, file), { recursive: true, force: true });
     // create-next-app generates route types for the starter page; drop them so tsc doesn't look for it.
     if (starter.app === "next") rmSync(path.join(dir, ".next"), { recursive: true, force: true });
@@ -413,6 +416,23 @@ export function assertPackageManager(pm: PackageManager) {
   if (result.error || result.status !== 0) {
     throw new Error(
       `${pm} isn't installed, or isn't on your PATH. Install it, or pick another package manager with --pm (${PACKAGE_MANAGERS.join(", ")}).`,
+    );
+  }
+}
+
+/** Makes the new site follow the system's light or dark mode. Runs last: Astro's `<head>` is in the pages written above. */
+async function setUpColorMode(dir: string, app: App) {
+  console.log(pc.bold("\nLight and dark mode"));
+  // A single-page app gets the plain script in index.html, with no component to install.
+  if (app !== "spa") await addCommand(["theme-script"], dir);
+  const files = addThemeScript(dir, app);
+  if (files.length > 0) {
+    console.log(pc.green(`✓ ${files.join(", ")} follows the system's light or dark mode`));
+  } else {
+    console.log(
+      pc.yellow(
+        "⚠ Couldn't find the page's <head>. See https://ui.tenso.co/docs/theming#light-and-dark-mode to add it.",
+      ),
     );
   }
 }
@@ -507,6 +527,8 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
   const pages = example ? [{ route: "/", segments: [], code: STARTER_PRESET }] : specs;
   const layout = opts.layout ?? (example ? STARTER_LAYOUT : undefined);
   if (pages.length > 0) await writePages(dir, starter, pages, layout, opts.content);
+
+  await setUpColorMode(dir, starter.app);
 
   const dev = pm === "npm" ? "npm run dev" : `${pm} dev`;
   console.log(`\n${pc.green("Done.")} Next steps:\n\n  cd ${path.relative(cwd, dir) || "."}\n  ${dev}\n`);

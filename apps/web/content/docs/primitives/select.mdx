@@ -14,19 +14,18 @@ seoDescription: "Native select menu with a themed box and chevron. A free Tailwi
 ## Usage
 
 ```tsx title="app/page.tsx"
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/ui/field";
 import { Select } from "@/components/ui/select";
 
 export default function Page() {
   return (
-    <div className="grid gap-2">
-      <Label htmlFor="sort">Sort by</Label>
-      <Select id="sort" name="sort" defaultValue="newest">
+    <Field label="Sort by">
+      <Select name="sort" defaultValue="newest">
         <option value="featured">Featured</option>
         <option value="newest">Newest</option>
         <option value="price-asc">Price: low to high</option>
       </Select>
-    </div>
+    </Field>
   );
 }
 ```

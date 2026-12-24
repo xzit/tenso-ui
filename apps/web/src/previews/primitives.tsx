@@ -1,4 +1,9 @@
+import { CartDiscount, CartQuantity, CartRemove } from "@/components/ui/cart-form";
+import { Field } from "@/components/ui/field";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
+import { Summary } from "@/components/ui/summary";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -16,6 +21,15 @@ import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { IconBox } from "@/components/ui/icon-box";
 import { Input } from "@/components/ui/input";
+import { NumberField } from "@/components/ui/number-field";
+import {
+  ProductForm,
+  ProductOptions,
+  ProductPlans,
+  ProductPrice,
+  ProductProvider,
+  ProductSubmit,
+} from "@/components/ui/product-form";
 import { Label } from "@/components/ui/label";
 import {
   Pagination,
@@ -26,13 +40,16 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Media } from "@/components/ui/media";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Select } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { AutoFormDemo } from "./auto-form-demo";
 import { DialogDemo } from "./dialog-demo";
 import { TabsDemo } from "./tabs-demo";
+import { ThemeToggleDemo } from "./theme-toggle-demo";
 
 export function ButtonDemo() {
   return (
@@ -75,6 +92,47 @@ export function LabelDemo() {
   );
 }
 
+const infoIcon = (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4M12 8h.01" />
+  </svg>
+);
+
+export function AlertDemo() {
+  return (
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
+      <Alert>
+        {infoIcon}
+        <AlertTitle>Alert title</AlertTitle>
+        <AlertDescription>A short message for the reader, with a button to act on it.</AlertDescription>
+        <AlertAction>
+          <Button size="sm" variant="outline">
+            Button
+          </Button>
+        </AlertAction>
+      </Alert>
+      <Alert>
+        {infoIcon}
+        <AlertDescription>A message with no title.</AlertDescription>
+      </Alert>
+      <Alert variant="destructive">
+        {infoIcon}
+        <AlertTitle>Something went wrong</AlertTitle>
+        <AlertDescription>Say what happened and what to do next.</AlertDescription>
+      </Alert>
+    </div>
+  );
+}
+
 export function BadgeDemo() {
   return (
     <div className="flex flex-wrap justify-center gap-2">
@@ -82,6 +140,9 @@ export function BadgeDemo() {
       <Badge variant="primary">Primary</Badge>
       <Badge variant="secondary">Secondary</Badge>
       <Badge variant="outline">Outline</Badge>
+      <Badge variant="primary" size="count">
+        3
+      </Badge>
     </div>
   );
 }
@@ -169,6 +230,15 @@ export function ContainerDemo() {
   );
 }
 
+export function MediaDemo() {
+  return (
+    <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
+      <Media source={{ src: "/previews/cart-1-light.webp", alt: "Screenshot of a cart" }} className="aspect-square" />
+      <Media className="aspect-square" />
+    </div>
+  );
+}
+
 export function PlaceholderDemo() {
   return <Placeholder className="mx-auto aspect-video max-w-md" />;
 }
@@ -186,7 +256,7 @@ export function AccordionDemo() {
   );
 }
 
-export { DialogDemo };
+export { AutoFormDemo, DialogDemo, ThemeToggleDemo };
 
 export function BreadcrumbDemo() {
   return (
@@ -300,5 +370,108 @@ export function ToggleGroupDemo() {
         ))}
       </ToggleGroup>
     </fieldset>
+  );
+}
+
+export function NumberFieldDemo() {
+  return (
+    <div className="mx-auto flex w-fit flex-col gap-2">
+      <Label htmlFor="guests">Guests</Label>
+      <NumberField id="guests" name="guests" min={1} max={8} defaultValue={2} />
+    </div>
+  );
+}
+
+export function ProductFormDemo() {
+  return (
+    <div className="mx-auto flex w-fit flex-col gap-6">
+      <ProductProvider
+        options={[
+          { label: "Color", name: "color", values: ["Black", "White"] },
+          { label: "Size", name: "size", values: ["S", "M", "L"] },
+        ]}
+        variants={[
+          { id: "black-s", options: { color: "Black", size: "S" }, price: "$48.00" },
+          { id: "black-m", options: { color: "Black", size: "M" }, price: "$52.00", available: false },
+          { id: "white-s", options: { color: "White", size: "S" }, price: "$48.00" },
+          { id: "white-m", options: { color: "White", size: "M" }, price: "$42.00", compareAtPrice: "$52.00" },
+          { id: "black-l", options: { color: "Black", size: "L" }, available: false },
+        ]}
+        plans={[
+          { id: "once", label: "One-time purchase" },
+          { id: "month", label: "Every month", price: "$38.00", note: "Cancel anytime." },
+          { id: "year", label: "Every year", price: "$380.00", note: "Two months free." },
+        ]}
+      >
+        <ProductPrice price="$48.00" />
+        <ProductForm>
+          <ProductOptions />
+          <ProductPlans />
+          <ProductSubmit>Add to cart</ProductSubmit>
+        </ProductForm>
+      </ProductProvider>
+    </div>
+  );
+}
+
+export function ItemDemo() {
+  return (
+    <ItemGroup className="mx-auto w-full max-w-md">
+      {["First item", "Second item", "Third item"].map((title) => (
+        <Item key={title} as="li" className="items-center">
+          <ItemMedia size="sm">
+            <Placeholder />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{title}</ItemTitle>
+            <ItemDescription>Short text about it.</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Button variant="outline" size="sm">
+              View
+            </Button>
+          </ItemActions>
+        </Item>
+      ))}
+    </ItemGroup>
+  );
+}
+
+export function SummaryDemo() {
+  return (
+    <Summary
+      className="mx-auto w-full max-w-xs"
+      rows={[
+        { label: "Subtotal", value: "$120.00" },
+        { label: "Shipping", value: "$8.00" },
+      ]}
+      total="$128.00"
+    />
+  );
+}
+
+export function CartFormDemo() {
+  const item = { id: "1", name: "Product name", price: "$48.00", total: "$96.00", quantity: 2 };
+  return (
+    <div className="mx-auto flex w-full max-w-xs flex-col gap-6">
+      <div className="flex items-center justify-between">
+        <CartQuantity item={item} />
+        <CartRemove item={item} />
+      </div>
+      <CartDiscount discount={{ label: "Discount code", applyLabel: "Apply", codes: ["WELCOME"] }} />
+    </div>
+  );
+}
+
+export function FieldDemo() {
+  return (
+    <div className="mx-auto flex w-full max-w-sm flex-col gap-6">
+      <Field label="Name" description="As it should appear on the order.">
+        <Input name="name" autoComplete="off" />
+      </Field>
+      <Field label="Email" error="Write an email such as name@example.com.">
+        <Input name="email" type="email" defaultValue="name@" autoComplete="off" />
+      </Field>
+    </div>
   );
 }

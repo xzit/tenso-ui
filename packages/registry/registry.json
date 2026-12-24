@@ -20,6 +20,23 @@
       "files": ["src/components/ui/button.tsx"]
     },
     {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Button that switches the page between light and dark mode.",
+      "category": "actions",
+      "registryDependencies": ["theme-script"],
+      "files": ["src/components/ui/theme-toggle.tsx"]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:lib",
+      "title": "Theme Script",
+      "description": "Script for the head that sets light or dark mode before the page paints.",
+      "category": "lib",
+      "files": ["src/lib/theme-script.tsx"]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -42,6 +59,70 @@
       "description": "A row of buttons where one is selected, built on native radio inputs.",
       "category": "forms",
       "files": ["src/components/ui/toggle-group.tsx"]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "Native number input with buttons to lower and raise it.",
+      "category": "forms",
+      "files": ["src/components/ui/number-field.tsx"]
+    },
+    {
+      "name": "auto-form",
+      "type": "registry:ui",
+      "title": "Auto Form",
+      "description": "A form that sends itself when one of its fields changes.",
+      "category": "forms",
+      "files": ["src/components/ui/auto-form.tsx"]
+    },
+    {
+      "name": "cart-form",
+      "type": "registry:ui",
+      "title": "Cart Form",
+      "description": "The controls of a cart: quantity, remove, discount code and checkout, each sent as a form.",
+      "category": "ecommerce",
+      "files": ["src/components/ui/cart-form.tsx"]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message for the reader, with an optional icon, title and button.",
+      "category": "display",
+      "files": ["src/components/ui/alert.tsx"]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row with an image, text and actions, for carts, orders, people or any list.",
+      "category": "display",
+      "files": ["src/components/ui/item.tsx"]
+    },
+    {
+      "name": "summary",
+      "type": "registry:ui",
+      "title": "Summary",
+      "description": "Amounts and a total, for a cart, an order or an invoice.",
+      "category": "display",
+      "files": ["src/components/ui/summary.tsx"]
+    },
+    {
+      "name": "product-form",
+      "type": "registry:ui",
+      "title": "Product Form",
+      "description": "Options, price and add to cart button of a product, with price and stock for each variant, and subscription plans.",
+      "category": "ecommerce",
+      "files": ["src/components/ui/product-form.tsx"]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A control with its label, help text and error.",
+      "category": "forms",
+      "files": ["src/components/ui/field.tsx"]
     },
     {
       "name": "label",
@@ -106,6 +187,14 @@
       "description": "Wireframe box for images and media that are not ready yet.",
       "category": "display",
       "files": ["src/components/ui/placeholder.tsx"]
+    },
+    {
+      "name": "media",
+      "type": "registry:ui",
+      "title": "Media",
+      "description": "An image from plain data or an element of your own, with a placeholder until there is one.",
+      "category": "display",
+      "files": ["src/components/ui/media.tsx"]
     },
     {
       "name": "accordion",
@@ -506,6 +595,54 @@
       "description": "Compact product page with one image, a buy panel and tabs for details.",
       "category": "product-detail",
       "files": ["src/components/blocks/product-detail-3.tsx"]
+    },
+    {
+      "name": "cart-1",
+      "type": "registry:block",
+      "title": "Cart 1",
+      "description": "Cart with a summary, a discount code and checkout at its side, or under it in a dialog or on a phone.",
+      "category": "cart",
+      "files": ["src/components/blocks/cart-1.tsx"]
+    },
+    {
+      "name": "cart-2",
+      "type": "registry:block",
+      "title": "Cart 2",
+      "description": "Compact cart in a table, for orders with many items. In a dialog or on a phone each row folds in two.",
+      "category": "cart",
+      "files": ["src/components/blocks/cart-2.tsx"]
+    },
+    {
+      "name": "cart-3",
+      "type": "registry:block",
+      "title": "Cart 3",
+      "description": "Cart with a card for each item and the total and checkout always in view at the bottom.",
+      "category": "cart",
+      "files": ["src/components/blocks/cart-3.tsx"]
+    },
+    {
+      "name": "order-1",
+      "type": "registry:block",
+      "title": "Order 1",
+      "description": "Order confirmation with its status, items, totals and shipping details.",
+      "category": "order",
+      "files": ["src/components/blocks/order-1.tsx"]
+    },
+    {
+      "name": "order-2",
+      "type": "registry:block",
+      "title": "Order 2",
+      "description": "Order confirmation in two columns, with the items and totals in a card that stays in view.",
+      "category": "order",
+      "files": ["src/components/blocks/order-2.tsx"]
+    },
+    {
+      "name": "order-3",
+      "type": "registry:block",
+      "title": "Order 3",
+      "description": "Order tracking with the steps from the payment to the door, items, totals and shipping details.",
+      "category": "order",
+      "files": ["src/components/blocks/order-3.tsx"]
     },
     {
       "name": "faq-1",

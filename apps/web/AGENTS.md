@@ -14,7 +14,7 @@ pnpm build:web                             # build packages + next build (static
 pnpm previews                              # build:web + framed Playwright screenshots of every block and page template (WebP)
 pnpm build:web && pnpm --filter web previews hero-1   # screenshots of some blocks only
 pnpm --filter web typecheck
-pnpm --filter web test                     # node:test via tsx, test/*.test.ts (project codes, storage, links, data-slot parts, code examples in the docs and block examples)
+pnpm --filter web test                     # node:test via tsx, test/*.test.ts and *.test.tsx (project codes, storage, links, data-slot parts, code examples in the docs, block examples and primitives; number-field and auto-form need Chromium and are skipped without it)
 ```
 
 `dev` and `build` first run `scripts/sync-registry.mjs` (registry and schema into `public/r` and `public/schema`) and `scripts/sync-fonts.mjs` (one woff2 per catalog font into `public/fonts`). Those folders are generated: don't edit or commit them. A font added to the catalog needs its Fontsource package in this app's devDependencies, or the script fails.
@@ -35,7 +35,7 @@ src/lib/                      project.ts and project-store.ts (the builder's pro
 public/previews/              <block>-light.webp and <block>-dark.webp screenshots (committed)
 previews.config.json          screenshot size, shared by capture-previews.mjs and the site
 scripts/                      sync-registry.mjs, sync-fonts.mjs, capture-previews.mjs
-test/                         tests of src/lib and of the docs content (no browser, no Next)
+test/                         tests of src/lib and of the docs content (no Next; only number-field.test.tsx and auto-form.test.tsx open a browser)
 ```
 
 Imports: `~/` is this app's `src/`. `@/components/ui`, `@/components/blocks` and `@/lib` point at `packages/registry/src`, so the site renders the real registry source.
@@ -61,7 +61,7 @@ Imports: `~/` is this app's `src/`. `@/components/ui`, `@/components/blocks` and
 After adding the item in `packages/registry` (see its AGENTS.md):
 
 1. Register it in `src/previews/index.tsx`: blocks with `block(Component)`, primitives with `primitive(Demo)` and a demo in `src/previews/primitives.tsx`, centered horizontally.
-2. Write the page, copying an existing one. Block: `content/docs/blocks/(<category>)/<name>.mdx` with `full: true`, `<ComponentPreview>`, `<InstallCommand>`, a usage example and `<AutoTypeTable>`. Primitive: `content/docs/primitives/<name>.mdx` with the same parts, an entry in `primitives/meta.json` and a `## Parts` section listing every `data-slot`. A block that adds parts of its own (beyond its root and the primitives' parts) lists them in a `## Parts` section too; `test/parts.test.ts` checks both against the source. Sections go in this order: preview, `## Installation`, `## Usage`, `## Props`, `## Parts`. Under Props, a primitive with one table adds "It also takes every prop of `<x>`." after it; one with several tables introduces each with "`Name` takes these, plus every prop of `<x>`:"; one with no props of its own says "`Name` takes every prop of `<x>`." Blocks put each nested type in a `### Each <item>` table and end their usage text with the Section colors link; link a primitive or block the first time the text names it.
+2. Write the page, copying an existing one. Block: `content/docs/blocks/(<category>)/<name>.mdx` with `full: true`, `<ComponentPreview>`, `<InstallCommand>`, a usage example and `<AutoTypeTable>`. Primitive: `content/docs/primitives/<name>.mdx` with the same parts, an entry in `primitives/meta.json` and a `## Parts` section listing every `data-slot`. A block that adds parts of its own (beyond its root and the primitives' parts) lists them in a `## Parts` section too; `test/parts.test.ts` checks both against the source. Sections go in this order: preview, `## Installation`, `## Usage`, `## Props`, `## Parts`. Under Props, a primitive with one table adds "It also takes every prop of `<x>`." after it; one with several tables introduces each with "`Name` takes these, plus every prop of `<x>`:"; one with no props of its own says "`Name` takes every prop of `<x>`." Blocks put each nested type in a `### Each <item>` table; link a primitive or block the first time the text names it.
 3. Blocks: run `pnpm previews` (or `pnpm --filter web previews <name>` after `pnpm build:web`) and commit the two WebP files.
 4. `pnpm build:web` must pass.
 
@@ -81,14 +81,14 @@ Each behavior is explained on one page; every other page says it in one line and
 | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Commands, options and flags                                          | `(guide)/cli.mdx`: a reference, with the synopsis, a table of options and one or two sentences per command. Behavior lives on the topic page it links to. |
 | What `add page` writes and keeps, presets, layouts, content as props | `(guide)/pages.mdx`                                                                                                                                       |
-| Theme values: picks, scales, roles, fields, corners, fonts           | `(guide)/theming.mdx`                                                                                                                                     |
+| Themes: picks, custom colors, color roles, light and dark mode       | `(guide)/theming.mdx`                                                                                                                                     |
 | Names kept stable between versions                                   | `(guide)/contract.mdx`, which links to Theming for the tokens instead of listing them                                                                     |
 | Installing the agent skill and what its files cover                  | `(guide)/skills.mdx`                                                                                                                                      |
 | MCP setup and tools                                                  | `(guide)/mcp.mdx`: one line per tool, naming the CLI command it matches                                                                                   |
 | Behavior every block shares                                          | `blocks/index.mdx` and the contract                                                                                                                       |
 
 - When a CLI command or option changes, update `cli.mdx` and the topic page that explains its behavior.
-- Component pages stay short: one or two sentences under the usage example. A fact about one prop goes in its JSDoc. The contract states the naming rule for parts; the lists live on each component's page. Block pages end their usage text with a link to Section colors on the Theming page.
+- Component pages stay short: one or two sentences under the usage example. A fact about one prop goes in its JSDoc. The contract states the naming rule for parts; the lists live on each component's page.
 
 ### Prose
 
@@ -97,14 +97,14 @@ Each behavior is explained on one page; every other page says it in one line and
 - **Count and link, don't enumerate** what another page lists (tools, categories, tokens, fonts).
 - **No speculation** about features that don't exist yet.
 - **Check claims against the code** when you generalize ("every command", "never", "always"); name the commands it applies to when it isn't all of them.
-- **Keep heading anchors stable.** Other pages link to them (`/docs/theming#section-colors` alone has dozens of links): grep `content/` for `/docs/<page>#` before renaming a heading.
+- **Keep heading anchors stable.** Other pages link to them: grep `content/` for `/docs/<page>#` before renaming a heading.
 
 ### Components for structure
 
 Registered in `src/components/mdx.tsx`:
 
 - `<Steps>` / `<Step>` for a sequence the reader follows in order, such as a setup.
-- `<Tabs>` / `<Tab>` for alternatives where the reader needs only one, such as the config of each MCP client.
+- `<Tabs>` / `<Tab>` only for code, when the reader needs one of three or more versions, such as the config of each MCP client. Text goes outside, and two alternatives are two sections.
 - `<Callout type="warn">` for a pitfall that stops the reader (a file to move first); a plain `<Callout>` for a short set of rules. Not for ordinary notes.
 - `<Accordions>` / `<Accordion title="...">` for reference most readers skip: token tables, full JSON outputs.
 

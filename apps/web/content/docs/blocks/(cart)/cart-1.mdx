@@ -1,0 +1,126 @@
+---
+title: Cart 1
+description: "Cart with a summary, a discount code and checkout at its side, or under it in a dialog or on a phone."
+full: true
+seoTitle: "Cart 1: shopping cart for Tailwind CSS"
+seoDescription: "Shopping cart with quantities, a discount code, totals and checkout, as a page or side cart. Built with Tailwind CSS. Add it to your project with one command."
+---
+
+<ComponentPreview name="cart-1" height={800} />
+
+## Installation
+
+<InstallCommand name="cart-1" />
+
+## Usage
+
+```tsx title="app/page.tsx"
+import { Cart1 } from "@/components/blocks/cart-1";
+import { startCheckout, updateCart } from "./actions";
+
+export default function Page() {
+  return (
+    <Cart1
+      items={[
+        {
+          id: "line-1",
+          name: "Linen shirt",
+          href: "/shop/linen-shirt",
+          variant: "Sand / M",
+          price: "$48.00",
+          total: "$96.00",
+          quantity: 2,
+          image: { src: "/shirt-front.jpg" },
+        },
+      ]}
+      summary={[{ label: "Subtotal", value: "$96.00" }]}
+      total="$96.00"
+      action={updateCart}
+      checkoutAction={startCheckout}
+    />
+  );
+}
+```
+
+Prices are text you format yourself, and the block doesn't add them up. `action` receives every change:
+
+| Change | Fields |
+| --- | --- |
+| One more or one less | `intent=increase` or `intent=decrease`, `item` |
+| Remove | `intent=remove`, `item` |
+| Apply a code | `intent=add-discount`, `code` |
+| Remove a code | `intent=remove-discount`, `code` |
+
+### A note for the order
+
+What you put inside the cart goes over the total. A field with the `checkoutId` as its `form` is sent with the checkout, as `note` here:
+
+```tsx title="app/page.tsx"
+import { Cart1 } from "@/components/blocks/cart-1";
+import { Field } from "@/components/ui/field";
+import { Textarea } from "@/components/ui/textarea";
+import { startCheckout, updateCart } from "./actions";
+
+export default function Page() {
+  return (
+    <Cart1 action={updateCart} checkoutAction={startCheckout} checkoutId="checkout">
+      <Field label="Note for your order">
+        <Textarea name="note" form="checkout" rows={2} maxLength={500} />
+      </Field>
+    </Cart1>
+  );
+}
+```
+
+It uses [Field](/docs/primitives/field) and [Textarea](/docs/primitives/textarea).
+
+### In a side sheet
+
+The three carts follow the width they have, so the same block works as a page and inside a [Dialog](/docs/primitives/dialog). There it drops its padding, the items scroll and the total stays in view.
+
+```tsx title="app/page.tsx"
+import { Cart1 } from "@/components/blocks/cart-1";
+import { buttonClass } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { startCheckout, updateCart } from "./actions";
+
+export default function Page() {
+  return (
+    <Dialog>
+      <DialogTrigger className={buttonClass({ variant: "outline" })}>Open cart</DialogTrigger>
+      <DialogContent side="right" className="w-96">
+        <DialogTitle>Cart</DialogTitle>
+        <Cart1 title="" action={updateCart} checkoutAction={startCheckout} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+[Navbar 3](/docs/blocks/navbar-3#cart-in-a-side-sheet) shows how to open it from the navbar.
+
+## Props
+
+Every cart block takes the same props.
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartProps" />
+
+### Each item
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartItem" />
+
+### Each summary row
+
+<AutoTypeTable path="components/ui/summary.tsx" name="SummaryRow" />
+
+### Discount field
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartCodes" />
+
+### Empty cart
+
+<AutoTypeTable path="components/ui/cart-form.tsx" name="CartEmptyContent" />
+
+## Parts
+
+`cart` (the section), `cart-items` (the list), `cart-item` (each line) and `cart-checkout` (the total and the button), plus the parts of [Cart Form](/docs/primitives/cart-form#parts).

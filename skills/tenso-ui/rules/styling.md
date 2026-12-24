@@ -65,7 +65,7 @@ Set a role to a scale role (`gray-surface`), not a default role (`surface`). Whe
 
 ## Use the primitives
 
-In a section you write, use the primitives already in the project so it follows the theme's fonts, corners and fields.
+In a section you write, use the primitives already in the project so it follows the theme's fonts, corners and fields. A control with a label goes in `Field`, which also shows its error.
 
 **Incorrect:**
 

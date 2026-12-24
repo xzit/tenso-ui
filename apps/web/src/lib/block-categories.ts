@@ -17,6 +17,8 @@ export const blockCategories: Record<string, { slug: string; title: string }> = 
   grid: { slug: "grid", title: "Grids" },
   "product-list": { slug: "product-list", title: "Product lists" },
   "product-detail": { slug: "product-detail", title: "Product details" },
+  cart: { slug: "cart", title: "Carts" },
+  order: { slug: "order", title: "Orders" },
   faq: { slug: "faq", title: "FAQ" },
   cta: { slug: "cta", title: "Call to action" },
   newsletter: { slug: "newsletter", title: "Newsletters" },

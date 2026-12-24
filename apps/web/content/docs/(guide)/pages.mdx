@@ -1,137 +1,89 @@
 ---
-title: Pages and presets
-description: Add a whole page from a short preset code, and a shared navbar and footer from a layout code.
+title: Pages and layouts
+description: Add whole pages, and the navbar and footer they share, from short codes.
 icon: PanelsTopLeft
-seoTitle: "Page presets: add full Tailwind CSS pages"
-seoDescription: "Add a whole page of Tailwind CSS blocks from a short preset code, with a shared navbar and footer from a layout code. Nothing is stored on a server."
+seoTitle: "Add full Tailwind CSS pages and layouts"
+seoDescription: "Lay out pages of Tailwind CSS blocks in a visual builder, then add them to your project from short codes, with a navbar and footer they share."
 ---
 
-A preset code such as `GpU5c2` describes a page: its blocks, in order. A layout code such as `KA5YQe` holds the navbar and footer every page shares. `tenso add layout` writes the shared layout once, and `tenso add page` installs a page's blocks and writes the page file:
+A **layout** is the navbar and footer your pages share. A **page** is the blocks between them. Each one has a short code, and one command adds it to your project:
 
 <CliCommand args={["add layout KA5YQe", "add page /pricing GpU5c2"]} />
 
-To get codes, put the site together on [/builder](/builder): pick a navbar and footer, add blocks to each page, preview them with your theme, and copy the commands. Get code gives one `create` command for a new project, and separate theme, layout and page commands for one you have. Its URL holds the whole site, so you can share a link.
+## Get the codes
 
-To see what a code holds before you install it:
+Put your site together on [/builder](/builder): pick a navbar and a footer, stack blocks into pages and choose a theme. Get code then gives you the commands, for a new project or for one you have.
+
+The code holds the list of blocks, so you can share it in a message or a prompt, and it keeps working in later versions. To see what is inside one:
 
 <CliCommand args="preset GpU5c2" />
 
-```txt
-Preset GpU5c2  format 1, 2 blocks
-   1. hero-2     #4 Hero 2
-   2. pricing-1  #11 Pricing 1
+## Layouts
 
-Add it as a page: npx tenso-ui add page /<route> GpU5c2
-```
+Add the layout once, before the pages:
 
-For a code with only a navbar and a footer, it suggests `add layout` instead.
+<CliCommand args="add layout KA5YQe" />
 
-## How codes work
-
-Every block in the registry has a permanent number, and a code is a list of those numbers encoded with [Sqids](https://sqids.org). Nothing is stored on a server: the code is the whole preset, so you can paste it in a message, a ticket or a prompt.
-
-- **Stable.** Numbers are never changed or reused, so a code keeps working in later versions. If a block is retired, the CLI names it and adds the rest.
-- **Blocks only.** Primitives come with the blocks that use them.
-- **No theme.** The page uses the tokens in your CSS. Apply a theme on its own with [`theme use`](/docs/cli#theme).
-- **Pro blocks** are named but only installed with a Pro license. The free blocks are still added.
-
-## What gets written
-
-Routes are static, such as `/`, `/pricing` or `/docs/intro`. The file depends on the `app` in your [`wireframe.json`](/docs/wireframe-json#ui-and-app):
-
-| `app` | Page for `/pricing` | Page for `/` |
+| Framework | File | Pages |
 | --- | --- | --- |
-| `next` | `app/pricing/page.tsx` | `app/page.tsx` |
-| `react-router` | `app/routes/pricing.tsx` | `app/routes/home.tsx` |
-| `tanstack` | `src/routes/pricing.tsx` | `src/routes/index.tsx` |
-| `astro` | `src/pages/pricing.astro` | `src/pages/index.astro` |
-| `spa` (Vite) | `src/pages/pricing.tsx` | `src/pages/home.tsx` |
+| Next.js | `app/(site)/layout.tsx` | Go in `app/(site)`, with the same URL |
+| React Router | `app/layouts/site-layout.tsx` | Go inside `layout(...)` in `app/routes.ts`; the CLI prints the lines |
+| TanStack Start | `src/routes/_site.tsx` | Go in `src/routes/_site`, with the same URL |
+| Astro | `src/layouts/SiteLayout.astro` | Are wrapped in `<SiteLayout>` |
+| Vite | `src/components/site-layout.tsx` | Wrap yours in `<SiteLayout>`; the CLI prints the lines |
 
-- With a `src/` folder, Next.js pages go under `src/app`.
-- Astro pages, React Router routes and TanStack routes get a title from the route: `Pricing` for `/pricing`, `Home` for `/`.
-- TanStack routes register themselves: the router plugin adds them to `src/routeTree.gen.ts` the next time `dev` or `build` runs. Until then, your editor may flag the route id.
-- In Astro, blocks that need JavaScript in the browser, such as a navbar with a mobile menu, get `client:load`.
-- Without a layout, a navbar at the start of the code goes before `<main>`, a footer at the end goes after it, and the rest inside.
-- A route is a plain page, `/404` included. Only Astro serves `src/pages/404.astro` as the not-found page; in the other frameworks, show the page from their own not-found route.
+To change the navbar or the footer, run it again with the new code and `--overwrite`. Your pages stay as they are.
 
-The CLI never edits your router or root layout. React Router and single-page apps print the line to add, inside `layout(...)` when the project has a [layout](#layouts):
+If your project already has a layout of its own, skip this step: page codes from the builder have no navbar or footer.
 
-```ts title="app/routes.ts"
-import { type RouteConfig, index, layout, route } from "@react-router/dev/routes";
+<Callout type="warn" title="Add the layout before the pages">
+  Pages you added earlier stay outside it. Delete them and add them again, along with the home page of the framework's starter in Next.js and TanStack Start.
+</Callout>
 
-route("pricing", "routes/pricing.tsx"),
-```
+## Pages
 
-### Existing files
+<CliCommand args="add page /pricing GpU5c2" />
 
-| File | Without `--overwrite` | With `--overwrite` |
+It installs the blocks and writes the page, inside the layout when there is one:
+
+| Framework | `/pricing` | `/` |
 | --- | --- | --- |
-| The page (`add page`) | Stops before installing anything | Replaced |
-| The layout file (`add layout`) | Kept, and nothing installed | Replaced |
-| Blocks and primitives | Kept | Kept, since they may hold your edits |
+| Next.js | `app/pricing/page.tsx` | `app/page.tsx` |
+| React Router | `app/routes/pricing.tsx` | `app/routes/home.tsx` |
+| TanStack Start | `src/routes/pricing.tsx` | `src/routes/index.tsx` |
+| Astro | `src/pages/pricing.astro` | `src/pages/index.astro` |
+| Vite | `src/pages/pricing.tsx` | `src/pages/home.tsx` |
 
-To take the registry version of a component, run [`add`](/docs/cli#add) with its name and `--overwrite`; [`diff`](/docs/cli#diff) shows what would change. `--dry-run` lists the files and blocks without writing anything.
+If your Next.js project has a `src` folder, `app` is inside it. In React Router and Vite, add the page to your routes yourself: the CLI prints the line. In TanStack Start, your editor may flag the route until you run `dev`.
 
-## Content as props
+### Content as props
 
-Each block is written with its sample content as props, so you edit the page's text, links and lists in the page file, not in the block:
+The page has the sample content of each block as props, so you write your text and links there and leave the block alone:
 
 ```tsx title="app/page.tsx"
 import { Hero1 } from "@/components/blocks/hero-1";
 
 export default function HomePage() {
   return (
-    <>
-      <main>
-        <Hero1
-          eyebrow="Tagline"
-          title="Medium length hero headline goes here"
-          description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique."
-          primaryCta={{ label: "Get started", href: "#" }}
-          secondaryCta={{ label: "Learn more", href: "#" }}
-        />
-      </main>
-    </>
+    <main>
+      <Hero1
+        eyebrow="Tagline"
+        title="Medium length hero headline goes here"
+        primaryCta={{ label: "Get started", href: "#" }}
+      />
+    </main>
   );
 }
 ```
 
-The props match the block's defaults, so the page looks the same either way. Props that hold elements (media, icons, logos, long-form sections) aren't written: pass your own to replace the placeholder. Every block's page lists its props.
+Images, icons and logos show a placeholder until you pass your own. For blocks with no props, add `--no-content`.
 
-`--no-content` writes bare tags such as `<Hero1 />`, in the page and in the layout file.
+### Existing files
 
-## Layouts
-
-A site has one navbar and one footer, so they live in a shared layout file. Add it once, before the pages:
-
-<CliCommand args="add layout KA5YQe" />
-
-| `app` | Layout file | How pages use it |
-| --- | --- | --- |
-| `next` | `app/(site)/layout.tsx` | Pages go in the `(site)` route group, so the URL doesn't change. |
-| `react-router` | `app/layouts/site-layout.tsx` | Wrap your routes in `layout("layouts/site-layout.tsx", [...])`; the CLI prints the lines. |
-| `tanstack` | `src/routes/_site.tsx` | Pages go in `src/routes/_site/`, a pathless layout route, so the URL doesn't change. |
-| `astro` | `src/layouts/SiteLayout.astro` | The page is wrapped in `<SiteLayout title="...">`. |
-| `spa` (Vite) | `src/components/site-layout.tsx` | Wrap your page in `<SiteLayout>`; the CLI prints the lines. |
-
-Every page added after it renders inside it, with no flag. A page leaves out the navbar or footer its own code starts or ends with, without installing them, and the CLI names them. A code with only a navbar and a footer stops with an error, since the layout already has its own.
-
-If your project already has its own layout, skip `add layout`. Page codes from [/builder](/builder) hold no navbar or footer, so they fit inside yours.
-
-<Callout type="warn" title="Add the layout before the pages">
-  Pages added before the layout render outside it, with the navbar and footer of their own code if it had them, and `add layout` names them. The CLI never rewrites them: delete them and add them again. In Next.js and TanStack this matters for `/` too: if `app/page.tsx` or `src/routes/index.tsx` exists, as after the starter, `add page /` stops and names it, since a page outside `(site)` or `_site` answers the same URL. Move or delete it; `--overwrite` doesn't, since it is another file.
-</Callout>
-
-To change the navbar and footer, run `add layout` with the new code and `--overwrite`. It replaces only the layout file, never a page. Without `--overwrite`, the current layout is kept and the new navbar and footer aren't installed, so no unused components are left behind.
+Your components are never replaced, since they may have your changes. If the page already exists, the command stops; `--overwrite` replaces the page only. `--dry-run` shows what it would do.
 
 ## In a new project
 
-[`tenso create`](/docs/cli#create) takes the same codes, one `--page` per route, and the framework with `--app`:
+[`create`](/docs/cli#create) takes the same codes, with one `--page` for each route:
 
 <CliCommand args="create my-site --app next --layout KA5YQe --page /=j9wepu --page /pricing=GpU5c2" />
-
-It runs the same steps in one go: `--theme` is [`theme use`](/docs/cli#theme), `--layout` is `add layout` and each `--page` is an `add page`, with the layout first.
-
-## With an AI agent
-
-The [MCP server](/docs/mcp) has `view_preset`, `add_layout` and `add_page`, the same as `tenso preset`, `tenso add layout` and `tenso add page`. The three commands also take `--json`.

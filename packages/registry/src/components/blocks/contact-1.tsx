@@ -1,11 +1,14 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { Field } from "@/components/ui/field";
 import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+
+export type ContactErrors = Partial<Record<"name" | "email" | "message", string>>;
+export type ContactValues = Partial<Record<"name" | "email" | "message", string>>;
 
 export interface Contact1Props {
   /** Small label above the heading. Shows sample text when left out. */
@@ -21,6 +24,12 @@ export interface Contact1Props {
   buttonLabel?: string;
   /** URL or server action the form sends `name`, `email` and `message` to. A URL gets a POST request. Without it the form submits to the current page. */
   action?: React.ComponentProps<"form">["action"];
+  /** What is wrong with each field, from your action, by `name`, `email` or `message`. Each one shows under its field. */
+  errors?: ContactErrors;
+  /** What each field starts with, by `name`, `email` or `message`. Give back what the reader wrote along with `errors`, because React empties the form after a server action. */
+  values?: ContactValues;
+  /** Your own content over the button, such as an `Alert` once the message is sent, or more fields. */
+  children?: React.ReactNode;
   /** Classes added to the section. */
   className?: string;
 }
@@ -31,9 +40,11 @@ export function Contact1({
   description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   buttonLabel = "Send message",
   action,
+  errors,
+  values,
+  children,
   className,
 }: Contact1Props) {
-  const id = React.useId();
   return (
     <section id="contact" data-slot="contact" className={cn("w-full bg-background py-16 md:py-24", className)}>
       <Container size="sm" className="flex flex-col gap-10">
@@ -49,18 +60,22 @@ export function Contact1({
           method={typeof action === "string" ? "post" : undefined}
           className="grid gap-6 sm:grid-cols-2"
         >
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={`${id}-name`}>Name</Label>
-            <Input id={`${id}-name`} name="name" autoComplete="name" required />
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor={`${id}-email`}>Email</Label>
-            <Input id={`${id}-email`} name="email" type="email" autoComplete="email" required />
-          </div>
-          <div className="flex flex-col gap-2 sm:col-span-2">
-            <Label htmlFor={`${id}-message`}>Message</Label>
-            <Textarea id={`${id}-message`} name="message" rows={6} placeholder="Type your message..." required />
-          </div>
+          <Field label="Name" error={errors?.name}>
+            <Input name="name" autoComplete="name" required defaultValue={values?.name} />
+          </Field>
+          <Field label="Email" error={errors?.email}>
+            <Input name="email" type="email" autoComplete="email" required defaultValue={values?.email} />
+          </Field>
+          <Field label="Message" error={errors?.message} className="sm:col-span-2">
+            <Textarea
+              name="message"
+              rows={6}
+              placeholder="Type your message..."
+              required
+              defaultValue={values?.message}
+            />
+          </Field>
+          {children && <div className="flex flex-col gap-6 empty:hidden sm:col-span-2">{children}</div>}
           <Button type="submit" className="sm:col-span-2 sm:justify-self-center">
             {buttonLabel}
           </Button>

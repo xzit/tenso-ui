@@ -30,6 +30,8 @@ export interface Navbar2Props {
   menuIcon?: React.ReactNode;
   /** Icon of the button that closes the mobile menu. */
   closeIcon?: React.ReactNode;
+  /** Your own controls at the end, such as a theme toggle. They stay visible on phones. */
+  children?: React.ReactNode;
   /** Classes added to the header. */
   className?: string;
 }
@@ -60,6 +62,7 @@ export function Navbar2({
   cta = { label: "Book a table", href: "#" },
   menuIcon = defaultMenuIcon,
   closeIcon = defaultCloseIcon,
+  children,
   className,
 }: Navbar2Props) {
   const half = Math.ceil(links.length / 2);
@@ -117,9 +120,9 @@ export function Navbar2({
           {logo}
         </a>
 
-        <div className="hidden items-center gap-8 justify-self-end md:flex">
+        <div className="flex items-center gap-8 justify-self-end">
           {end.length > 0 && (
-            <nav aria-label="More" className="flex items-center gap-8">
+            <nav aria-label="More" className="hidden items-center gap-8 md:flex">
               {end.map((link) => (
                 <a key={link.href} href={link.href} className={linkClass}>
                   {link.label}
@@ -127,10 +130,15 @@ export function Navbar2({
               ))}
             </nav>
           )}
-          {cta && (
-            <ButtonLink href={cta.href} size="sm">
-              {cta.label}
-            </ButtonLink>
+          {(children || cta) && (
+            <div className="flex items-center gap-2">
+              {children}
+              {cta && (
+                <ButtonLink href={cta.href} size="sm" className="hidden md:inline-flex">
+                  {cta.label}
+                </ButtonLink>
+              )}
+            </div>
           )}
         </div>
       </Container>

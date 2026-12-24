@@ -100,7 +100,7 @@ SOFTWARE.
 
 Some inline SVG icons in the registry components (`packages/registry/src`), such
 as the check marks, chevrons, menu, close, user, mail, map pin, phone, message,
-star and image icons, use or adapt the paths of Lucide,
+star, image, sun, moon and trash icons, use or adapt the paths of Lucide,
 https://lucide.dev, https://github.com/lucide-icons/lucide. Lucide is ISC
 licensed; the ones it derives from Feather,
 https://github.com/feathericons/feather, which here are the check mark, the

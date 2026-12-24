@@ -12,8 +12,7 @@ The `tenso-ui` skill teaches an agent the judgment the [CLI](/docs/cli) and the 
 
 Pick one way. Both put the skill in your project, so everyone who opens the repo gets it.
 
-<Tabs items={["From GitHub", "With the package"]}>
-<Tab value="From GitHub">
+### From GitHub
 
 ```bash
 npx skills add xzit/tenso-ui
@@ -21,8 +20,7 @@ npx skills add xzit/tenso-ui
 
 The [skills](https://skills.sh) CLI asks which agents to set it up for. Run `npx skills update` to get a newer version.
 
-</Tab>
-<Tab value="With the package">
+### With the package
 
 If `tenso-ui` is [installed in the project](/docs/cli#install), the skill comes with it:
 
@@ -32,10 +30,9 @@ npx skills sync -y
 
 The skill then matches the version of the CLI you pinned, and updates with it.
 
-</Tab>
-</Tabs>
+### Use it with the MCP server
 
-Use the skill together with the [MCP server](/docs/mcp). The skill says how to work; the server does the work. Without the server, the skill falls back to the CLI.
+The skill says how to work; the [MCP server](/docs/mcp) does the work. Without the server, the skill falls back to the CLI.
 
 ## tenso-ui
 

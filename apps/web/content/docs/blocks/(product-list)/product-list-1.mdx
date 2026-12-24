@@ -31,7 +31,7 @@ export default function Page() {
 }
 ```
 
-To change its colors, pass classes to it; see [Section colors](/docs/theming#section-colors).
+Picking a sort option reloads the page with it in the URL, such as `?sort=newest`. Mark the current one with `selected`. Pass `params` with the other parameters to keep, such as a search.
 
 ## Props
 
@@ -40,3 +40,7 @@ To change its colors, pass classes to it; see [Section colors](/docs/theming#sec
 ### Each product
 
 <AutoTypeTable path="components/blocks/product-list-1.tsx" name="ProductSummary" />
+
+### Each sort option
+
+<AutoTypeTable path="components/blocks/product-list-1.tsx" name="SortOption" />

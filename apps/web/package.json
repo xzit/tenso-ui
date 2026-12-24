@@ -10,7 +10,7 @@
     "build": "pnpm sync-registry && pnpm sync-fonts && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.test.ts",
+    "test": "tsx --test test/*.test.ts test/*.test.tsx",
     "previews": "node scripts/capture-previews.mjs"
   },
   "dependencies": {
