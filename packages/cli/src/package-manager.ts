@@ -58,9 +58,21 @@ function alreadyInstalled(cwd: string, pkgName: string): boolean {
   }
 }
 
-/** Whether a package is both listed in package.json and present in the project's own node_modules. */
-function isInPlace(cwd: string, pkgName: string): boolean {
-  return alreadyInstalled(cwd, pkgName) && existsSync(path.join(cwd, "node_modules", pkgName));
+/**
+ * Whether every package is both listed in package.json and present in the
+ * project's own node_modules. pnpm 11 exits with an error when any dependency
+ * has build scripts nobody approved, even though it installed everything, so a
+ * failed install only counts when this is false. pnpm already printed how to
+ * approve them.
+ */
+export function areInPlace(cwd: string, packages: string[]): boolean {
+  return packages.every((p) => alreadyInstalled(cwd, p) && existsSync(path.join(cwd, "node_modules", p)));
+}
+
+/** Every package in the project's package.json. */
+export function listedPackages(cwd: string): string[] {
+  const pkg = JSON.parse(readFileSync(path.join(cwd, "package.json"), "utf-8"));
+  return Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
 }
 
 /** The packages of `packages` that package.json doesn't list yet. */
@@ -115,10 +127,8 @@ export function installDependencies(
     stdio: opts.quiet ? ["ignore", process.stderr, process.stderr] : "inherit",
   });
 
-  // pnpm 11 exits with an error when any dependency has build scripts nobody approved, even though it installed
-  // everything, so a failed exit only counts when a package is missing. pnpm already printed how to approve them.
   const failed = result.error || result.status !== 0;
-  if (failed && !pending.every((p) => isInPlace(cwd, p))) {
+  if (failed && !areInPlace(cwd, pending)) {
     return {
       installed: [],
       skipped,

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { install } from "../src/commands/create.js";
 import { installDependencies } from "../src/package-manager.js";
 
 const originalPath = process.env.PATH;
@@ -54,5 +55,19 @@ describe("installDependencies", { skip: process.platform === "win32" }, () => {
   test("a failed exit with a package listed but missing from node_modules is a failure", () => {
     failingPnpm(LIST_CN);
     assert.equal(installDependencies(project, ["cn"], { quiet: true }).ok, false);
+  });
+});
+
+describe("install in create", { skip: process.platform === "win32" }, () => {
+  test("goes on after a failed exit with every package in place", () => {
+    failingPnpm(`${LIST_CN}\nmkdir -p node_modules/cn`);
+    install("pnpm", project);
+    install("pnpm", project, ["cn"]);
+  });
+
+  test("stops when a package is missing", () => {
+    failingPnpm(LIST_CN);
+    assert.throws(() => install("pnpm", project), /pnpm install" exited with code 1/);
+    assert.throws(() => install("pnpm", project, ["cn"], true), /pnpm add -D cn" exited with code 1/);
   });
 });

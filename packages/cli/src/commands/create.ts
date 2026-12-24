@@ -3,7 +3,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pc } from "../colors.js";
 import prompts from "prompts";
-import { childEnv, type PackageManager } from "../package-manager.js";
+import { areInPlace, childEnv, listedPackages, type PackageManager } from "../package-manager.js";
 import { decodePreset, encodePreset, uiSchema, type App, type Ui } from "@tenso-ui/core";
 import { defaultConfig, loadConfig, saveConfig } from "../config.js";
 import { pageComponentName, resolveLayout, routeSegments } from "../operations/page.js";
@@ -170,12 +170,14 @@ function runBinary(pm: PackageManager, bin: string, args: string[], cwd: string)
   return run("npx", [bin, ...args], cwd);
 }
 
-function install(pm: PackageManager, cwd: string, packages: string[] = [], dev = false) {
-  if (packages.length === 0) return run(pm, ["install"], cwd);
-  const verb = pm === "npm" ? "install" : "add";
+export function install(pm: PackageManager, cwd: string, packages: string[] = [], dev = false) {
   // -D means "dev dependency" in npm, pnpm, yarn and bun alike (pnpm has no --dev).
-  const devFlag = "-D";
-  return run(pm, [verb, ...(dev ? [devFlag] : []), ...packages], cwd);
+  const args = packages.length === 0 || pm === "npm" ? ["install"] : ["add"];
+  try {
+    run(pm, [...args, ...(dev ? ["-D"] : []), ...packages], cwd);
+  } catch (error) {
+    if (!areInPlace(cwd, packages.length > 0 ? packages : listedPackages(cwd))) throw error;
+  }
 }
 
 /**
