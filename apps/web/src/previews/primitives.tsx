@@ -348,11 +348,11 @@ export function PaginationDemo() {
 export function AvatarDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-6">
-      <Avatar size="sm" fallback="AL" />
+      <Avatar size="lg" src="/people/xzit.webp" alt="Xzit" />
       <Avatar fallback="MR" />
-      <Avatar size="lg" />
+      <Avatar size="sm" />
       <AvatarGroup>
-        <Avatar fallback="AL" />
+        <Avatar src="/people/xzit.webp" alt="Xzit" />
         <Avatar fallback="MR" />
         <Avatar fallback="JK" />
         <Avatar fallback="+5" />
