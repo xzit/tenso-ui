@@ -115,7 +115,7 @@ Registered in `src/components/mdx.tsx`:
 
 ### Changelog
 
-One `content/changelog/<version>.mdx` per release (`title`, `description`, `date`).
+One `content/changelog/<version>.mdx` per release that brings something new (`title`, `description`, `date`). Releases with only fixes have none.
 
 - Group entries by what the reader can do (components, pages, themes, AI agents…), never by package of the repo.
 - One or two sentences per bullet: what changed and why it matters, with a link to the page that explains it. No internals.
