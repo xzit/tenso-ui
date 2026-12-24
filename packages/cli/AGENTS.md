@@ -46,6 +46,7 @@ test/page.test.ts        preset vectors, frozen ids, add page and add layout for
 test/mcp.test.ts         MCP tools through an in-memory client, plus one stdio run of the built CLI
 test/pro.test.ts         Pro blocks locked or installed in add and diff, auth headers
 test/registry-client.test.ts  registry connections the server closes: after a blocking install, and mid-request
+test/package-manager.test.ts  package installs that exit with an error, with and without the packages in place
 test/package.test.ts     LICENSE and THIRD_PARTY_NOTICES.md match the repo's own (npm only packs this folder)
 ```
 
