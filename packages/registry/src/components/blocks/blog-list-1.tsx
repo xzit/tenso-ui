@@ -1,10 +1,9 @@
-import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
 
 export interface BlogPostSummary {
@@ -20,8 +19,8 @@ export interface BlogPostSummary {
   date?: string;
   /** Reading time, as text, such as `"5 min read"`. */
   readingTime?: string;
-  /** Cover image at the top of the card. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Cover image at the top of the card: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface BlogList1Props {
@@ -80,7 +79,7 @@ export function BlogList1({
           {posts.map((post) => (
             <li key={post.title} className="flex">
               <Card className="relative w-full gap-5 overflow-hidden p-0">
-                {post.image ?? <Placeholder className="rounded-none border-0 border-b" />}
+                <Media source={post.image} className="rounded-none border-0 border-b" />
                 <CardHeader className="px-6">
                   <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     {post.category && <Badge>{post.category}</Badge>}

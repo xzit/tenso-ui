@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+type Props = HTMLAttributes<"details">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<details
+  data-slot="accordion-item"
+  class={cn(
+    "group [interpolate-size:allow-keywords]",
+    "[&::details-content]:h-0 [&::details-content]:overflow-y-clip [&::details-content]:transition-[height,content-visibility] [&::details-content]:transition-discrete [&::details-content]:duration-200 motion-reduce:[&::details-content]:transition-none open:[&::details-content]:h-auto",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</details>

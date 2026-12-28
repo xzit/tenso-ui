@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Name of the group, the same in every trigger and panel. Use each one once per page. */
+  name: string;
+  /** The `value` of the trigger that opens this panel. */
+  value: string;
+  /** Whether the tab is open on load. Set it on one trigger and on its panel. */
+  selected?: boolean;
+}
+
+const { name, value, selected = false, class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="tabs-content"
+  data-state={selected ? "active" : "inactive"}
+  role="tabpanel"
+  id={`${name}-panel-${value}`}
+  aria-labelledby={`${name}-tab-${value}`}
+  hidden={!selected}
+  tabindex={0}
+  class={cn(
+    "text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</div>

@@ -1,0 +1,99 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+const buttonClasses =
+  "flex h-full w-10 shrink-0 cursor-pointer items-center justify-center text-foreground hover:bg-muted active:bg-muted-hover disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4";
+
+/**
+ * Native `<input type="number">` between two buttons, for quantities, guests or seats. `class` goes to the
+ * wrapper; every other prop goes to the `<input>`. The buttons stop at its `min` and `max`, and stay out of the tab
+ * order, since the arrow keys already step the input.
+ */
+type Props = Omit<HTMLAttributes<"input">, "type">;
+
+const { class: className, ...props } = Astro.props;
+const disabled = Boolean(props.disabled || props.readonly);
+---
+
+<span
+  data-slot="number-field"
+  class={cn(
+    "inline-flex h-10 shrink-0 items-center overflow-hidden rounded-field border-(length:--border-width-control) border-field-edge border-b-field-bottom bg-field text-sm text-foreground",
+    "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:-outline-offset-1 has-[input:focus-visible]:outline-ring",
+    "has-[input:disabled]:opacity-50 has-aria-invalid:[--input:--theme(--color-destructive-input)] has-aria-invalid:has-[input:focus-visible]:outline-destructive-ring",
+    className,
+  )}
+>
+  <button
+    data-slot="number-field-decrease"
+    aria-label="Decrease"
+    type="button"
+    tabindex={-1}
+    disabled={disabled}
+    class={buttonClasses}
+  >
+    <slot name="decreaseIcon">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M5 12h14" />
+      </svg>
+    </slot>
+  </button>
+  <input
+    data-slot="number-field-input"
+    type="number"
+    inputmode="numeric"
+    class="h-full w-10 min-w-0 flex-1 [appearance:textfield] bg-transparent text-center tabular-nums outline-none disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+    {...props}
+  />
+  <button
+    data-slot="number-field-increase"
+    aria-label="Increase"
+    type="button"
+    tabindex={-1}
+    disabled={disabled}
+    class={buttonClasses}
+  >
+    <slot name="increaseIcon">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </slot>
+  </button>
+</span>
+
+<script>
+  /**
+   * Moves the input one step, within its `min`, `max` and `step`, and tells the page as typing would: `input`, then
+   * `change` for forms that listen for a finished edit.
+   */
+  function stepInput(input: HTMLInputElement, direction: 1 | -1) {
+    const before = input.value;
+    if (direction === 1) input.stepUp();
+    else input.stepDown();
+    if (input.value === before) return;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>("[data-slot^=number-field-]:is(button)");
+    if (!button) return;
+    const input = button.parentElement!.querySelector("input")!;
+    stepInput(input, button.dataset.slot === "number-field-increase" ? 1 : -1);
+  });
+</script>

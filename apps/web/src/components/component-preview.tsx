@@ -27,14 +27,16 @@ export async function ComponentPreview({ name, height = 360 }: { name: string; h
         />
       </Tab>
       <Tab value="Code">
-        {item.files.map((file) => (
-          <ServerCodeBlock
-            key={file.target}
-            lang="tsx"
-            code={withDefaultAliases(file.content)}
-            codeblock={{ title: withDefaultAliases(file.target) }}
-          />
-        ))}
+        {item.files
+          .filter((file) => file.ui !== "astro")
+          .map((file) => (
+            <ServerCodeBlock
+              key={file.target}
+              lang="tsx"
+              code={withDefaultAliases(file.content)}
+              codeblock={{ title: withDefaultAliases(file.target) }}
+            />
+          ))}
       </Tab>
     </Tabs>
   );

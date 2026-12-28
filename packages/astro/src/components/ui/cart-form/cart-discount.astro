@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Button } from "@/components/ui/button";
+import Field from "@/components/ui/field.astro";
+import Input from "@/components/ui/input.astro";
+import type { CartCodes } from "./cart";
+
+/** Sends `intent=add-discount` or `intent=remove-discount`, with `code`. */
+interface Props {
+  /** The field and the codes, each described below. */
+  discount: CartCodes;
+  /** Where codes go: a URL or an Astro action, which gets a POST request. */
+  action?: HTMLAttributes<"form">["action"];
+}
+
+const { discount, action } = Astro.props;
+---
+
+<div data-slot="cart-form-discount" class="flex flex-col gap-3">
+  <form action={action} method={action ? "post" : undefined}>
+    <input type="hidden" name="intent" value="add-discount" />
+    <Field id="cart-discount" label={discount.label} error={discount.error}>
+      {(control: object) => <Input {...control} name="code" required autocomplete="off" />}
+      <Button slot="end" type="submit" variant="outline">
+        {discount.applyLabel}
+      </Button>
+    </Field>
+  </form>
+  {discount.codes && discount.codes.length > 0 && (
+    <ul class="flex flex-wrap gap-2">
+      {discount.codes.map((code) => (
+        <li>
+          <form action={action} method={action ? "post" : undefined}>
+            <input type="hidden" name="intent" value="remove-discount" />
+            <input type="hidden" name="code" value={code} />
+            <Button type="submit" variant="secondary" size="sm" aria-label={`Remove discount ${code}`}>
+              {code}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </Button>
+          </form>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

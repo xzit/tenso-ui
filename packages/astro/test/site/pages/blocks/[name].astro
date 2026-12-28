@@ -1,0 +1,20 @@
+---
+export function getStaticPaths() {
+  const files = import.meta.glob<{ default: (props: any) => any }>("/src/components/blocks/*.astro", { eager: true });
+  return Object.entries(files).map(([path, { default: Block }]) => ({
+    params: { name: path.slice(path.lastIndexOf("/") + 1, -".astro".length) },
+    props: { Block },
+  }));
+}
+
+const { Block } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <title>{Astro.params.name}</title>
+  </head>
+  <body>
+    <Block />
+  </body>
+</html>

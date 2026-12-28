@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button">;
+
+const { type = "button", ...props } = Astro.props;
+---
+
+<button data-slot="dialog-trigger" type={type} aria-haspopup="dialog" {...props}>
+  <slot />
+</button>

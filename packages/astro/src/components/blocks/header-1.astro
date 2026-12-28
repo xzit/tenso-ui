@@ -1,0 +1,33 @@
+---
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Small label above the heading. Shows sample text when left out. */
+  eyebrow?: string;
+  /** Heading of the page. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Classes added to the header. */
+  class?: string;
+}
+
+const {
+  eyebrow = "Tagline",
+  title = "Page heading goes here",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+  class: className,
+} = Astro.props;
+---
+
+<header data-slot="header" class={cn("w-full border-b border-border bg-surface py-16 md:py-20", className)}>
+  <Container size="sm" class="flex flex-col items-center gap-4 text-center">
+    {eyebrow && <p class="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+    <Heading as="h1" size="display" class="text-balance">
+      {title}
+    </Heading>
+    {description && <p class="max-w-2xl text-base text-muted-foreground sm:text-lg">{description}</p>}
+  </Container>
+</header>

@@ -1,0 +1,148 @@
+---
+import Badge from "@/components/ui/badge.astro";
+import { ButtonLink } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import Separator from "@/components/ui/separator.astro";
+import { cn } from "@/lib/utils";
+
+export interface PricingPlan {
+  /** Name of the plan. */
+  name: string;
+  /** Text under the name. */
+  description?: string;
+  /** Price, as text, such as `"$19"`. */
+  price: string;
+  /** Text after the price, such as `"/mo"`. */
+  period?: string;
+  /** What the plan includes, one line each. */
+  features: string[];
+  /** Button of the plan. Link with a `label` and an `href`. */
+  cta: { label: string; href: string };
+  /** Highlights the plan and shows its badge. */
+  featured?: boolean;
+  /** Badge on a featured plan, such as `"Most popular"`. */
+  badge?: string;
+}
+
+const sampleFeatures = ["Feature text goes here", "Feature text goes here", "Feature text goes here"];
+const samplePlans: PricingPlan[] = [
+  {
+    name: "Basic plan",
+    description: "Lorem ipsum dolor sit amet.",
+    price: "$19",
+    period: "/mo",
+    features: sampleFeatures,
+    cta: { label: "Get started", href: "#" },
+  },
+  {
+    name: "Business plan",
+    description: "Lorem ipsum dolor sit amet.",
+    price: "$29",
+    period: "/mo",
+    features: [...sampleFeatures, "Feature text goes here"],
+    cta: { label: "Get started", href: "#" },
+    featured: true,
+    badge: "Most popular",
+  },
+  {
+    name: "Enterprise plan",
+    description: "Lorem ipsum dolor sit amet.",
+    price: "$49",
+    period: "/mo",
+    features: [...sampleFeatures, "Feature text goes here", "Feature text goes here"],
+    cta: { label: "Contact sales", href: "#" },
+  },
+];
+
+interface Props {
+  /** Small label above the heading. Shows sample text when left out. */
+  eyebrow?: string;
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Plans shown as cards. Each plan is described below. Shows sample plans when left out. */
+  plans?: PricingPlan[];
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  eyebrow = "Pricing",
+  title = "Pricing plan",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  plans = samplePlans,
+  class: className,
+} = Astro.props;
+---
+
+<section
+  id="pricing"
+  data-slot="pricing"
+
+  class={cn("w-full bg-background py-16 md:py-24", className)}
+>
+  <Container>
+    <div class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+      {eyebrow && <p class="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+      <Heading class="text-balance">{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <ul class="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
+      {plans.map((plan) => (
+        <li class="flex">
+          <Card
+            data-featured={plan.featured ? "" : undefined}
+            class={cn("w-full gap-6", plan.featured && "border-primary ring-1 ring-primary")}
+          >
+            <CardHeader>
+              <div class="flex items-center justify-between gap-2">
+                <CardTitle>{plan.name}</CardTitle>
+                {plan.featured && plan.badge && <Badge variant="primary">{plan.badge}</Badge>}
+              </div>
+              {plan.description && <CardDescription>{plan.description}</CardDescription>}
+            </CardHeader>
+            <p class="flex items-baseline gap-1">
+              <span class="font-heading text-5xl font-(--heading-weight) tracking-(--heading-tracking) text-foreground">
+                {plan.price}
+              </span>
+              {plan.period && <span class="text-muted-foreground">{plan.period}</span>}
+            </p>
+            <Separator />
+            <CardContent>
+              <ul class="flex flex-col gap-3">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start gap-3 text-foreground">
+                    <span aria-hidden="true" class="mt-0.5 flex shrink-0 text-primary-muted-foreground [&_svg]:size-4">
+                      <slot name="featureIcon">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </slot>
+                    </span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+            <CardFooter>
+              <ButtonLink href={plan.cta.href} variant={plan.featured ? "primary" : "outline"} class="w-full">
+                {plan.cta.label}
+              </ButtonLink>
+            </CardFooter>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

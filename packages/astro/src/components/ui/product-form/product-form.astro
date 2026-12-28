@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import type { Product } from "./product";
+
+/** The form: sends `product`, `variant`, each option by its `name`, `plan` and any field you put inside. */
+interface Props extends HTMLAttributes<"form"> {
+  /** The product, from `getProduct`. The same in every part. */
+  product: Product;
+  /** Sent with the form as `product`. */
+  productId?: string;
+}
+
+const { product, productId, action, class: className, ...props } = Astro.props;
+---
+
+<form
+  data-slot="product-form"
+  action={action}
+  method={action ? "post" : undefined}
+  class={cn("flex flex-col gap-6", className)}
+  {...props}
+>
+  {productId && <input type="hidden" name="product" value={productId} />}
+  {product.variants && (
+    <input
+      data-slot="product-form-variant"
+      type="hidden"
+      name="variant"
+      value={product.variant?.id}
+      disabled={!product.variant}
+    />
+  )}
+  <slot />
+</form>

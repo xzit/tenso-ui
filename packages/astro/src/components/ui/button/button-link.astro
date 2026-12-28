@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { buttonClass, type ButtonStyleProps } from "./button";
+
+interface Props extends Omit<HTMLAttributes<"a">, "class">, ButtonStyleProps {
+  class?: string;
+}
+
+const { variant = "primary", size = "md", class: className, ...props } = Astro.props;
+---
+
+<a
+  data-slot="button"
+  data-variant={variant}
+  data-size={size}
+  class={buttonClass({ variant, size, class: className })}
+  {...props}
+>
+  <slot />
+</a>

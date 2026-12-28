@@ -1,0 +1,85 @@
+---
+import type { Product } from "./product";
+
+/** Goes around the parts and keeps them in step with the picked choices. The parts can go anywhere inside. */
+interface Props {
+  /** The product, from `getProduct`. The same in every part. */
+  product: Product;
+}
+
+const { options, variants, plans } = Astro.props.product;
+---
+
+<div data-slot="product-form-provider" class="contents" data-product={JSON.stringify({ options, variants, plans })}>
+  <slot />
+</div>
+
+<script>
+  import { choiceState, findPlan, findVariant, isSoldOut, type ProductData, type Selection } from "./product";
+
+  const rootSelector = "[data-slot=product-form-provider]";
+
+  function update(root: HTMLElement) {
+    const { options, variants, plans } = JSON.parse(root.dataset.product!) as ProductData;
+    const all = (selector: string) => root.querySelectorAll<HTMLElement>(selector);
+    const inputs = (parent: HTMLElement) => Array.from(parent.querySelectorAll<HTMLInputElement>("input[type=radio]"));
+
+    const groups = Array.from(all("[data-slot=product-form-option]"));
+    const selection: Selection = {};
+    for (const input of groups.flatMap(inputs)) if (input.checked) selection[input.name] = input.value;
+    const variant = variants && options.length > 0 ? findVariant(variants, selection) : variants?.[0];
+
+    for (const input of variants ? groups.flatMap(inputs) : []) {
+      const state = choiceState(variants!, selection, input.name, input.value);
+      const item = input.parentElement!;
+      input.disabled = state === "sold-out";
+      item.dataset.stock = state;
+      item.classList.toggle("text-foreground", state === "available");
+      item.classList.toggle("text-muted-foreground", state !== "available");
+      item.classList.toggle("line-through", state !== "available");
+    }
+
+    for (const input of all("[data-slot=product-form-variant]") as NodeListOf<HTMLInputElement>) {
+      input.value = variant?.id ?? "";
+      input.disabled = !variant;
+    }
+
+    // Each list of plans is on the page already. Only the one of the picked variant shows and is sent.
+    const { plan } = findPlan(plans, variant, root.dataset.plan);
+    for (const fieldset of all("[data-slot=product-form-plans]") as NodeListOf<HTMLFieldSetElement>) {
+      const active = (fieldset.dataset.variant ?? "") === (variant?.plans ? variant.id : "");
+      fieldset.hidden = fieldset.disabled = !active;
+      if (active) for (const input of inputs(fieldset)) input.checked = input.value === plan?.id;
+    }
+
+    for (const element of all("[data-slot=product-form-price]")) {
+      const shown = plan?.price ? plan : variant?.price ? variant : element.dataset;
+      const [price, before] = element.children as unknown as HTMLElement[];
+      price.textContent = shown.price ?? "";
+      before.textContent = shown.compareAtPrice ?? "";
+      before.hidden = !shown.compareAtPrice;
+    }
+
+    const soldOut = isSoldOut(variants, variant);
+    for (const label of all("[data-sold-out]")) {
+      label.hidden = label.dataset.soldOut !== String(soldOut);
+      const button = label.closest("button")!;
+      button.disabled = soldOut || button.dataset.disabled !== undefined;
+    }
+
+    root.dispatchEvent(new CustomEvent("product-change", { bubbles: true, detail: { variant, plan } }));
+  }
+
+  document.addEventListener("change", (event) => {
+    const input = event.target as HTMLInputElement;
+    const root = input.closest<HTMLElement>(rootSelector);
+    if (!root || !input.closest("[data-slot=product-form-option], [data-slot=product-form-plans]")) return;
+    if (input.closest("[data-slot=product-form-plans]")) root.dataset.plan = input.value;
+    update(root);
+  });
+
+  // The browser can bring back the choices of an earlier visit.
+  window.addEventListener("pageshow", () => {
+    for (const root of document.querySelectorAll<HTMLElement>(rootSelector)) update(root);
+  });
+</script>

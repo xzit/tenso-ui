@@ -1,0 +1,19 @@
+---
+import { cn } from "@/lib/utils";
+import type { CartItem } from "./cart";
+
+/** The price of one, with the one before a discount. */
+interface Props {
+  /** The line of the cart. */
+  item: CartItem;
+  /** Classes added to the price. */
+  class?: string;
+}
+
+const { item, class: className } = Astro.props;
+---
+
+<p data-slot="cart-form-price" class={cn("flex flex-wrap gap-2 text-muted-foreground", className)}>
+  {item.price}
+  {item.compareAtPrice && <s>{item.compareAtPrice}</s>}
+</p>

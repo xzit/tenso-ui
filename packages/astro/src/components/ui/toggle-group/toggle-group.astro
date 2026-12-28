@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+/**
+ * A row of buttons where one is selected, built on native radio inputs that share `name`,
+ * so the choice is sent with a form. Put it in a `<fieldset>` with a `<legend>` to name the group.
+ */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div data-slot="toggle-group" class={cn("flex flex-wrap gap-2", className)} {...props}>
+  <slot />
+</div>

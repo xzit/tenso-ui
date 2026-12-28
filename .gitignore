@@ -19,3 +19,6 @@ packages/cli/skills/
 
 # pnpm pack output
 *.tgz
+
+# Astro types
+.astro/

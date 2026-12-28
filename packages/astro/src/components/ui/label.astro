@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+type Props = HTMLAttributes<"label">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<label data-slot="label" class={cn("text-sm font-medium text-foreground", className)} {...props}>
+  <slot />
+</label>

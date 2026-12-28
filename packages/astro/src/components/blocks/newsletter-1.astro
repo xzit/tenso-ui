@@ -1,0 +1,82 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Field from "@/components/ui/field.astro";
+import Heading from "@/components/ui/heading.astro";
+import Input from "@/components/ui/input.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Heading on the left. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /**
+   * Placeholder of the email field, also its accessible name.
+   * @defaultValue "Enter your email"
+   */
+  placeholder?: string;
+  /**
+   * Label of the submit button.
+   * @defaultValue "Subscribe"
+   */
+  buttonLabel?: string;
+  /** Small print under the form. Shows sample text when left out. */
+  note?: string;
+  /** URL or Astro action the form sends its `email` field to. It gets a POST request. Without it the form submits to the current page. */
+  action?: HTMLAttributes<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`. */
+  value?: string;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Subscribe to our newsletter",
+  description = "Get new articles, product updates and offers in your inbox, about once a month.",
+  placeholder = "Enter your email",
+  buttonLabel = "Subscribe",
+  note = "We care about your data. Unsubscribe at any time.",
+  action,
+  error,
+  value,
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="newsletter" class={cn("w-full bg-background py-12 md:py-16", className)}>
+  <Container class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+    <div class="flex flex-col gap-2">
+      <Heading size="subtitle" class="text-balance">
+        {title}
+      </Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <div class="flex flex-col gap-3">
+      <form
+        action={action}
+        method={action ? "post" : undefined}
+        class="flex flex-col gap-3 text-start sm:flex-row sm:items-start"
+      >
+        <Field id="newsletter-1-email" label={placeholder} hideLabel error={error} class="flex-1">
+          {(control: object) => (
+            <Input
+              {...control}
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder={placeholder}
+              value={value}
+            />
+          )}
+        </Field>
+        <Button type="submit">{buttonLabel}</Button>
+      </form>
+      {note && <p class="text-xs text-muted-foreground">{note}</p>}
+    </div>
+  </Container>
+</section>

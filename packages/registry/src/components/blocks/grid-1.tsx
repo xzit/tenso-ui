@@ -1,7 +1,6 @@
-import * as React from "react";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
 
 export interface GridItem {
@@ -11,8 +10,8 @@ export interface GridItem {
   subtitle?: string;
   /** Longer text under the subtitle. */
   description?: string;
-  /** Image of the item. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the item: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
   /** Makes the whole card a link. */
   href?: string;
 }
@@ -68,7 +67,7 @@ export function Grid1({
             const content = (
               <>
                 <div className="overflow-hidden rounded-lg">
-                  {item.image ?? <Placeholder className="aspect-4/3 rounded-lg" />}
+                  <Media source={item.image} className="aspect-4/3 rounded-lg" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <Heading as="h3" className="text-lg">

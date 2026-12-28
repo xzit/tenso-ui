@@ -1,0 +1,17 @@
+---
+interface Props {
+  /** Nonce of your Content Security Policy, when it blocks inline scripts. */
+  nonce?: string;
+}
+
+const { nonce } = Astro.props;
+
+/**
+ * Sets the `dark` class on `<html>` before the page paints, so a dark page never flashes white. It follows the
+ * saved choice, or the system when there is none, and keeps up when either changes, in this tab or another.
+ * Goes in the `<head>`. With `<ClientRouter />` it also runs after each navigation, which brings a fresh `<html>`.
+ */
+const script = `(()=>{const k="theme",r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),apply=()=>{let s=null;try{s=localStorage.getItem(k)}catch{}r.classList.toggle("dark",s==="dark"||(s!=="light"&&m.matches))};apply();m.addEventListener("change",apply);addEventListener("storage",e=>{if(e.key===k||e.key===null)apply()});document.addEventListener("astro:after-swap",apply)})()`;
+---
+
+<script is:inline data-slot="theme-script" nonce={nonce} set:html={script} />

@@ -1,0 +1,61 @@
+---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import { cn } from "@/lib/utils";
+
+export interface FaqItem {
+  /** Question shown on the row that opens the answer. */
+  question: string;
+  /** Answer shown when the row is open. */
+  answer: string | ((props: any) => any);
+}
+
+const sampleItems: FaqItem[] = Array.from({ length: 5 }, (_, i) => ({
+  question: `Question text goes here ${i + 1}`,
+  answer:
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.",
+}));
+
+interface Props {
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Questions and answers. Each item is described below. Shows sample questions when left out. */
+  items?: FaqItem[];
+  /**
+   * Opening one question closes the one that was open.
+   * @defaultValue true
+   */
+  exclusive?: boolean;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "FAQs",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  items = sampleItems,
+  exclusive = true,
+  class: className,
+} = Astro.props;
+const group = "faq-1";
+---
+
+<section id="faq" data-slot="faq" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container size="sm" class="flex flex-col gap-10">
+    <div class="flex flex-col gap-4 text-center">
+      <Heading>{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <Accordion>
+      {items.map((item) => (
+        <AccordionItem name={exclusive ? group : undefined}>
+          <AccordionTrigger>{item.question}</AccordionTrigger>
+          <AccordionContent>{typeof item.answer === "string" ? item.answer : <item.answer />}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  </Container>
+</section>

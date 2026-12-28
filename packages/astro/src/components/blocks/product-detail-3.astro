@@ -1,0 +1,234 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Badge from "@/components/ui/badge.astro";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import NumberField from "@/components/ui/number-field.astro";
+import Media from "@/components/ui/media.astro";
+import type { MediaSource } from "@/components/ui/media.astro";
+import type { ProductOption } from "@/components/ui/product-form";
+import type { ProductPlan } from "@/components/ui/product-form";
+import type { ProductVariant } from "@/components/ui/product-form";
+import {
+  getProduct,
+  ProductForm,
+  ProductOptions,
+  ProductPlans,
+  ProductPrice,
+  ProductProvider,
+  ProductSubmit,
+} from "@/components/ui/product-form";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
+
+export interface ProductDetailSection {
+  /** Heading of the section. */
+  title: string;
+  /** Text or any content of the section. */
+  content: string | ((props: any) => any);
+}
+
+const sampleOptions: ProductOption[] = [
+  { label: "Color", name: "color", values: ["Black", "White", "Sand"] },
+  { label: "Size", name: "size", values: ["S", "M", "L", "XL"] },
+];
+const sampleDetails: ProductDetailSection[] = [
+  {
+    title: "Details",
+    content:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+  },
+  {
+    title: "Materials and care",
+    content: "Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat.",
+  },
+  {
+    title: "Shipping and returns",
+    content:
+      "Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.",
+  },
+];
+
+interface Props {
+  /** Trail of links to this product, each with a `label` and an `href`. The product name ends it. Shows a sample trail when left out. */
+  breadcrumbs?: { label: string; href: string }[];
+  /** Name of the product. Shows sample text when left out. */
+  name?: string;
+  /** Price as text, already formatted. Shows a sample price when left out. */
+  price?: string;
+  /** Price before a discount, shown struck through next to the price. */
+  compareAtPrice?: string;
+  /** Small label above the name, such as `"New"`. Shows a sample badge when left out. */
+  badge?: string;
+  /** Text under the price. Shows sample text when left out. */
+  description?: string;
+  /** Image of the product: `{ src, alt }`, or a component of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
+  /** Choices such as color and size, each described below. Shows sample options when left out. */
+  options?: ProductOption[];
+  /** Price and stock of each combination of options, each described below. Leave it out when every choice costs the same and can be bought. */
+  variants?: ProductVariant[];
+  /** Ways to pay, such as once, every month or every year, each described below. Leave it out when there is only one. */
+  plans?: ProductPlan[];
+  /**
+   * Heading of the plans.
+   * @defaultValue "Purchase options"
+   */
+  plansLabel?: string;
+  /**
+   * Shows the quantity field next to the button.
+   * @defaultValue true
+   */
+  quantity?: boolean;
+  /**
+   * Text of the button that sends the form.
+   * @defaultValue "Add to cart"
+   */
+  addToCartLabel?: string;
+  /**
+   * Text of the button when the picked variant is out of stock.
+   * @defaultValue "Sold out"
+   */
+  soldOutLabel?: string;
+  /** Sent with the form as `product`, so your cart knows which product it is. */
+  productId?: string;
+  /** Where the form goes: a URL or an Astro action. It gets a POST request. It sends `product`, `variant`, each option by its `name`, `plan`, `quantity` and your own fields. */
+  action?: HTMLAttributes<"form">["action"];
+  /** Short lines under the button, such as shipping or returns. Shows sample lines when left out. */
+  highlights?: string[];
+  /** Tabs under the product, such as details or shipping, each with a `title` and its `content`. Shows sample tabs when left out. */
+  details?: ProductDetailSection[];
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Shop", href: "#shop" },
+  ],
+  name = "Product name",
+  price = "$48.00",
+  compareAtPrice,
+  badge = "New",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare.",
+  image,
+  options = sampleOptions,
+  variants,
+  plans,
+  plansLabel = "Purchase options",
+  quantity = true,
+  addToCartLabel = "Add to cart",
+  soldOutLabel = "Sold out",
+  productId,
+  action,
+  highlights = ["Free shipping on orders over $50", "Free returns within 30 days"],
+  details = sampleDetails,
+  class: className,
+} = Astro.props;
+const product = getProduct({ options, variants, plans });
+---
+
+<ProductProvider product={product}>
+  <section data-slot="product-detail" class={cn("w-full bg-background py-12 md:py-16", className)}>
+    <Container class="flex flex-col gap-12 md:gap-16">
+      <div class="grid gap-10 md:grid-cols-[2fr_3fr] md:gap-12">
+        <div data-slot="product-gallery">
+          <Media source={image} class="aspect-square" />
+        </div>
+
+        <div class="flex flex-col gap-6">
+          {breadcrumbs.length > 0 && (
+            <Breadcrumb>
+              <BreadcrumbList>
+                {breadcrumbs.map((crumb) => (
+                  <Fragment>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                  </Fragment>
+                ))}
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{name}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          )}
+
+          <div class="flex flex-col items-start gap-3">
+            {badge && <Badge>{badge}</Badge>}
+            <Heading as="h1">{name}</Heading>
+            <ProductPrice product={product} price={price} compareAtPrice={compareAtPrice} />
+          </div>
+
+          {description && <p class="text-muted-foreground">{description}</p>}
+
+          <ProductForm product={product} action={action} productId={productId}>
+            <ProductOptions product={product} />
+            <ProductPlans product={product} label={plansLabel} />
+            <slot />
+            <div class="flex gap-3">
+              {quantity && <NumberField name="quantity" min={1} value={1} aria-label="Quantity" class="h-12" />}
+              <ProductSubmit product={product} soldOutLabel={soldOutLabel} class="flex-1">
+                {addToCartLabel}
+              </ProductSubmit>
+            </div>
+          </ProductForm>
+
+          {highlights.length > 0 && (
+            <ul class="flex flex-col gap-2 text-sm text-muted-foreground">
+              {highlights.map((line) => (
+                <li class="flex gap-2">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-0.5 size-4 shrink-0 text-primary-muted-foreground"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {line}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      {details.length > 0 && (
+        <Tabs>
+          <TabsList variant="underline">
+            {details.map((section, index) => (
+              <TabsTrigger name="product-detail-3" value={String(index)} selected={index === 0}>
+                {section.title}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {details.map((section, index) => (
+            <TabsContent
+              name="product-detail-3"
+              value={String(index)}
+              selected={index === 0}
+              class="max-w-3xl leading-7 text-muted-foreground"
+            >
+              {typeof section.content === "string" ? section.content : <section.content />}
+            </TabsContent>
+          ))}
+        </Tabs>
+      )}
+    </Container>
+  </section>
+</ProductProvider>

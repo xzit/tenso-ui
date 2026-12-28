@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+/**
+ * Native checkbox with a themed box. `class` goes to the wrapper;
+ * every other prop goes to the `<input type="checkbox">`.
+ */
+type Props = HTMLAttributes<"input">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<span data-slot="checkbox" class={cn("relative inline-flex size-4 shrink-0", className)}>
+  <input
+    data-slot="checkbox-input"
+    type="checkbox"
+    class={cn(
+      "peer size-4 shrink-0 cursor-pointer appearance-none rounded-sm border-(length:--border-width-control) border-input bg-field",
+      "checked:border-primary checked:bg-primary",
+      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+      "disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:[--input:--theme(--color-destructive-input)] aria-invalid:focus-visible:outline-destructive-ring",
+    )}
+    {...props}
+  />
+  <span
+    data-slot="checkbox-indicator"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 flex items-center justify-center text-primary-foreground opacity-0 peer-checked:opacity-100 [&_svg]:size-3"
+  >
+    <slot name="icon">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </slot>
+  </span>
+</span>

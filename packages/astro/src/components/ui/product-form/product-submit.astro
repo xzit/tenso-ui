@@ -1,0 +1,24 @@
+---
+import type { ComponentProps } from "astro/types";
+import { Button } from "@/components/ui/button";
+import { isSoldOut, type Product } from "./product";
+
+type Props = ComponentProps<typeof Button> & {
+  /** The product, from `getProduct`. The same in every part. */
+  product: Product;
+  /** Text of the button when the picked choices can't be bought. */
+  soldOutLabel?: string;
+};
+
+const { product, soldOutLabel = "Sold out", disabled, ...props } = Astro.props;
+const soldOut = isSoldOut(product.variants, product.variant);
+---
+
+<Button type="submit" size="lg" disabled={disabled || soldOut} data-disabled={disabled ? "" : undefined} {...props}>
+  <span class="contents" data-sold-out="false" hidden={soldOut}>
+    <slot />
+  </span>
+  <span class="contents" data-sold-out="true" hidden={!soldOut}>
+    {soldOutLabel}
+  </span>
+</Button>

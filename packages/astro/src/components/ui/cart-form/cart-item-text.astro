@@ -1,0 +1,25 @@
+---
+import { ItemDescription, ItemTitle } from "@/components/ui/item";
+import CartPrice from "./cart-price.astro";
+import type { CartItem } from "./cart";
+
+/** The text of a line: name, choices, details, price of one and notice. Goes inside `ItemContent`. */
+interface Props {
+  /** The line of the cart. */
+  item: CartItem;
+  /** Classes added to the price of one, such as the ones that hide it. */
+  priceClassName?: string;
+}
+
+const { item, priceClassName } = Astro.props;
+---
+
+<>
+  <ItemTitle>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</ItemTitle>
+  {item.variant && <ItemDescription>{item.variant}</ItemDescription>}
+  {item.details?.map((detail) => (
+    <ItemDescription>{detail}</ItemDescription>
+  ))}
+  <CartPrice item={item} class={priceClassName} />
+  {item.note && <p class="text-primary-muted-foreground">{item.note}</p>}
+</>

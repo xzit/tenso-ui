@@ -1,0 +1,166 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Field from "@/components/ui/field.astro";
+import Input from "@/components/ui/input.astro";
+import Separator from "@/components/ui/separator.astro";
+import { cn } from "@/lib/utils";
+
+export interface FooterColumn {
+  /** Heading of the column. */
+  title: string;
+  /** Links in the column, each with a `label` and an `href`. */
+  links: { label: string; href: string }[];
+}
+
+export interface SocialLink {
+  /** Name of the network, used as the link's accessible name. */
+  label: string;
+  /** URL of the profile. */
+  href: string;
+  /** Icon of the network. Pass a component. Shows a dashed circle when left out. */
+  icon?: (props: any) => any;
+}
+
+export interface FooterNewsletter {
+  /** Heading of the newsletter column. */
+  title: string;
+  /** Text under the heading. */
+  description?: string;
+  /** Placeholder of the email field, also its accessible name. */
+  placeholder?: string;
+  /** Label of the submit button. */
+  buttonLabel?: string;
+  /** URL or Astro action the form sends its `email` field to. It gets a POST request. Without it the form submits to the current page. */
+  action?: HTMLAttributes<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`. */
+  value?: string;
+}
+
+const sampleSocial: SocialLink[] = ["X", "Instagram", "LinkedIn", "GitHub"].map((label) => ({ label, href: "#" }));
+const sampleColumns: FooterColumn[] = ["Product", "Company", "Resources"].map((title) => ({
+  title,
+  links: ["Link one", "Link two", "Link three", "Link four"].map((label) => ({ label, href: "#" })),
+}));
+
+interface Props {
+  /** Where the logo links to. Defaults to the home page. */
+  logoHref?: string;
+  /** Columns of links. Each column is described below. Shows sample columns when left out. */
+  columns?: FooterColumn[];
+  /** Newsletter column on the side, described below. `false` hides it. Shows sample text when left out. */
+  newsletter?: FooterNewsletter | false;
+  /** Social links in the bottom row. Each link is described below. Shows sample links to X, Instagram, LinkedIn and GitHub when left out. */
+  social?: SocialLink[];
+  /** Copyright line in the bottom row. Shows sample text when left out. */
+  copyright?: string;
+  /** Classes added to the footer. */
+  class?: string;
+}
+
+const {
+  logoHref = "/",
+  columns = sampleColumns,
+  newsletter = {
+    title: "Stay in the loop",
+    description: "News and updates once a month. No spam.",
+    placeholder: "Enter your email",
+    buttonLabel: "Subscribe",
+  },
+  social = sampleSocial,
+  copyright = "© Company. All rights reserved.",
+  class: className,
+} = Astro.props;
+const placeholder = newsletter ? (newsletter.placeholder ?? "Enter your email") : "";
+---
+
+<footer data-slot="footer" class={cn("w-full border-t border-border bg-background py-12 md:py-16", className)}>
+  <Container class="flex flex-col gap-10">
+    <a href={logoHref} class="w-fit text-foreground">
+      <slot name="logo">
+        <span class="font-heading text-lg font-(--heading-weight) tracking-(--heading-tracking)">Logo</span>
+      </slot>
+    </a>
+    <div class={cn("grid gap-10", newsletter && "lg:grid-cols-[3fr_2fr] lg:gap-16")}>
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        {columns.map((column) => (
+          <nav aria-label={column.title} class="flex flex-col gap-3">
+            <h2 class="text-sm font-semibold text-foreground">{column.title}</h2>
+            <ul class="flex flex-col gap-2">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class="text-sm text-muted-foreground hover:text-foreground">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      {newsletter && (
+        <div class="flex flex-col gap-3">
+          <h2 class="text-sm font-semibold text-foreground">{newsletter.title}</h2>
+          {newsletter.description && <p class="text-sm text-muted-foreground">{newsletter.description}</p>}
+          <form
+            action={newsletter.action}
+            method={newsletter.action ? "post" : undefined}
+            class="flex flex-col gap-3 sm:flex-row sm:items-start"
+          >
+            <Field id="footer-3-email" label={placeholder} hideLabel error={newsletter.error} class="flex-1">
+              {(control: object) => (
+                <Input
+                  {...control}
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder={placeholder}
+                  value={newsletter.value}
+                />
+              )}
+            </Field>
+            <Button type="submit">{newsletter.buttonLabel ?? "Subscribe"}</Button>
+          </form>
+        </div>
+      )}
+    </div>
+    <Separator />
+    <div class="flex flex-col-reverse items-center justify-between gap-4 text-sm text-muted-foreground md:flex-row">
+      <p>{copyright}</p>
+      {social.length > 0 && (
+        <ul class="flex items-center gap-5">
+          {social.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-label={link.label}
+                title={link.label}
+                class="transition-colors hover:text-foreground"
+              >
+                {link.icon ? (
+                  <link.icon />
+                ) : (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width={2}
+                    stroke-linecap="round"
+                  >
+                    <circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3.5" />
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </Container>
+</footer>

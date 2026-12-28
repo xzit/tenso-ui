@@ -1,0 +1,141 @@
+---
+import { ButtonLink, buttonClass } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
+
+export interface Navbar2Link {
+  /** Text of the link. */
+  label: string;
+  /** URL of the link. */
+  href: string;
+}
+
+const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
+
+interface Props {
+  /** Where the logo links to. Defaults to the home page. */
+  logoHref?: string;
+  /**
+   * Links on both sides of the logo, each with a `label` and an `href`. The first half goes on the left and the rest
+   * on the right. Shows sample links when left out.
+   */
+  links?: Navbar2Link[];
+  /**
+   * Button at the end, after the right-hand links. Link with a `label` and an `href`.
+   * @defaultValue { label: "Book a table", href: "#" }
+   */
+  cta?: Navbar2Link;
+  /** Classes added to the header. */
+  class?: string;
+}
+
+const {
+  logoHref = "/",
+  links = [
+    { label: "Menu", href: "#menu" },
+    { label: "About", href: "#about" },
+    { label: "Events", href: "#events" },
+    { label: "Contact", href: "#contact" },
+  ],
+  cta = { label: "Book a table", href: "#" },
+  class: className,
+} = Astro.props;
+const half = Math.ceil(links.length / 2);
+const start = links.slice(0, half);
+const end = links.slice(half);
+---
+
+<header data-slot="navbar" class={cn("sticky top-0 z-40 w-full border-b border-border bg-background", className)}>
+  <Container class="grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-6">
+    <nav aria-label="Main" class="hidden items-center gap-8 justify-self-start md:flex">
+      {start.map((link) => (
+        <a href={link.href} class={linkClass}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <Dialog>
+      <DialogTrigger
+        aria-label="Open menu"
+        class={buttonClass({ variant: "ghost", size: "icon", class: "justify-self-start md:hidden" })}
+      >
+        <slot name="menuIcon">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </slot>
+      </DialogTrigger>
+      <DialogContent side="left" aria-label="Menu">
+        <div class="flex items-center justify-between">
+          <DialogTitle class="text-base">Menu</DialogTitle>
+          <DialogClose aria-label="Close menu" class={buttonClass({ variant: "ghost", size: "icon" })}>
+            <slot name="closeIcon">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </slot>
+          </DialogClose>
+        </div>
+        <nav aria-label="Mobile" class="flex flex-col gap-1">
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class="rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        {cta && (
+          <ButtonLink href={cta.href} class="mt-auto">
+            {cta.label}
+          </ButtonLink>
+        )}
+      </DialogContent>
+    </Dialog>
+
+    <a href={logoHref} class="text-foreground">
+      <slot name="logo">
+        <span class="font-heading text-xl font-(--heading-weight) tracking-(--heading-tracking)">Logo</span>
+      </slot>
+    </a>
+
+    <div class="flex items-center gap-8 justify-self-end">
+      {end.length > 0 && (
+        <nav aria-label="More" class="hidden items-center gap-8 md:flex">
+          {end.map((link) => (
+            <a href={link.href} class={linkClass}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
+      {(Astro.slots.has("default") || cta) && (
+        <div class="flex items-center gap-2">
+          <slot />
+          {cta && (
+            <ButtonLink href={cta.href} size="sm" class="hidden md:inline-flex">
+              {cta.label}
+            </ButtonLink>
+          )}
+        </div>
+      )}
+    </div>
+  </Container>
+</header>

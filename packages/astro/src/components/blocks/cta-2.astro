@@ -1,0 +1,58 @@
+---
+import { ButtonLink } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import Placeholder from "@/components/ui/placeholder.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /**
+   * Main button. Link with a `label` and an `href`.
+   * @defaultValue { label: "Get started", href: "#" }
+   */
+  primaryCta?: { label: string; href: string };
+  /**
+   * Second button. Link with a `label` and an `href`. `false` hides it.
+   * @defaultValue { label: "Learn more", href: "#" }
+   */
+  secondaryCta?: { label: string; href: string } | false;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Ready to get started?",
+  description = "Join thousands of people who already use it every day. Set up takes less than five minutes.",
+  primaryCta = { label: "Get started", href: "#" },
+  secondaryCta = { label: "Learn more", href: "#" },
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="cta" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container>
+    <div class="grid overflow-hidden rounded-xl border border-border shadow-(--surface-shadow) md:grid-cols-2 bg-surface">
+      <div class="flex flex-col items-start justify-center gap-6 p-6 sm:p-12">
+        <Heading class="text-balance">{title}</Heading>
+        {description && <p class="text-muted-foreground">{description}</p>}
+        <div class="flex flex-wrap gap-3">
+          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
+          {secondaryCta && (
+            <ButtonLink href={secondaryCta.href} variant="outline">
+              {secondaryCta.label}
+            </ButtonLink>
+          )}
+        </div>
+      </div>
+      <div>
+        <slot name="media">
+          <Placeholder class="aspect-auto h-full min-h-64 rounded-none border-0" />
+        </slot>
+      </div>
+    </div>
+  </Container>
+</section>

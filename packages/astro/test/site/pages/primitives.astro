@@ -1,0 +1,78 @@
+---
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import Checkbox from "@/components/ui/checkbox.astro";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import Field from "@/components/ui/field.astro";
+import Input from "@/components/ui/input.astro";
+import Media from "@/components/ui/media.astro";
+import NumberField from "@/components/ui/number-field.astro";
+import { Pagination, PaginationEllipsis, PaginationItem, PaginationList } from "@/components/ui/pagination";
+import {
+  getProduct,
+  ProductForm,
+  ProductOptions,
+  ProductPlans,
+  ProductPrice,
+  ProductProvider,
+  ProductSubmit,
+} from "@/components/ui/product-form";
+import Separator from "@/components/ui/separator.astro";
+import Textarea from "@/components/ui/textarea.astro";
+import ThemeToggle from "@/components/ui/theme-toggle.astro";
+import { data } from "../../product";
+
+const product = getProduct(data);
+---
+
+<html lang="en">
+  <head>
+    <title>Primitives</title>
+  </head>
+  <body>
+    <Alert variant="destructive" class="mt-4">
+      <AlertTitle>Title</AlertTitle>
+      <AlertDescription>Text</AlertDescription>
+      <AlertAction>
+        <Button variant="outline" size="sm">
+          Retry
+        </Button>
+      </AlertAction>
+    </Alert>
+    <Avatar src="/a.png" alt="Ana" size="lg" />
+    <Avatar alt="Ana" />
+    <Checkbox name="terms" checked />
+    <Dialog>
+      <DialogTrigger>Open</DialogTrigger>
+      <DialogContent side="left">
+        <DialogTitle>Title</DialogTitle>
+        <DialogDescription>Text</DialogDescription>
+      </DialogContent>
+    </Dialog>
+    <Field id="email" label="Email" description="Work email" error="Wrong">
+      {(control: object) => <Input {...control} name="email" />}
+      <Button slot="end">Send</Button>
+    </Field>
+    <Media source={{ src: "/a.png", alt: "Photo", width: 10, height: 20 }} class="aspect-square" />
+    <NumberField name="quantity" value={2} disabled />
+    <Pagination>
+      <PaginationList>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+      </PaginationList>
+    </Pagination>
+    <Separator orientation="vertical" decorative={false} />
+    <Textarea value={"Two\nlines"} />
+    <ThemeToggle />
+    <ProductProvider product={product}>
+      <ProductPrice product={product} price="$1" />
+      <ProductForm product={product} productId="p1" action="/cart">
+        <ProductOptions product={product} />
+        <ProductPlans product={product} />
+        <ProductSubmit product={product}>Add</ProductSubmit>
+      </ProductForm>
+    </ProductProvider>
+  </body>
+</html>

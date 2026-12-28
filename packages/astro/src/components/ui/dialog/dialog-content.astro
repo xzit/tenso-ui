@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+// Each side also sets where the dialog enters from: a box scales up, a sheet slides in.
+const sides = {
+  center: "m-auto w-[calc(100%-2rem)] max-w-lg rounded-lg scale-97 data-open:scale-100",
+  right: "my-0 ms-auto me-0 h-dvh max-h-none w-80 max-w-[85vw] border-s translate-x-full data-open:translate-x-0",
+  left: "my-0 ms-0 me-auto h-dvh max-h-none w-80 max-w-[85vw] border-e -translate-x-full data-open:translate-x-0",
+};
+
+export type DialogSide = keyof typeof sides;
+
+interface Props extends HTMLAttributes<"dialog"> {
+  /**
+   * `center` opens a box in the middle. `right` and `left` open a full-height sheet on that side.
+   * @defaultValue "center"
+   */
+  side?: DialogSide;
+}
+
+const { side = "center", class: className, ...props } = Astro.props;
+---
+
+<dialog
+  data-slot="dialog-content"
+  data-side={side}
+  class={cn(
+    "border-border bg-background p-0 text-foreground",
+    // Transitions between the closed styles and data-open, no animation package.
+    "opacity-0 transition-[opacity,scale,translate] duration-200 ease-out data-open:opacity-100",
+    "backdrop:bg-transparent backdrop:transition-[background-color] backdrop:duration-200 data-open:backdrop:bg-overlay",
+    "motion-reduce:transition-none motion-reduce:backdrop:transition-none",
+    side === "center" && "border",
+    sides[side],
+    className,
+  )}
+  {...props}
+>
+  <div class="flex h-full flex-col gap-4 p-6">
+    <slot />
+  </div>
+</dialog>

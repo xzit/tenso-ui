@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Field from "@/components/ui/field.astro";
+import Heading from "@/components/ui/heading.astro";
+import Input from "@/components/ui/input.astro";
+import Textarea from "@/components/ui/textarea.astro";
+import { cn } from "@/lib/utils";
+
+export type ContactErrors = Partial<Record<"name" | "email" | "message", string>>;
+
+export type ContactValues = Partial<Record<"name" | "email" | "message", string>>;
+
+interface Props {
+  /** Small label above the heading. Shows sample text when left out. */
+  eyebrow?: string;
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /**
+   * Label of the submit button.
+   * @defaultValue "Send message"
+   */
+  buttonLabel?: string;
+  /** URL or Astro action the form sends `name`, `email` and `message` to. It gets a POST request. Without it the form submits to the current page. */
+  action?: HTMLAttributes<"form">["action"];
+  /** What is wrong with each field, from your action, by `name`, `email` or `message`. Each one shows under its field. */
+  errors?: ContactErrors;
+  /** What each field starts with, by `name`, `email` or `message`. Give back what the reader wrote along with `errors`. */
+  values?: ContactValues;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  eyebrow = "Contact",
+  title = "Get in touch",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  buttonLabel = "Send message",
+  action,
+  errors,
+  values,
+  class: className,
+} = Astro.props;
+---
+
+<section id="contact" data-slot="contact" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container size="sm" class="flex flex-col gap-10">
+    <div class="flex flex-col items-center gap-4 text-center">
+      {eyebrow && <p class="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+      <Heading>{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <form action={action} method={action ? "post" : undefined} class="grid gap-6 sm:grid-cols-2">
+      <Field id="contact-1-name" label="Name" error={errors?.name}>
+        {(control: object) => <Input {...control} name="name" autocomplete="name" required value={values?.name} />}
+      </Field>
+      <Field id="contact-1-email" label="Email" error={errors?.email}>
+        {(control: object) => (
+          <Input {...control} name="email" type="email" autocomplete="email" required value={values?.email} />
+        )}
+      </Field>
+      <Field id="contact-1-message" label="Message" error={errors?.message} class="sm:col-span-2">
+        {(control: object) => (
+          <Textarea
+            {...control}
+            name="message"
+            rows={6}
+            placeholder="Type your message..."
+            required
+            value={values?.message}
+          />
+        )}
+      </Field>
+      {Astro.slots.has("default") && (
+        <div class="flex flex-col gap-6 empty:hidden sm:col-span-2">
+          <slot />
+        </div>
+      )}
+      <Button type="submit" class="sm:col-span-2 sm:justify-self-center">
+        {buttonLabel}
+      </Button>
+    </form>
+  </Container>
+</section>

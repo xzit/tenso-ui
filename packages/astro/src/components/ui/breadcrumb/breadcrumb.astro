@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"nav">;
+
+const { "aria-label": ariaLabel = "Breadcrumb", ...props } = Astro.props;
+---
+
+<nav data-slot="breadcrumb" aria-label={ariaLabel} {...props}>
+  <slot />
+</nav>

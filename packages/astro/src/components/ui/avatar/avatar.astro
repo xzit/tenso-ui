@@ -1,0 +1,68 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+export type AvatarSize = keyof typeof sizes;
+
+const sizes = {
+  sm: "size-8 text-xs",
+  md: "size-10 text-sm",
+  lg: "size-12 text-base",
+};
+
+interface Props extends HTMLAttributes<"span"> {
+  /** Image URL. Without it the avatar shows `fallback`. */
+  src?: string;
+  /**
+   * Alternative text of the image. Leave it empty when a name sits next to the avatar.
+   * @defaultValue ""
+   */
+  alt?: string;
+  /** Initials shown when there is no `src`. For an icon, use the `fallback` slot. Shows a person icon when left out. */
+  fallback?: string;
+  /**
+   * Width and height: `sm` 2rem, `md` 2.5rem, `lg` 3rem.
+   * @defaultValue "md"
+   */
+  size?: AvatarSize;
+}
+
+const { src, alt = "", fallback, size = "md", class: className, ...props } = Astro.props;
+---
+
+<span
+  data-slot="avatar"
+  data-size={size}
+  role={!src && alt ? "img" : undefined}
+  aria-label={!src && alt ? alt : undefined}
+  class={cn(
+    "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted font-medium text-muted-foreground",
+    sizes[size],
+    className,
+  )}
+  {...props}
+>
+  {src ? (
+    <img data-slot="avatar-image" src={src} alt={alt} class="size-full object-cover" />
+  ) : (
+    <span data-slot="avatar-fallback" aria-hidden="true" class="flex size-full items-center justify-center">
+      <slot name="fallback">
+        {fallback ?? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-1/2"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+          </svg>
+        )}
+      </slot>
+    </span>
+  )}
+</span>

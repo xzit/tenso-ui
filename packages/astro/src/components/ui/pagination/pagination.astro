@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+type Props = HTMLAttributes<"nav">;
+
+const { class: className, "aria-label": ariaLabel = "Pagination", ...props } = Astro.props;
+---
+
+<nav data-slot="pagination" aria-label={ariaLabel} class={cn("flex justify-center", className)} {...props}>
+  <slot />
+</nav>

@@ -1,0 +1,138 @@
+---
+import { ButtonLink, buttonClass } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import Separator from "@/components/ui/separator.astro";
+import { cn } from "@/lib/utils";
+
+export interface Navbar1Link {
+  /** Text of the link. */
+  label: string;
+  /** URL of the link. */
+  href: string;
+}
+
+interface Props {
+  /** Where the logo links to. Defaults to the home page. */
+  logoHref?: string;
+  /** Links next to the logo, each with a `label` and an `href`. Shows sample links when left out. */
+  links?: Navbar1Link[];
+  /**
+   * Outline button at the end. Link with a `label` and an `href`.
+   * @defaultValue { label: "Log in", href: "#" }
+   */
+  secondaryCta?: Navbar1Link;
+  /**
+   * Main button at the end. Link with a `label` and an `href`.
+   * @defaultValue { label: "Sign up", href: "#" }
+   */
+  primaryCta?: Navbar1Link;
+  /** Classes added to the header. */
+  class?: string;
+}
+
+const {
+  logoHref = "/",
+  links = [
+    { label: "Product", href: "#features" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Customers", href: "#testimonials" },
+    { label: "Blog", href: "#blog" },
+  ],
+  secondaryCta = { label: "Log in", href: "#" },
+  primaryCta = { label: "Sign up", href: "#" },
+  class: className,
+} = Astro.props;
+---
+
+<header data-slot="navbar" class={cn("sticky top-0 z-40 w-full border-b border-border bg-background", className)}>
+  <Container class="grid h-16 grid-cols-[1fr_auto] items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
+    <a href={logoHref} class="justify-self-start text-foreground">
+      <slot name="logo">
+        <span class="font-heading text-lg font-(--heading-weight) tracking-(--heading-tracking)">Logo</span>
+      </slot>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-8 md:flex">
+      {links.map((link) => (
+        <a href={link.href} class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 justify-self-end">
+      <slot />
+      <div class="hidden items-center gap-2 md:flex">
+        {secondaryCta && (
+          <ButtonLink href={secondaryCta.href} size="sm" variant="ghost">
+            {secondaryCta.label}
+          </ButtonLink>
+        )}
+        {primaryCta && (
+          <ButtonLink href={primaryCta.href} size="sm">
+            {primaryCta.label}
+          </ButtonLink>
+        )}
+      </div>
+
+      <Dialog>
+        <DialogTrigger
+          aria-label="Open menu"
+          class={buttonClass({ variant: "ghost", size: "icon", class: "md:hidden" })}
+        >
+          <slot name="menuIcon">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </slot>
+        </DialogTrigger>
+        <DialogContent side="right" aria-label="Menu">
+          <div class="flex items-center justify-between">
+            <DialogTitle class="text-base">Menu</DialogTitle>
+            <DialogClose aria-label="Close menu" class={buttonClass({ variant: "ghost", size: "icon" })}>
+              <slot name="closeIcon">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </slot>
+            </DialogClose>
+          </div>
+          <nav aria-label="Mobile" class="flex flex-col gap-1">
+            {links.map((link) => (
+              <a
+                href={link.href}
+                class="rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <Separator />
+          <div class="flex flex-col gap-2">
+            {secondaryCta && (
+              <ButtonLink href={secondaryCta.href} variant="outline">
+                {secondaryCta.label}
+              </ButtonLink>
+            )}
+            {primaryCta && <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  </Container>
+</header>

@@ -8,6 +8,7 @@ import {
   type RegistryIndexEntry,
   type RegistryItem,
 } from "@tenso-ui/core";
+import { addAstroFiles } from "./astro.js";
 import { compileItem, manifestSchema } from "./compile.js";
 import { readExample } from "./examples.js";
 
@@ -106,7 +107,7 @@ async function build() {
         errors.push(`${item.name}: couldn't read its example props: ${(err as Error).message}`);
       }
     }
-    items.push(item);
+    items.push(addAstroFiles(item, errors));
   }
 
   if (errors.length > 0) {

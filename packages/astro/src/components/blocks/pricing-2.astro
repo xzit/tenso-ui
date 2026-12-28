@@ -1,0 +1,158 @@
+---
+import { ButtonLink } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
+
+export interface BillingPlan {
+  /** Name of the plan. */
+  name: string;
+  /** Text under the name. */
+  description?: string;
+  /** Price per month, as text, such as `"$19"`. */
+  monthlyPrice: string;
+  /** Price per year, as text, such as `"$190"`. */
+  yearlyPrice: string;
+  /** What the plan includes, one line each. */
+  features: string[];
+  /** Button of the plan. Link with a `label` and an `href`. */
+  cta: { label: string; href: string };
+  /** Gives the plan the main button and a label. */
+  featured?: boolean;
+  /** Label next to a featured plan's name, such as `"Most popular"`. */
+  badge?: string;
+}
+
+const samplePlans: BillingPlan[] = [
+  {
+    name: "Starter",
+    description: "For people getting started.",
+    monthlyPrice: "$12",
+    yearlyPrice: "$120",
+    features: ["One project", "Basic templates", "Email support"],
+    cta: { label: "Start free trial", href: "#" },
+  },
+  {
+    name: "Pro",
+    description: "For growing teams.",
+    monthlyPrice: "$29",
+    yearlyPrice: "$290",
+    features: ["Unlimited projects", "All templates", "Priority support", "Custom domain"],
+    cta: { label: "Start free trial", href: "#" },
+    featured: true,
+    badge: "Most popular",
+  },
+  {
+    name: "Business",
+    description: "For larger companies.",
+    monthlyPrice: "$79",
+    yearlyPrice: "$790",
+    features: ["Everything in Pro", "Team roles", "Audit history", "Dedicated help"],
+    cta: { label: "Contact sales", href: "#" },
+  },
+];
+
+interface Props {
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Plans side by side in one panel. Each plan is described below. Shows three sample plans when left out. */
+  plans?: BillingPlan[];
+  /**
+   * Labels of the switch and of the period after each price.
+   * @defaultValue { monthly: "Monthly", yearly: "Yearly", perMonth: "/mo", perYear: "/yr" }
+   */
+  labels?: { monthly: string; yearly: string; perMonth: string; perYear: string };
+  /** Short note next to the yearly option, such as a discount. Shows sample text when left out; pass an empty string to hide it. */
+  yearlyNote?: string;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Simple pricing for everyone",
+  description = "Pick a plan and switch or cancel any time.",
+  plans = samplePlans,
+  labels = { monthly: "Monthly", yearly: "Yearly", perMonth: "/mo", perYear: "/yr" },
+  yearlyNote = "2 months free",
+  class: className,
+} = Astro.props;
+---
+
+<section id="pricing" data-slot="pricing" class={cn("group/pricing w-full bg-background py-16 md:py-24", className)}>
+  <Container class="flex flex-col items-center gap-10">
+    <div class="flex max-w-2xl flex-col items-center gap-4 text-center">
+      <Heading class="text-balance">{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <fieldset>
+      <legend class="sr-only">Billing period</legend>
+      <ToggleGroup>
+        <ToggleGroupItem name="pricing-2-period" value="monthly" checked>
+          {labels.monthly}
+        </ToggleGroupItem>
+        <ToggleGroupItem name="pricing-2-period" value="yearly">
+          {labels.yearly}
+          {yearlyNote && <span class="text-xs text-muted-foreground">{yearlyNote}</span>}
+        </ToggleGroupItem>
+      </ToggleGroup>
+    </fieldset>
+    <ul class="grid w-full divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface shadow-(--surface-shadow) lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+      {plans.map((plan) => (
+        <li data-featured={plan.featured ? "" : undefined} class="flex flex-col gap-6 p-6 sm:p-8">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <Heading as="h3" class="text-lg">
+                {plan.name}
+              </Heading>
+              {plan.featured && plan.badge && (
+                <span class="text-xs font-medium text-muted-foreground">{plan.badge}</span>
+              )}
+            </div>
+            {plan.description && <p class="text-sm text-muted-foreground">{plan.description}</p>}
+          </div>
+          <p class="flex items-baseline gap-1">
+            <span class="flex items-baseline gap-1 group-has-[[data-slot=toggle-group-input][value=yearly]:checked]/pricing:hidden">
+              <span class="font-heading text-5xl font-(--heading-weight) tracking-(--heading-tracking) text-foreground">
+                {plan.monthlyPrice}
+              </span>
+              <span class="text-muted-foreground">{labels.perMonth}</span>
+            </span>
+            <span class="hidden items-baseline gap-1 group-has-[[data-slot=toggle-group-input][value=yearly]:checked]/pricing:flex">
+              <span class="font-heading text-5xl font-(--heading-weight) tracking-(--heading-tracking) text-foreground">
+                {plan.yearlyPrice}
+              </span>
+              <span class="text-muted-foreground">{labels.perYear}</span>
+            </span>
+          </p>
+          <ButtonLink href={plan.cta.href} variant={plan.featured ? "primary" : "outline"} class="w-full">
+            {plan.cta.label}
+          </ButtonLink>
+          <ul class="flex flex-col gap-3 text-sm text-foreground">
+            {plan.features.map((feature) => (
+              <li class="flex gap-3">
+                <slot name="featureIcon">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-0.5 size-4 shrink-0 text-primary-muted-foreground"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </slot>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

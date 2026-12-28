@@ -1,0 +1,85 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Field from "@/components/ui/field.astro";
+import Heading from "@/components/ui/heading.astro";
+import Input from "@/components/ui/input.astro";
+import Placeholder from "@/components/ui/placeholder.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Main heading. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /**
+   * Placeholder of the email field.
+   * @defaultValue "Enter your email"
+   */
+  placeholder?: string;
+  /**
+   * Label of the submit button.
+   * @defaultValue "Sign up"
+   */
+  buttonLabel?: string;
+  /** Small print under the form. Shows sample text when left out. */
+  note?: string;
+  /** URL or Astro action the form sends its `email` field to. It gets a POST request. Without it the form submits to the current page. */
+  action?: HTMLAttributes<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`. */
+  value?: string;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Medium length hero headline goes here",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+  placeholder = "Enter your email",
+  buttonLabel = "Sign up",
+  note = "By signing up you agree to our terms and conditions.",
+  action,
+  error,
+  value,
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="hero" class={cn("relative isolate w-full overflow-hidden bg-background", className)}>
+  <div data-slot="hero-background" aria-hidden="true" class="absolute inset-0 -z-10">
+    <slot name="background">
+      <Placeholder class="aspect-auto h-full rounded-none border-0" />
+    </slot>
+    <div class="absolute inset-0 bg-background/70" />
+  </div>
+  <Container class="flex min-h-[32rem] flex-col items-center justify-center gap-6 py-24 text-center md:min-h-[40rem]">
+    <Heading as="h1" size="display" class="max-w-3xl text-balance">
+      {title}
+    </Heading>
+    {description && <p class="max-w-2xl text-base text-muted-foreground sm:text-lg">{description}</p>}
+    <form
+      action={action}
+      method={action ? "post" : undefined}
+      class="flex w-full max-w-md flex-col gap-3 text-start sm:flex-row sm:items-start"
+    >
+      <Field id="hero-3-email" label={placeholder} hideLabel error={error} class="flex-1">
+        {(control: object) => (
+          <Input
+            {...control}
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder={placeholder}
+            value={value}
+          />
+        )}
+      </Field>
+      <Button type="submit">{buttonLabel}</Button>
+    </form>
+    {note && <p class="text-xs text-muted-foreground">{note}</p>}
+  </Container>
+</section>

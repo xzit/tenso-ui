@@ -12,6 +12,7 @@ Each part of the repo has its own AGENTS.md with the details. The closest one to
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
 | `packages/core`     | `@tenso-ui/core`: zod schemas (wireframe.json, registry items, themes), Radix Colors palette, token layer, theme catalog | [packages/core/AGENTS.md](packages/core/AGENTS.md)         |
 | `packages/registry` | `@tenso-ui/registry`: component source and the build to static JSON                                                      | [packages/registry/AGENTS.md](packages/registry/AGENTS.md) |
+| `packages/astro`    | `@tenso-ui/astro`: native Astro version of every component (experimental), added to the registry build                   | [packages/astro/AGENTS.md](packages/astro/AGENTS.md)       |
 | `packages/cli`      | `tenso-ui`: the CLI, bundled with esbuild                                                                                | [packages/cli/AGENTS.md](packages/cli/AGENTS.md)           |
 | `apps/web`          | Docs site (Next.js 16 + Fumadocs). Serves the registry at `/r` and previews at `/preview`                                | [apps/web/AGENTS.md](apps/web/AGENTS.md)                   |
 | `skills/tenso-ui`   | The agent skill: `SKILL.md`, `rules/`, `evals/`. Copied into `packages/cli/skills` by the CLI build                      | [skills section](#agent-skill)                             |
@@ -25,7 +26,7 @@ pnpm workspace, Node 20+ (developed on Node 22). Run everything from the repo ro
 pnpm install
 pnpm build          # core → registry → CLI (in that order; later packages read the earlier builds)
 pnpm typecheck      # core build + every package
-pnpm test           # build + core, CLI and site tests (node:test via tsx)
+pnpm test           # build + core, Astro, CLI and site tests (node:test via tsx)
 pnpm dev            # build + docs at http://localhost:3000
 pnpm build:web      # build + production build of the site
 pnpm previews       # build:web + Playwright screenshots of every block and page template
