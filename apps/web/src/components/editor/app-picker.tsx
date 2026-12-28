@@ -6,30 +6,51 @@ import { siAstro, siNextdotjs, siReactrouter, siTanstack, siVite, type SimpleIco
 import { storedValue } from "~/lib/stored-value";
 
 /**
- * A framework `tenso create --app` takes, by the name people type: the
- * single-page app is "vite" here and "spa" in wireframe.json. "astro-native" is
- * Astro with `--ui astro`.
+ * A project `tenso create` can start: an app, and the component library when
+ * the app takes more than one. Names the app alone when the library is its own
+ * (`astro`), and adds the library otherwise (`astro-react`, later `astro-vue`).
  */
-export type CreateApp = "next" | "react-router" | "tanstack" | "vite" | "astro" | "astro-native";
+export type CreateApp = "next" | "react-router" | "tanstack" | "vite" | "astro" | "astro-react";
 
 interface AppOption {
   value: CreateApp;
+  /** Options of `tenso create`. The single-page app is "vite" here and "spa" in wireframe.json. */
+  flags: string;
   title: string;
   detail: string;
   icon: SimpleIcon;
 }
 
 export const APP_OPTIONS: AppOption[] = [
-  { value: "next", title: "Next.js", detail: "App Router", icon: siNextdotjs },
-  { value: "react-router", title: "React Router", detail: "Framework mode", icon: siReactrouter },
-  { value: "tanstack", title: "TanStack Start", detail: "Typed routes, SSR", icon: siTanstack },
-  { value: "vite", title: "Vite", detail: "SPA, no router", icon: siVite },
-  { value: "astro", title: "Astro", detail: "With React", icon: siAstro },
-  { value: "astro-native", title: "Astro", detail: "Native, experimental", icon: siAstro },
+  { value: "next", flags: "--app next", title: "Next.js", detail: "App Router", icon: siNextdotjs },
+  {
+    value: "react-router",
+    flags: "--app react-router",
+    title: "React Router",
+    detail: "Framework mode",
+    icon: siReactrouter,
+  },
+  {
+    value: "tanstack",
+    flags: "--app tanstack",
+    title: "TanStack Start",
+    detail: "Typed routes, SSR",
+    icon: siTanstack,
+  },
+  { value: "vite", flags: "--app vite", title: "Vite", detail: "SPA, no router", icon: siVite },
+  { value: "astro", flags: "--app astro --ui astro", title: "Astro", detail: "Native, experimental", icon: siAstro },
+  {
+    value: "astro-react",
+    flags: "--app astro --ui react",
+    title: "Astro + React",
+    detail: "React islands",
+    icon: siAstro,
+  },
 ];
 
 const storedApp = storedValue<CreateApp>({
-  key: "tenso-ui:builder-app",
+  // Not "tenso-ui:builder-app", where "astro" meant Astro with React.
+  key: "tenso-ui:builder-create",
   parse: (raw) => APP_OPTIONS.find((option) => option.value === raw)?.value ?? "next",
   serialize: (value) => value,
   serverValue: "next",
@@ -38,6 +59,11 @@ const storedApp = storedValue<CreateApp>({
 /** The framework picked for `tenso create`, remembered between visits and tabs. */
 export function useCreateApp(): [CreateApp, (app: CreateApp) => void] {
   return [storedApp.useValue(), storedApp.set];
+}
+
+/** The `tenso create` options of a pick. */
+export function createFlags(app: CreateApp): string {
+  return APP_OPTIONS.find((option) => option.value === app)!.flags;
 }
 
 /** Framework cards for the New project command: a Base UI RadioGroup, moved through with the arrow keys. */

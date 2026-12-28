@@ -17,7 +17,7 @@ import {
 } from "~/lib/project";
 import type { PageTemplate } from "~/lib/templates";
 import { initProject, replaceUrl, useProject } from "~/lib/project-store";
-import { AppPicker, useCreateApp } from "./app-picker";
+import { AppPicker, createFlags, useCreateApp } from "./app-picker";
 import { BlockCatalog } from "./block-catalog";
 import { CanvasToolbar } from "./canvas-toolbar";
 import { CliCommandBox } from "./command-box";
@@ -314,7 +314,7 @@ function Commands({ project }: { project: Project }) {
     );
   }
   const create = [
-    `create --app ${app === "astro-native" ? "astro --ui astro" : app}`,
+    `create ${createFlags(app)}`,
     ...(layout ? [`--layout ${layout}`] : []),
     ...pages.map((page) => `--page ${page.route}=${page.code}`),
     `--theme ${project.theme}`,
