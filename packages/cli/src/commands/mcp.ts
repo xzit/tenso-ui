@@ -5,7 +5,7 @@ import { z } from "zod";
 import type { RegistryIndexEntry, TensoConfig } from "@tenso-ui/core";
 import { tryAliasToFsPath, configExists, getConfigPath, loadConfig, loadConfigOrDefault } from "../config.js";
 import { hasProAccess } from "../auth.js";
-import { resolveContentPlaceholders } from "../installer.js";
+import { filesForUi, resolveContentPlaceholders } from "../installer.js";
 import { planAdd, relativeToInstall, runAdd } from "../operations/add.js";
 import { planLayout, planPage, resolvePreset, runLayout, runPage } from "../operations/page.js";
 import { ITEM_TYPES } from "./list.js";
@@ -238,7 +238,7 @@ export function createMcpServer(opts: { cwd: string; version: string }) {
           const item = await fetchRegistryItem(name, config, { pro: pro.has(name) });
           items.push({
             ...item,
-            files: item.files.map((file) => ({
+            files: filesForUi(item, config).map((file) => ({
               target: resolveContentPlaceholders(file.target, config),
               content: resolveContentPlaceholders(file.content, config),
             })),

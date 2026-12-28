@@ -3,7 +3,7 @@ import path from "node:path";
 import { pc } from "../colors.js";
 import type { RegistryItem } from "@tenso-ui/core";
 import { loadConfig } from "../config.js";
-import { resolveContentPlaceholders, resolveTargetPath } from "../installer.js";
+import { filesForUi, resolveContentPlaceholders, resolveTargetPath } from "../installer.js";
 import { diffLines, formatUnifiedDiff } from "../line-diff.js";
 import { hasProAccess } from "../auth.js";
 import {
@@ -33,7 +33,7 @@ export interface DiffResult {
 }
 
 function compareItem(item: RegistryItem, config: Parameters<typeof resolveTargetPath>[1], cwd: string): FileDiff[] {
-  return item.files.map((file) => {
+  return filesForUi(item, config).map((file) => {
     const absolute = resolveTargetPath(file.target, config, cwd);
     const relative = path.relative(cwd, absolute);
     if (!existsSync(absolute)) {

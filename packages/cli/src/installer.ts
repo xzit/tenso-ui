@@ -64,6 +64,11 @@ export async function resolveItemTree(
   return { items: [...resolved.values()], locked };
 }
 
+/** The files of an item for the project's component language, plus the ones every language shares. */
+export function filesForUi(item: RegistryItem, config: TensoConfig) {
+  return item.files.filter((file) => !file.ui || file.ui === config.ui);
+}
+
 /**
  * Keeps the files of an item that match the project's component language
  * (`ui` in wireframe.json), and fails clearly when the item, or this CLI,
@@ -78,7 +83,7 @@ export function forProjectUi(item: RegistryItem, config: TensoConfig): RegistryI
   if (!item.ui.includes(config.ui)) {
     throw new Error(`"${item.name}" has no ${config.ui} version yet (available: ${item.ui.join(", ")}).`);
   }
-  return { ...item, files: item.files.filter((file) => !file.ui || file.ui === config.ui) };
+  return { ...item, files: filesForUi(item, config) };
 }
 
 /** Replaces {{alias}} placeholders in source code with the project's real import aliases. */

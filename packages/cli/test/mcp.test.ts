@@ -134,6 +134,31 @@ describe("mcp tools", () => {
     await client.close();
   });
 
+  test("view_item leaves out files for other component languages", async () => {
+    const dir = await project();
+    writeFileSync(
+      path.join(dir, "box.json"),
+      JSON.stringify({
+        name: "box",
+        type: "registry:ui",
+        ui: ["react", "astro"],
+        files: [
+          { path: "box.tsx", content: "react", target: "{{ui}}/box.tsx", ui: "react" },
+          { path: "box.astro", content: "astro", target: "{{ui}}/box.astro", ui: "astro" },
+        ],
+      }),
+    );
+    writeFileSync(path.join(dir, "index.json"), "[]");
+    saveConfig(dir, { ...loadConfig(dir), registries: { "@tenso-ui": pathToFileURL(dir).href + "/{name}.json" } });
+    const client = await connect(dir);
+    const viewed = await call(client, "view_item", { names: ["box"] });
+    assert.deepEqual(
+      viewed.data.items[0].files.map((file: { content: string }) => file.content),
+      ["react"],
+    );
+    await client.close();
+  });
+
   test("add_items writes files, reports dependencies and keeps existing files", async () => {
     const dir = await project();
     const client = await connect(dir);
