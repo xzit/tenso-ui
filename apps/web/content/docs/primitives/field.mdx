@@ -28,8 +28,6 @@ export default function Page() {
 
 Put one control inside: [Input](/docs/primitives/input), [Textarea](/docs/primitives/textarea), [Select](/docs/primitives/select) or [Number Field](/docs/primitives/number-field). You don't write any `id`: a press on the label focuses the control, and screen readers say the help and the error with it.
 
-In Astro, use it inside a React component, as the blocks do: written straight in an `.astro` page, it can't reach its control.
-
 With `error`, the control and the text turn to the theme's `destructive` color. Leave it out when the value is right. Checks such as `required` and `type="email"` run in the browser first; `error` is for what only your server knows, and [Contact 1](/docs/blocks/contact-1#say-how-it-went) has a whole example.
 
 `end` puts something in the same row, such as a button:
@@ -51,6 +49,25 @@ export default function Page() {
 `hideLabel` leaves the label for screen readers only, for a field whose placeholder already says it, as in the [newsletter](/docs/blocks/newsletter) blocks.
 
 For a checkbox, whose label goes at its side, use [Label](/docs/primitives/label).
+
+### In Astro
+
+The [native](/docs/astro) Field takes an `id`, and the control goes in a function that receives it along with the `aria-*` attributes. `end` is a slot:
+
+```astro title="src/pages/index.astro"
+---
+import { Button } from "@/components/ui/button";
+import Field from "@/components/ui/field.astro";
+import Input from "@/components/ui/input.astro";
+---
+
+<Field id="code" label="Discount code">
+  {(control: object) => <Input {...control} name="code" />}
+  <Button slot="end" variant="outline">Apply</Button>
+</Field>
+```
+
+The React Field only works inside a React component: written straight in an `.astro` page, it can't reach its control.
 
 ## Props
 

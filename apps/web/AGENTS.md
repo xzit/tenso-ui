@@ -86,6 +86,7 @@ Each behavior is explained on one page; every other page says it in one line and
 | Names kept stable between versions                                   | `(guide)/contract.mdx`, which links to Theming for the tokens instead of listing them                                                                     |
 | Installing the agent skill and what its files cover                  | `(guide)/skills.mdx`                                                                                                                                      |
 | MCP setup and tools                                                  | `(guide)/mcp.mdx`: one line per tool, naming the CLI command it matches                                                                                   |
+| Native Astro: imports, slots, differences with React                 | `(guide)/astro.mdx`; what one component does differently, in `### In Astro` on its page                                                                   |
 | Behavior every block shares                                          | `blocks/index.mdx` and the contract                                                                                                                       |
 
 - When a CLI command or option changes, update `cli.mdx` and the topic page that explains its behavior.
@@ -111,7 +112,7 @@ Registered in `src/components/mdx.tsx`:
 
 ### Code examples
 
-- **Code examples match the components.** A `tsx` block with a file title (`title="app/page.tsx"`) is a whole file a reader can paste: imports, a default export, and only props the component has. `test/snippets.test.ts` compiles every one against the registry source, with stubs for `./actions`, `./icons` and `.mdx` imports (add a stub there for a new local import). A fragment, such as one element, goes in a `tsx` block without a title. When a component's props or exports change, update the examples that use it in the same change. The Code tab shows the registry file itself, so it never needs editing.
+- **Code examples match the components.** A `tsx` block with a file title (`title="app/page.tsx"`) is a whole file a reader can paste: imports, a default export, and only props the component has. `test/snippets.test.ts` compiles every one against the registry source, with stubs for `./actions`, `./icons` and `.mdx` imports (add a stub there for a new local import). A fragment, such as one element, goes in a `tsx` block without a title. When a component's props or exports change, update the examples that use it in the same change. An `astro` block titled `src/pages/index.astro` is checked the same way by the tests of `packages/astro`. The React and Astro tabs of the preview show the registry files themselves, so they never need editing.
 
 ### Changelog
 

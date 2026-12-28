@@ -30,7 +30,7 @@ Every navbar shows what you put inside it at its end, on phones too. The choice 
 
 It also installs the theme script. [Put it in the `<head>`](/docs/theming#light-and-dark-mode), or the choice is lost on the next page; projects made with [`tenso create`](/docs/cli#create) already have it there.
 
-### In Astro
+### In Astro with React
 
 Give the toggle its own `client:load`, even inside a navbar that has one. Without it the button shows but does nothing:
 
@@ -39,6 +39,8 @@ Give the toggle its own `client:load`, even inside a navbar that has one. Withou
   <ThemeToggle client:load />
 </Navbar1>
 ```
+
+The [native Astro](/docs/astro) toggle needs no directive.
 
 ## Props
 

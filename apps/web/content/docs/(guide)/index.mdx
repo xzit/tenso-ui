@@ -6,7 +6,7 @@ seoTitle: "Copy-paste Tailwind CSS blocks and primitives"
 seoDescription: "tenso/ui is a free set of website blocks and primitives built with Tailwind CSS. A CLI copies the source into your project, so the code is yours."
 ---
 
-tenso/ui is a set of components for building websites: React today, native Astro next. You don't install it as a library. The `tenso` CLI copies the source of each component into your project, so the code is yours to change.
+tenso/ui is a set of components for building websites: for React and, as an experiment, [native Astro](/docs/astro). You don't install it as a library. The `tenso` CLI copies the source of each component into your project, so the code is yours to change.
 
 It ships two kinds of items:
 
@@ -19,7 +19,7 @@ Every component starts as a neutral wireframe. Colors, radius and fonts come fro
 
 ## Almost no dependencies
 
-Components need only React, Tailwind CSS v4 and [`cn`](https://www.npmjs.com/package/cn), which joins class names and resolves Tailwind conflicts, so a `className` you pass wins over the default. `tenso add` installs it. Interactive pieces use the platform:
+Components need only React or Astro, Tailwind CSS v4 and [`cn`](https://www.npmjs.com/package/cn), which joins class names and resolves Tailwind conflicts, so a `className` you pass wins over the default. `tenso add` installs it. Interactive pieces use the platform:
 
 - Accordion is built on `<details>` and `<summary>`.
 - Dialog and the mobile menu are built on `<dialog>` and `showModal()`.

@@ -217,4 +217,5 @@ import "../styles/global.css";
 </Tabs>
 
 - **Content Security Policy:** when yours blocks inline scripts, pass its `nonce` to `<ThemeScript />`.
-- **Astro:** leave the `client:` directive out of `<ThemeScript />`, but [give one to the toggle](/docs/primitives/theme-toggle#in-astro). With `<ClientRouter />`, run the script again on the `astro:after-swap` event.
+- **Astro with React:** leave the `client:` directive out of `<ThemeScript />`, but [give one to the toggle](/docs/primitives/theme-toggle#in-astro-with-react). With `<ClientRouter />`, run the script again on the `astro:after-swap` event.
+- **Native Astro:** import it with `import ThemeScript from "@/lib/theme-script.astro"`. It works with `<ClientRouter />` as it is.

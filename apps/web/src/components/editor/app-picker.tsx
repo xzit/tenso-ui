@@ -7,9 +7,10 @@ import { storedValue } from "~/lib/stored-value";
 
 /**
  * A framework `tenso create --app` takes, by the name people type: the
- * single-page app is "vite" here and "spa" in wireframe.json.
+ * single-page app is "vite" here and "spa" in wireframe.json. "astro-native" is
+ * Astro with `--ui astro`.
  */
-export type CreateApp = "next" | "react-router" | "tanstack" | "vite" | "astro";
+export type CreateApp = "next" | "react-router" | "tanstack" | "vite" | "astro" | "astro-native";
 
 interface AppOption {
   value: CreateApp;
@@ -24,6 +25,7 @@ export const APP_OPTIONS: AppOption[] = [
   { value: "tanstack", title: "TanStack Start", detail: "Typed routes, SSR", icon: siTanstack },
   { value: "vite", title: "Vite", detail: "SPA, no router", icon: siVite },
   { value: "astro", title: "Astro", detail: "With React", icon: siAstro },
+  { value: "astro-native", title: "Astro", detail: "Native, experimental", icon: siAstro },
 ];
 
 const storedApp = storedValue<CreateApp>({

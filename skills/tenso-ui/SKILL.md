@@ -1,8 +1,8 @@
 ---
 name: tenso-ui
-description: Builds and themes websites with tenso/ui, a CLI that copies wireframe primitives and website blocks (navbar, hero, pricing, footer…) into React projects as code the user owns. Use when the user mentions tenso/ui, tenso-ui or the tenso CLI, when the project has a wireframe.json, or when they ask for a landing page, a page from a preset code, or a theme from ui.tenso.co.
+description: Builds and themes websites with tenso/ui, a CLI that copies wireframe primitives and website blocks (navbar, hero, pricing, footer…) into React and Astro projects as code the user owns. Use when the user mentions tenso/ui, tenso-ui or the tenso CLI, when the project has a wireframe.json, or when they ask for a landing page, a page from a preset code, or a theme from ui.tenso.co.
 license: MIT
-compatibility: Needs Node 20+, a React project (Next.js, React Router, TanStack Start, Vite or Astro with React) and network access to npm and ui.tenso.co.
+compatibility: Needs Node 20+, a React project (Next.js, React Router, TanStack Start, Vite or Astro) or an Astro project without React and network access to npm and ui.tenso.co.
 allowed-tools: Bash(npx tenso-ui *), Bash(pnpm dlx tenso-ui *), Bash(pnpm exec tenso *), Bash(yarn tenso *), Bash(bunx tenso-ui *), Bash(bun run tenso *)
 ---
 
@@ -31,6 +31,7 @@ Each file has Incorrect/Correct pairs. Read the one that matches the task.
 
 - [rules/blocks.md](rules/blocks.md): choosing blocks, content as props, layout, icons, `className`, changing installed items.
 - [rules/styling.md](rules/styling.md): color roles, states, headings, controls, section edges, writing a section by hand.
+- [rules/astro.md](rules/astro.md): projects whose `ui` is `astro`. Read it before writing any `.astro` page there.
 - [rules/theming.md](rules/theming.md): styles, picks, brand colors, previewing and applying themes.
 
 ## What to use
@@ -73,7 +74,7 @@ Copy this checklist and work through it:
 - [ ] 6. Verified: typecheck, build, 375px and 1280px
 ```
 
-1. **Set up.** Call `get_project_config`. If `wireframe.json` is missing, run `npx tenso-ui init --yes` in the project. For a new project, `npx tenso-ui create <folder> --app <next|react-router|tanstack|vite|astro> --yes` runs the official starter and sets everything up; it needs an empty folder.
+1. **Set up.** Call `get_project_config`. If `wireframe.json` is missing, run `npx tenso-ui init --yes` in the project. For a new project, `npx tenso-ui create <folder> --app <next|react-router|tanstack|vite|astro> --yes` runs the official starter and sets everything up; it needs an empty folder. For Astro with no React, add `--ui astro`.
 2. **Theme.** Follow [rules/theming.md](rules/theming.md).
 3. **Layout.** With a layout code from the builder, write it once with `add_layout` (`add layout <code>`). If the site already has its own shared header and footer, keep that layout and put the blocks there.
 4. **Blocks.** Find them with `search_items` or the table above, then add them with `add_items` (`add <names...> --yes`). Items returned under `locked` need a Pro license: tell the user, and don't rebuild them by hand.
@@ -98,5 +99,6 @@ User: "Landing page for my physiotherapy clinic, calm and rounded, brand color #
 - CLI: https://ui.tenso.co/docs/cli
 - MCP setup: https://ui.tenso.co/docs/mcp
 - Pages and layouts: https://ui.tenso.co/docs/pages
+- Native Astro: https://ui.tenso.co/docs/astro
 - Theming and roles: https://ui.tenso.co/docs/theming
 - Component contract: https://ui.tenso.co/docs/contract

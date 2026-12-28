@@ -93,7 +93,7 @@ const features = [
   {
     icon: BoxesIcon,
     title: "Your framework",
-    text: "Next.js, React Router, TanStack Start, Vite or Astro, with native Astro next.",
+    text: "Next.js, React Router, TanStack Start, Vite or Astro, with React or native Astro components.",
     className: "lg:col-span-4",
   },
 ];
@@ -111,7 +111,7 @@ const faqs = [
   {
     question: "Which frameworks does it support?",
     answer:
-      "Next.js, React Router, TanStack Start, Vite and Astro, with React components today and native Astro components next.",
+      "Next.js, React Router, TanStack Start, Vite and Astro, with React components, or native Astro components in Astro (experimental).",
   },
   {
     question: "Do I need an account for the builder?",
@@ -152,7 +152,7 @@ const homeJsonLd = [
  * change it with each one; null hides it.
  */
 const announcement: { text: string; href: string } | null = {
-  text: "0.2.0: dark mode, carts and product variants",
+  text: "0.3.0: native Astro components",
   href: "/docs/changelog",
 };
 

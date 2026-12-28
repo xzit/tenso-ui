@@ -1,0 +1,19 @@
+---
+version: 0.3.0
+title: native Astro components
+date: 2026-12-28
+---
+
+### Native Astro (experimental)
+
+- All 66 blocks and 28 primitives also come as `.astro` components, with the same look and the same content as in React. The project needs no React, and most pages send almost no JavaScript. See [Astro](/docs/astro).
+- [`create`](/docs/cli#create) starts a native Astro project with `--app astro --ui astro`, and [`init`](/docs/cli#init) sets up one you have. Page and layout codes from [/builder](/builder) work in both.
+- Every component page shows its source for React and for Astro, and its props table says which props are slots.
+
+### Blocks
+
+- The images of [Blog list](/docs/blocks/blog-list), [Grid 1](/docs/blocks/grid-1), [Grid 3](/docs/blocks/grid-3) and [Features 2](/docs/blocks/features-2) also take `{ src, alt }`, as the store blocks do.
+
+### AI agents
+
+- The [MCP server](/docs/mcp) and the [skill](/docs/skills) know when a project uses native Astro, and write its pages with slots and `.astro` imports.

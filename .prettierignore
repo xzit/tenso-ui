@@ -11,3 +11,4 @@ pnpm-lock.yaml
 
 # Prettier's MDX support stops at MDX 1 and can break the docs' JSX
 *.mdx
+packages/astro/test/site/pages/docs-example-*.astro

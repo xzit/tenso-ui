@@ -1,6 +1,6 @@
 # AGENTS.md: packages/astro
 
-Native Astro version of every registry item. `packages/registry/scripts/astro.ts` adds these files to the items of the registry with `ui: "astro"`; an item without an Astro version fails the build. Experimental: the CLI doesn't install them yet.
+Native Astro version of every registry item. `packages/registry/scripts/astro.ts` adds these files to the items of the registry with `ui: "astro"`; an item without an Astro version fails the build. Experimental. The CLI installs them when `ui` is `astro` in wireframe.json.
 
 ## Commands
 
@@ -21,4 +21,5 @@ It has a TypeScript of its own (6), because `astro check` doesn't run on 7 yet. 
 - **Ids are written by hand**, with the name of the block first (`contact-1-email`): Astro has no `useId`, and a random one would change the HTML on every build.
 - **Scripts listen on `document`** and find their parts by `data-slot`. They run once, work for any number of components and keep working after `<ClientRouter />` changes the page. No framework, no custom elements.
 - **Attributes given twice:** the browser keeps the first one, unlike a React spread, so read an attribute from `Astro.props` when others may set it (`data-slot` in `item-group.astro`).
+- **Docs.** The guide is `apps/web/content/docs/(guide)/astro.mdx`; what only one component does differently goes in the `### In Astro` section of its page. Examples titled `src/pages/index.astro` are checked and built with the test site. The props tables read the slots from the source here.
 - **Dependencies:** an Astro file can only import items its React version uses too, since both share `registryDependencies`.

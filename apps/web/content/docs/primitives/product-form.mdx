@@ -80,6 +80,41 @@ When a plan costs something else in each variant, give the variants `plans` of t
 
 `useProductVariant()` gives the picked variant to parts of your own, such as a gallery.
 
+### In Astro
+
+In [native Astro](/docs/astro), `getProduct` prepares the options, variants and plans, and every part takes the result as `product`:
+
+```astro title="src/pages/index.astro"
+---
+import {
+  getProduct,
+  ProductForm,
+  ProductOptions,
+  ProductPrice,
+  ProductProvider,
+  ProductSubmit,
+} from "@/components/ui/product-form";
+
+const product = getProduct({
+  options: [{ label: "Size", name: "size", values: ["S", "M"] }],
+  variants: [
+    { id: "small", options: { size: "S" }, price: "$48.00" },
+    { id: "medium", options: { size: "M" }, price: "$52.00" },
+  ],
+});
+---
+
+<ProductProvider product={product}>
+  <ProductPrice product={product} />
+  <ProductForm product={product} productId="linen-shirt" action="/api/cart">
+    <ProductOptions product={product} />
+    <ProductSubmit product={product}>Add to cart</ProductSubmit>
+  </ProductForm>
+</ProductProvider>
+```
+
+For parts of your own, listen for the `product-change` event on the document: its `detail` has the picked `variant` and `plan`.
+
 ## Props
 
 `ProductProvider` takes these:

@@ -9,6 +9,7 @@
     "cli",
     "theming",
     "pages",
+    "astro",
     "mcp",
     "skills",
     "wireframe-json",

@@ -314,7 +314,7 @@ function Commands({ project }: { project: Project }) {
     );
   }
   const create = [
-    `create --app ${app}`,
+    `create --app ${app === "astro-native" ? "astro --ui astro" : app}`,
     ...(layout ? [`--layout ${layout}`] : []),
     ...pages.map((page) => `--page ${page.route}=${page.code}`),
     `--theme ${project.theme}`,

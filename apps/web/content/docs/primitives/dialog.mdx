@@ -45,6 +45,29 @@ const [open, setOpen] = React.useState(false);
 <Dialog open={open} onOpenChange={setOpen}>
 ```
 
+In [native Astro](/docs/astro), call `openDialog` and `closeDialog` with the `<dialog>` from a script:
+
+```astro title="src/pages/index.astro"
+---
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+---
+
+<Dialog>
+  <DialogContent id="cart" side="right">
+    <DialogTitle>Cart</DialogTitle>
+  </DialogContent>
+</Dialog>
+<button id="open-cart" type="button">Open cart</button>
+
+<script>
+  import { openDialog } from "@/components/ui/dialog/dialog";
+
+  document.querySelector("#open-cart")!.addEventListener("click", () => {
+    openDialog(document.querySelector<HTMLDialogElement>("#cart")!);
+  });
+</script>
+```
+
 ## Props
 
 `Dialog` takes these:

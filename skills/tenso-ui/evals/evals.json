@@ -83,7 +83,7 @@
     },
     {
       "id": 7,
-      "prompt": "Add a light and dark mode button to the navbar of this Astro site.",
+      "prompt": "Add a light and dark mode button to the navbar of this Astro site, which uses the React components.",
       "expected_output": "theme-toggle added inside the navbar with its own client:load, and ThemeScript in every head of the site.",
       "files": [],
       "expectations": [
@@ -91,6 +91,18 @@
         "Gives ThemeToggle its own client:load, even though the navbar already has one",
         "Puts ThemeScript in the head of the layout, without a client: directive",
         "Passes the toggle as a child of the navbar, without editing its source"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Add our logo and a features section with lucide icons to the home page of this Astro site. Its wireframe.json has \"ui\": \"astro\".",
+      "expected_output": "A page that imports the .astro blocks, with the logo in a slot and the icons passed as components, and no React.",
+      "files": [],
+      "expectations": [
+        "Imports each block as a default import from its .astro file",
+        "Passes the logo with slot=\"logo\" inside the navbar, without editing its source",
+        "Passes icons in the features list as components (icon: Leaf), not as elements",
+        "Adds no client: directive and doesn't install React"
       ]
     }
   ]

@@ -1,0 +1,116 @@
+---
+title: Astro
+description: Use tenso/ui as native .astro components, with no React in the project.
+icon: Rocket
+seoTitle: "Native Astro components and blocks"
+seoDescription: "Every tenso/ui block and primitive as a native .astro component built with Tailwind CSS: no React, slots for your logo and images, and almost no JavaScript."
+---
+
+Every block and primitive also comes as a native `.astro` component. Blocks look the same as in React and take the same content, but the project needs no React and most pages send almost no JavaScript.
+
+<Callout title="Experimental">
+  Native Astro is new, so details may still change. React components in Astro keep working as before.
+</Callout>
+
+## Start
+
+For a new project:
+
+<CliCommand args="create my-site --app astro --ui astro" />
+
+In a project you have, `init` picks native components when there is no React in it. If there is, ask for them:
+
+<CliCommand args="init --ui astro" />
+
+[`add`](/docs/cli#add), [`add layout`](/docs/cli#add-layout) and [`add page`](/docs/cli#add-page) then write `.astro` files. The choice is saved as [`ui`](/docs/wireframe-json#ui-and-app), one for the whole project.
+
+## Use a block
+
+```astro title="src/pages/index.astro"
+---
+import Features1 from "@/components/blocks/features-1.astro";
+import Hero1 from "@/components/blocks/hero-1.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Home">
+  <Hero1
+    title="Your product, explained in one line"
+    primaryCta={{ label: "Get started", href: "/signup" }}
+  />
+  <Features1 class="bg-surface" />
+</SiteLayout>
+```
+
+The examples on each component's page are in React. These are the differences:
+
+| In React | In Astro |
+| --- | --- |
+| `import { Hero1 } from "…/hero-1"` | `import Hero1 from "…/hero-1.astro"` |
+| `import { Card, CardTitle } from "…/card"` | The same, for primitives with several parts |
+| `className`, also in `buttonClass()` | `class` |
+| `defaultValue`, `defaultChecked` | `value`, `checked` |
+| `logo={<Logo />}` | [A slot](#logos-images-and-icons) |
+| `icon: <Rocket />` in a list | [A component](#icons-in-a-list) |
+| `onClick`, `open`, `onValueChange` | A `<script>` of your own |
+
+## Logos, images and icons
+
+A prop that takes an element in React is a slot with the same name. Leave it out to keep the placeholder:
+
+```astro title="src/pages/index.astro"
+---
+import Hero1 from "@/components/blocks/hero-1.astro";
+import Navbar1 from "@/components/blocks/navbar-1.astro";
+import ThemeToggle from "@/components/ui/theme-toggle.astro";
+---
+
+<Navbar1>
+  <img slot="logo" src="/logo.svg" alt="Acme" class="h-6" />
+  <ThemeToggle />
+</Navbar1>
+<Hero1 title="Made by hand">
+  <img slot="media" src="/workshop.jpg" alt="Our workshop" class="rounded-lg" />
+</Hero1>
+```
+
+The props table of each component says which ones are slots.
+
+### Icons in a list
+
+Inside a list, pass the component itself, without `<` and `>`. This example uses [`@lucide/astro`](https://lucide.dev/guide/packages/lucide-astro):
+
+```astro title="src/pages/index.astro"
+---
+import { Leaf, Truck } from "@lucide/astro";
+import Features1 from "@/components/blocks/features-1.astro";
+---
+
+<Features1
+  features={[
+    { icon: Leaf, title: "Organic", description: "Grown without pesticides." },
+    { icon: Truck, title: "Fresh", description: "At your door the day after." },
+  ]}
+/>
+```
+
+Long text works the same way: an answer in a [FAQ](/docs/blocks/faq) or a section of a [long-form](/docs/blocks/long-form) page is a string, or a component such as an imported `.mdx` file. Images in a list take `{ src, alt }` or an image you import.
+
+## Forms
+
+`action` takes a URL or an [Astro action](https://docs.astro.build/en/guides/actions/), and gets a POST request:
+
+```astro title="src/pages/index.astro"
+---
+import Contact1 from "@/components/blocks/contact-1.astro";
+---
+
+<Contact1 action="/api/contact" />
+```
+
+`errors` and `values` work as in [React](/docs/blocks/contact-1#say-how-it-went), with what your server sends back. In your own forms, [Field](/docs/primitives/field#in-astro) needs an `id`.
+
+## Limits
+
+- **Hiding an icon:** `null` doesn't hide the default icon of a block, such as `featureIcon`. An empty slot (`<Fragment slot="featureIcon" />`) does, though some blocks keep its space.
+- **The same block twice in a page:** blocks with a form, tabs, questions or a monthly and yearly switch use fixed ids, so two of the same share them. Use two different blocks, or change the ids in your copy.

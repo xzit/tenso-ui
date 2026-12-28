@@ -6,11 +6,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "astro check && tsc -p test",
-    "test": "astro build --silent && tsx --tsconfig test/tsconfig.json --test test/*.test.tsx"
+    "docs-examples": "tsx test/write-docs-examples.ts",
+    "typecheck": "pnpm docs-examples && astro check && tsc -p test",
+    "test": "pnpm docs-examples && astro build --silent && tsx --tsconfig test/tsconfig.json --test test/*.test.tsx"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@lucide/astro": "^1.96.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
