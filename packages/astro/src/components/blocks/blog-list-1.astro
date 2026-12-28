@@ -1,7 +1,6 @@
 ---
 import Badge from "@/components/ui/badge.astro";
 import { ButtonLink } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Container from "@/components/ui/container.astro";
 import Heading from "@/components/ui/heading.astro";
 import { cn } from "@/lib/utils";
@@ -11,8 +10,8 @@ export interface BlogPostSummary {
   /** Title of the post. */
   title: string;
   /** Short summary under the title. */
-  excerpt: string;
-  /** URL of the post. The whole card links to it. */
+  excerpt?: string;
+  /** URL of the post. The whole item links to it. */
   href: string;
   /** Shown as a badge above the title. */
   category?: string;
@@ -20,7 +19,7 @@ export interface BlogPostSummary {
   date?: string;
   /** Reading time, as text, such as `"5 min read"`. */
   readingTime?: string;
-  /** Cover image at the top of the card: `{ src, alt }`, or a component of your own. Shows a placeholder when left out. */
+  /** Cover image above the text: `{ src, alt }`, or a component of your own. Shows a placeholder when left out. */
   image?: MediaSource;
 }
 
@@ -36,14 +35,14 @@ const samplePosts: BlogPostSummary[] = Array.from({ length: 3 }, (_, i) => ({
 interface Props {
   /** Small label above the heading. Shows sample text when left out. */
   eyebrow?: string;
-  /** Heading of the section. Shows sample text when left out. */
+  /** Heading of the section. An empty string hides the whole heading area, for a page that already has a title. Shows sample text when left out. */
   title?: string;
   /** Text under the heading. Shows sample text when left out. */
   description?: string;
-  /** Posts shown as cards. Each post is described below. Shows sample posts when left out. */
+  /** Posts in the grid. Each post is described below. Shows sample posts when left out. */
   posts?: BlogPostSummary[];
-  /** Link to the full blog, shown under the cards. Shows a sample link when left out. */
-  viewAll?: { label: string; href: string };
+  /** Link to the full blog, next to the heading. `false` hides it. Shows a sample link when left out. */
+  viewAll?: { label: string; href: string } | false;
   /** Classes added to the section. */
   class?: string;
 }
@@ -58,57 +57,49 @@ const {
 } = Astro.props;
 ---
 
-<section
-  id="blog"
-  data-slot="blog-list"
-
-  class={cn("w-full bg-background py-16 md:py-24", className)}
->
-  <Container>
-    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-      <div class="flex max-w-2xl flex-col gap-4">
-        {eyebrow && <p class="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
-        <Heading>{title}</Heading>
-        {description && <p class="text-muted-foreground">{description}</p>}
+<section id="blog" data-slot="blog-list" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container class="flex flex-col gap-12">
+    {title && (
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="flex max-w-2xl flex-col gap-4">
+          {eyebrow && <p class="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+          <Heading>{title}</Heading>
+          {description && <p class="text-muted-foreground">{description}</p>}
+        </div>
+        {viewAll && (
+          <ButtonLink href={viewAll.href} variant="outline" class="hidden md:inline-flex">
+            {viewAll.label}
+          </ButtonLink>
+        )}
       </div>
-      {viewAll && (
-        <ButtonLink href={viewAll.href} variant="outline" class="hidden md:inline-flex">
-          {viewAll.label}
-        </ButtonLink>
-      )}
-    </div>
-    <ul class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    )}
+    <ul class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
-        <li class="flex">
-          <Card class="relative w-full gap-5 overflow-hidden p-0">
-            <Media source={post.image} class="rounded-none border-0 border-b" />
-            <CardHeader class="px-6">
-              <div class="flex items-center gap-3 text-xs text-muted-foreground">
+        <li>
+          <article class="group relative flex flex-col gap-4">
+            <Media source={post.image} />
+            {(post.category || post.date || post.readingTime) && (
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                 {post.category && <Badge>{post.category}</Badge>}
+                {post.date && <time>{post.date}</time>}
                 {post.readingTime && <span>{post.readingTime}</span>}
               </div>
-              <CardTitle>
-                <a href={post.href} class="after:absolute after:inset-0">
-                  {post.title}
-                </a>
-              </CardTitle>
-            </CardHeader>
-            <CardContent class="px-6">
-              <CardDescription>{post.excerpt}</CardDescription>
-            </CardContent>
-            {post.date && (
-              <CardFooter class="px-6 pb-6 text-xs text-muted-foreground">
-                <time>{post.date}</time>
-              </CardFooter>
             )}
-          </Card>
+            <Heading as={title ? "h3" : "h2"} class="text-xl">
+              <a href={post.href} class="after:absolute after:inset-0 group-hover:underline">
+                {post.title}
+              </a>
+            </Heading>
+            {post.excerpt && <p class="text-sm text-muted-foreground">{post.excerpt}</p>}
+          </article>
         </li>
       ))}
     </ul>
-    {viewAll && (
-      <ButtonLink href={viewAll.href} variant="outline" class="mt-10 md:hidden">
+    {title && viewAll && (
+      <ButtonLink href={viewAll.href} variant="outline" class="self-start md:hidden">
         {viewAll.label}
       </ButtonLink>
     )}
+    <slot />
   </Container>
 </section>

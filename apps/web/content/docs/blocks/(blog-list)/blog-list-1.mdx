@@ -1,9 +1,9 @@
 ---
 title: Blog list 1
-description: "Grid of blog post cards with image, category, title, excerpt and date."
+description: "Grid of blog posts with image, category, date, title and excerpt."
 full: true
-seoTitle: "Blog list 1: blog post card grid for Tailwind CSS"
-seoDescription: "Grid of blog post cards with image, category, title, excerpt and date. Built with Tailwind CSS. Add it to your project with one command."
+seoTitle: "Blog list 1: blog post grid for Tailwind CSS"
+seoDescription: "Grid of blog posts with image, category, date, title and excerpt. Built with Tailwind CSS. Add it to your project with one command."
 ---
 
 <ComponentPreview name="blog-list-1" height={800} />
@@ -31,6 +31,27 @@ export default function Page() {
     />
   );
 }
+```
+
+### As a blog page
+
+`title=""` hides the heading, for a page that already has one, and `children` go under the grid:
+
+```tsx
+<BlogList1 title="" posts={posts}>
+  <Pagination>
+    <PaginationList>
+      <PaginationItem>
+        <PaginationLink href="/blog" active>
+          1
+        </PaginationLink>
+      </PaginationItem>
+      <PaginationItem>
+        <PaginationNext href="/blog/2" />
+      </PaginationItem>
+    </PaginationList>
+  </Pagination>
+</BlogList1>
 ```
 
 ## Props
