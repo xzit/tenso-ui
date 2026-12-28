@@ -14,7 +14,7 @@ seoDescription: "Centered page heading on a muted band, with a tagline and descr
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Header1 } from "@/components/blocks/header-1";
 
 export default function Page() {
@@ -26,6 +26,14 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Header1 from "@/components/blocks/header-1.astro";
+---
+
+<Header1 eyebrow="Company" title="About us" description="Who we are and what we make." />
 ```
 
 For the top of inner pages such as About, Blog or Shop, right under the navbar. It sits on a muted band (`bg-surface`); pass `className="bg-background"` for the page color.

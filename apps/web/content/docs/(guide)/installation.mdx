@@ -14,7 +14,7 @@ It asks for Next.js, React Router, TanStack Start, Vite or Astro (or pass `--app
 
 ## Existing project
 
-You need React 19, or [Astro without React](/docs/astro), Tailwind CSS v4 and an import alias such as `@/*` pointing to your source folder, in the `paths` of `tsconfig.json` (`tsconfig.app.json` in Vite, which also needs the alias in `vite.config.ts`). Without it, `add` stops before writing anything.
+You need [React](/docs/react) 19 or [Astro](/docs/astro), Tailwind CSS v4 and an import alias such as `@/*` pointing to your source folder, in the `paths` of `tsconfig.json` (`tsconfig.app.json` in Vite, which also needs the alias in `vite.config.ts`). Without it, `add` stops before writing anything.
 
 If you started from a framework's template, delete its example styles first. They sit outside a layer, or redefine Tailwind's theme, so their colors and fonts win over the theme. `init` names the ones in your global CSS.
 
@@ -50,7 +50,7 @@ The CLI adds what each item needs: `hero-1` also brings `button`, `badge`, `cont
 
 ### Use them
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Hero1 } from "@/components/blocks/hero-1";
 import { Navbar1 } from "@/components/blocks/navbar-1";
 
@@ -64,7 +64,17 @@ export default function Page() {
 }
 ```
 
-Every block shows sample content when you pass no props, so you can lay out a page before the copy is ready. For native Astro, see [Use a block](/docs/astro#use-a-block).
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Hero1 from "@/components/blocks/hero-1.astro";
+import Navbar1 from "@/components/blocks/navbar-1.astro";
+---
+
+<Navbar1 />
+<Hero1 title="Your product, explained in one line" />
+```
+
+Every block shows sample content when you pass no props, so you can lay out a page before the copy is ready. What changes in each framework is in [React](/docs/react) and [Astro](/docs/astro).
 
 </Step>
 </Steps>

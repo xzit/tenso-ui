@@ -14,7 +14,7 @@ seoDescription: "Contact form with name, email and message. Built with Tailwind 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Contact1 } from "@/components/blocks/contact-1";
 
 export default function Page() {
@@ -22,11 +22,19 @@ export default function Page() {
 }
 ```
 
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Contact1 from "@/components/blocks/contact-1.astro";
+---
+
+<Contact1 action="/api/contact" />
+```
+
 ### Say how it went
 
 The browser checks the fields first. For what only your server knows, `errors` shows a message under each field, and `values` gives back what the reader wrote. What you put inside the block goes over the button, such as an [Alert](/docs/primitives/alert) that says the message was sent:
 
-```tsx title="components/contact.tsx"
+```tsx title="components/contact.tsx" tab="React" tab-group="ui"
 "use client";
 
 import { useActionState } from "react";
@@ -53,7 +61,7 @@ export default function Contact() {
 }
 ```
 
-```ts title="components/actions.ts"
+```ts title="components/actions.ts" tab="React"
 "use server";
 
 import type { ContactErrors, ContactValues } from "@/components/blocks/contact-1";
@@ -81,6 +89,52 @@ export async function submitMessage(_: State, form: FormData): Promise<State> {
     return { failed: true, values };
   }
 }
+```
+
+```astro title="src/pages/contact.astro" tab="Astro"
+---
+import Contact1, { type ContactErrors, type ContactValues } from "@/components/blocks/contact-1.astro";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+
+export const prerender = false;
+
+let errors: ContactErrors = {};
+let values: ContactValues = {};
+let status: "sent" | "failed" | undefined;
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  values = {
+    name: String(form.get("name")),
+    email: String(form.get("email")),
+    message: String(form.get("message")),
+  };
+  if (values.message!.length < 20) {
+    errors = { message: "Tell us a bit more: at least 20 characters." };
+  } else {
+    try {
+      // Send the message here.
+      status = "sent";
+      values = {};
+    } catch {
+      status = "failed";
+    }
+  }
+}
+---
+
+<Contact1 action="/contact" errors={errors} values={values}>
+  {status === "sent" && (
+    <Alert role="status">
+      <AlertDescription>Thanks! We'll write back soon.</AlertDescription>
+    </Alert>
+  )}
+  {status === "failed" && (
+    <Alert variant="destructive">
+      <AlertDescription>We couldn't send your message. Try again in a moment.</AlertDescription>
+    </Alert>
+  )}
+</Contact1>
 ```
 
 ## Props

@@ -14,7 +14,7 @@ seoDescription: "Footer with logo, tagline, three link columns and a legal row. 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Footer1 } from "@/components/blocks/footer-1";
 
 export default function Page() {
@@ -28,6 +28,20 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Footer1 from "@/components/blocks/footer-1.astro";
+---
+
+<Footer1
+  tagline="Websites for local businesses."
+  columns={[
+    { title: "Product", links: [{ label: "Pricing", href: "/pricing" }] },
+    { title: "Company", links: [{ label: "About", href: "/about" }] },
+  ]}
+/>
 ```
 
 ## Props

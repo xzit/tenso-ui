@@ -13,7 +13,7 @@ seoDescription: "Button and ButtonLink with primary, secondary, outline, ghost a
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Button, ButtonLink } from "@/components/ui/button";
 
 export default function Page() {
@@ -25,6 +25,20 @@ export default function Page() {
     </>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { Button, ButtonLink } from "@/components/ui/button";
+---
+
+<Button>Save</Button>
+<Button variant="outline" size="sm">
+  Cancel
+</Button>
+<ButtonLink href="/pricing" variant="secondary">
+  See pricing
+</ButtonLink>
 ```
 
 `buttonClass({ variant, size, className })` returns the same classes, for elements that are not buttons or links, such as a dialog trigger.

@@ -13,7 +13,7 @@ seoDescription: "A row with an image, text and actions, for carts, orders, peopl
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Button } from "@/components/ui/button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 
@@ -35,6 +35,28 @@ export default function Page() {
     </ItemGroup>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { Button } from "@/components/ui/button";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
+---
+
+<ItemGroup>
+  <Item as="li">
+    <ItemMedia>
+      <img src="/shirt-front.jpg" alt="" />
+    </ItemMedia>
+    <ItemContent>
+      <ItemTitle>Linen shirt</ItemTitle>
+      <ItemDescription>Sand / M</ItemDescription>
+    </ItemContent>
+    <ItemActions>
+      <Button variant="outline">View</Button>
+    </ItemActions>
+  </Item>
+</ItemGroup>
 ```
 
 `ItemGroup` is a list with lines between its items. For one on its own, leave `as` out and give it a box with `variant="outline"` or `variant="muted"`. The [cart](/docs/blocks/cart) and [order](/docs/blocks/order) blocks are built with it.

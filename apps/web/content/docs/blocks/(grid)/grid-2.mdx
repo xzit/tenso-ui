@@ -14,7 +14,7 @@ seoDescription: "Heading on one side and compact rows with an avatar, a name and
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Grid2 } from "@/components/blocks/grid-2";
 
 export default function Page() {
@@ -28,6 +28,20 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Grid2 from "@/components/blocks/grid-2.astro";
+---
+
+<Grid2
+  title="Our instructors"
+  entries={[
+    { title: "Ana López", subtitle: "Pottery", image: "/team/ana.jpg" },
+    { title: "Luis García", subtitle: "Painting", initials: "LG" },
+  ]}
+/>
 ```
 
 ## Props

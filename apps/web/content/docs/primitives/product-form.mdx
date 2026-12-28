@@ -13,7 +13,7 @@ seoDescription: "Options, price and add to cart button of a product, with price 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ProductForm, ProductOptions, ProductPrice, ProductProvider, ProductSubmit } from "@/components/ui/product-form";
 import { addToCart } from "./actions";
 
@@ -40,6 +40,39 @@ export default function Page() {
 }
 ```
 
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import {
+  getProduct,
+  ProductForm,
+  ProductOptions,
+  ProductPrice,
+  ProductProvider,
+  ProductSubmit,
+} from "@/components/ui/product-form";
+
+const product = getProduct({
+  options: [
+    { label: "Color", name: "color", values: ["Black", "White"] },
+    { label: "Size", name: "size", values: ["S", "M"] },
+  ],
+  variants: [
+    { id: "black-s", options: { color: "Black", size: "S" }, price: "$48.00" },
+    { id: "black-m", options: { color: "Black", size: "M" }, price: "$52.00", available: false },
+    { id: "white-s", options: { color: "White", size: "S" }, price: "$48.00" },
+  ],
+});
+---
+
+<ProductProvider product={product}>
+  <ProductPrice product={product} price="$48.00" />
+  <ProductForm product={product} productId="linen-shirt" action="/api/cart">
+    <ProductOptions product={product} />
+    <ProductSubmit product={product}>Add to cart</ProductSubmit>
+  </ProductForm>
+</ProductProvider>
+```
+
 The [product detail](/docs/blocks/product-detail) blocks are built with it. Use it on its own to lay out a product page your way. The form sends `product`, `variant` (the `id`), each option by its `name` and any field you put inside, such as a [Number Field](/docs/primitives/number-field) or the text of an engraving.
 
 | A choice | Shows |
@@ -52,7 +85,7 @@ The [product detail](/docs/blocks/product-detail) blocks are built with it. Use 
 
 `plans` are the ways to pay for the product: once, every month, every year. Put `<ProductPlans />` in the form to show them. It sends the `id` of the picked one as `plan`, and the price changes with it.
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ProductForm, ProductPlans, ProductPrice, ProductProvider, ProductSubmit } from "@/components/ui/product-form";
 import { addToCart } from "./actions";
 
@@ -76,44 +109,53 @@ export default function Page() {
 }
 ```
 
-When a plan costs something else in each variant, give the variants `plans` of their own.
-
-`useProductVariant()` gives the picked variant to parts of your own, such as a gallery.
-
-### In Astro
-
-In [native Astro](/docs/astro), `getProduct` prepares the options, variants and plans, and every part takes the result as `product`:
-
-```astro title="src/pages/index.astro"
+```astro title="src/pages/index.astro" tab="Astro"
 ---
 import {
   getProduct,
   ProductForm,
-  ProductOptions,
+  ProductPlans,
   ProductPrice,
   ProductProvider,
   ProductSubmit,
 } from "@/components/ui/product-form";
 
 const product = getProduct({
-  options: [{ label: "Size", name: "size", values: ["S", "M"] }],
-  variants: [
-    { id: "small", options: { size: "S" }, price: "$48.00" },
-    { id: "medium", options: { size: "M" }, price: "$52.00" },
+  options: [],
+  plans: [
+    { id: "once", label: "One-time purchase", price: "$20.00" },
+    { id: "month", label: "Every month", price: "$18.00", note: "Save 10%. Cancel anytime." },
+    { id: "year", label: "Every year", price: "$180.00", note: "Two months free." },
   ],
 });
 ---
 
 <ProductProvider product={product}>
   <ProductPrice product={product} />
-  <ProductForm product={product} productId="linen-shirt" action="/api/cart">
-    <ProductOptions product={product} />
+  <ProductForm product={product} productId="coffee" action="/api/cart">
+    <ProductPlans product={product} />
     <ProductSubmit product={product}>Add to cart</ProductSubmit>
   </ProductForm>
 </ProductProvider>
 ```
 
-For parts of your own, listen for the `product-change` event on the document: its `detail` has the picked `variant` and `plan`.
+When a plan costs something else in each variant, give the variants `plans` of their own.
+
+### The picked variant
+
+For parts of your own, such as a gallery:
+
+```tsx tab="React" tab-group="ui"
+const variant = useProductVariant();
+```
+
+```astro tab="Astro"
+<script>
+  document.addEventListener("product-change", (event) => {
+    const { variant, plan } = (event as CustomEvent).detail;
+  });
+</script>
+```
 
 ## Props
 

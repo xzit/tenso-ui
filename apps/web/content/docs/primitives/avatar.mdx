@@ -13,7 +13,7 @@ seoDescription: "Round picture of a person, with initials or an icon when there 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 
 export default function Page() {
@@ -25,6 +25,18 @@ export default function Page() {
     </AvatarGroup>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { Avatar, AvatarGroup } from "@/components/ui/avatar";
+---
+
+<AvatarGroup>
+  <Avatar src="/team/ana.jpg" alt="Ana López" />
+  <Avatar fallback="LG" />
+  <Avatar size="sm" />
+</AvatarGroup>
 ```
 
 Shows the photo in `src`, or `fallback` when there is none, or a person icon when both are left out. `AvatarGroup` overlaps its avatars.

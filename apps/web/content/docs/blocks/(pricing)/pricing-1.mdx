@@ -14,7 +14,7 @@ seoDescription: "Three plan cards with price, feature list and a highlighted pla
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Pricing1 } from "@/components/blocks/pricing-1";
 
 export default function Page() {
@@ -35,6 +35,33 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Pricing1 from "@/components/blocks/pricing-1.astro";
+---
+
+<Pricing1
+  plans={[
+    {
+      name: "Starter",
+      price: "$0",
+      period: "/mo",
+      features: ["1 store"],
+      cta: { label: "Start free", href: "/signup" },
+    },
+    {
+      name: "Pro",
+      price: "$29",
+      period: "/mo",
+      features: ["3 stores", "Custom domain"],
+      cta: { label: "Go Pro", href: "/signup?plan=pro" },
+      featured: true,
+      badge: "Most popular",
+    },
+  ]}
+/>
 ```
 
 ## Props

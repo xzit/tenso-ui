@@ -13,7 +13,7 @@ seoDescription: "Tabbed panels with pills or underline triggers and arrow key na
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Page() {
@@ -30,26 +30,30 @@ export default function Page() {
 }
 ```
 
-Each `TabsTrigger` opens the `TabsContent` with the same `value`, and arrow keys move between the triggers. Pass `value` and `onValueChange` to control the open tab yourself.
-
-### In Astro
-
-The [native](/docs/astro) parts take the `name` of the group, and `selected` marks the tab that starts open, on the trigger and on its panel:
-
-```astro title="src/pages/index.astro"
+```astro title="src/pages/index.astro" tab="Astro"
 ---
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 ---
 
 <Tabs>
   <TabsList variant="underline">
-    <TabsTrigger name="product" value="details" selected>Details</TabsTrigger>
-    <TabsTrigger name="product" value="shipping">Shipping</TabsTrigger>
+    <TabsTrigger name="product" value="details" selected>
+      Details
+    </TabsTrigger>
+    <TabsTrigger name="product" value="shipping">
+      Shipping
+    </TabsTrigger>
   </TabsList>
-  <TabsContent name="product" value="details" selected>Details of the product.</TabsContent>
-  <TabsContent name="product" value="shipping">How and when it ships.</TabsContent>
+  <TabsContent name="product" value="details" selected>
+    Details of the product.
+  </TabsContent>
+  <TabsContent name="product" value="shipping">
+    How and when it ships.
+  </TabsContent>
 </Tabs>
 ```
+
+Each `TabsTrigger` opens the `TabsContent` with the same `value`, and arrow keys move between the triggers. In React, pass `value` and `onValueChange` to control the open tab yourself.
 
 ## Props
 

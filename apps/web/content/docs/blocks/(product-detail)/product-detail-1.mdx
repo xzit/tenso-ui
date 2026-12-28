@@ -14,7 +14,7 @@ seoDescription: "Product page with an image gallery, options, quantity and an ad
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ProductDetail1 } from "@/components/blocks/product-detail-1";
 import { addToCart } from "./actions";
 
@@ -40,7 +40,30 @@ export default function Page() {
 }
 ```
 
-The options, the quantity and the button are one form that sends `product`, `variant`, each option by its `name`, `plan` and `quantity` to `action`. Pass `variants` for the price and stock of each combination; [Product Form](/docs/primitives/product-form) explains how sold out choices look, and how to offer [subscriptions](/docs/primitives/product-form#plans) with `plans`. Fields put inside the block go over the button and are sent too. The thumbnails switch the large image, so this block is a client component.
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import ProductDetail1 from "@/components/blocks/product-detail-1.astro";
+---
+
+<ProductDetail1
+  name="Linen shirt"
+  price="$48.00"
+  productId="linen-shirt"
+  action="/api/cart"
+  images={[
+    { src: "/shirt-front.jpg", alt: "Front" },
+    { src: "/shirt-back.jpg", alt: "Back" },
+  ]}
+  options={[{ label: "Size", name: "size", values: ["S", "M", "L"] }]}
+  variants={[
+    { id: "shirt-s", options: { size: "S" } },
+    { id: "shirt-m", options: { size: "M" }, price: "$52.00" },
+    { id: "shirt-l", options: { size: "L" }, available: false },
+  ]}
+/>
+```
+
+The options, the quantity and the button are one form that sends `product`, `variant`, each option by its `name`, `plan` and `quantity` to `action`. Pass `variants` for the price and stock of each combination; [Product Form](/docs/primitives/product-form) explains how sold out choices look, and how to offer [subscriptions](/docs/primitives/product-form#plans) with `plans`. Fields put inside the block go over the button and are sent too. The thumbnails switch the large image.
 
 ## Props
 

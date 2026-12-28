@@ -13,7 +13,7 @@ seoDescription: "Horizontal or vertical divider line. A free Tailwind CSS compon
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Separator } from "@/components/ui/separator";
 
 export default function Page() {
@@ -24,6 +24,15 @@ export default function Page() {
     </>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Separator from "@/components/ui/separator.astro";
+---
+
+<Separator />
+<Separator orientation="vertical" />
 ```
 
 ## Props

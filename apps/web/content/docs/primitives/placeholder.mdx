@@ -13,12 +13,20 @@ seoDescription: "Wireframe box for images and media that are not ready yet. A fr
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Placeholder } from "@/components/ui/placeholder";
 
 export default function Page() {
   return <Placeholder className="aspect-video" />;
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Placeholder from "@/components/ui/placeholder.astro";
+---
+
+<Placeholder class="aspect-video" />
 ```
 
 Shows an image icon when it has no children. Replace it with your media once it is ready.

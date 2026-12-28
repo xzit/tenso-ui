@@ -13,7 +13,7 @@ seoDescription: "A message for the reader, with an optional icon, title and butt
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
@@ -34,6 +34,27 @@ export default function Page() {
     </Alert>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+---
+
+<Alert>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4M12 8h.01" />
+  </svg>
+  <AlertTitle>Your trial ends in 3 days</AlertTitle>
+  <AlertDescription>Pick a plan to keep your projects.</AlertDescription>
+  <AlertAction>
+    <Button size="sm" variant="outline">
+      See plans
+    </Button>
+  </AlertAction>
+</Alert>
 ```
 
 Leave out the parts you don't need. The icon is any `<svg>` right inside `Alert`, such as one from your icon library.

@@ -6,10 +6,10 @@ seoTitle: "Native Astro components and blocks"
 seoDescription: "Every tenso/ui block and primitive as a native .astro component built with Tailwind CSS: no React, slots for your logo and images, and almost no JavaScript."
 ---
 
-Every block and primitive also comes as a native `.astro` component. Blocks look the same as in React and take the same content, but the project needs no React and most pages send almost no JavaScript.
+Every block and primitive comes as a native `.astro` component. They look the same as in [React](/docs/react) and take the same content, but the project needs no React and most pages send almost no JavaScript.
 
 <Callout title="Experimental">
-  Native Astro is new, so details may still change. React components in Astro keep working as before.
+  Native Astro is new, so details may still change. [React components in Astro](/docs/react#in-an-astro-project) keep working as before.
 </Callout>
 
 ## Start
@@ -42,7 +42,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 </SiteLayout>
 ```
 
-The examples on each component's page are in React. These are the differences:
+The examples of every component have an Astro tab. These are the differences with React:
 
 | In React | In Astro |
 | --- | --- |
@@ -108,7 +108,16 @@ import Contact1 from "@/components/blocks/contact-1.astro";
 <Contact1 action="/api/contact" />
 ```
 
-`errors` and `values` work as in [React](/docs/blocks/contact-1#say-how-it-went), with what your server sends back. In your own forms, [Field](/docs/primitives/field#in-astro) needs an `id`.
+[Contact 1](/docs/blocks/contact-1#say-how-it-went) shows how to answer with errors. A page that receives a form needs `export const prerender = false` and an [adapter](https://docs.astro.build/en/guides/on-demand-rendering/).
+
+In your own forms, [Field](/docs/primitives/field) needs an `id`, and the control goes in a function that receives it along with the `aria-*` attributes.
+
+## Parts of a group
+
+Parts don't share state as in React, so each one says which group it belongs to:
+
+- [Tabs](/docs/primitives/tabs) and [Toggle Group](/docs/primitives/toggle-group): every item takes the `name` of the group, and `selected` or `checked` marks the one that starts active.
+- [Product Form](/docs/primitives/product-form): `getProduct` prepares the options, variants and plans, and every part takes the result as `product`.
 
 ## Limits
 

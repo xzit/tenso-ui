@@ -14,7 +14,7 @@ seoDescription: "Alternating rows of text, points and a link next to a media slo
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Features2 } from "@/components/blocks/features-2";
 
 export default function Page() {
@@ -32,6 +32,24 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Features2 from "@/components/blocks/features-2.astro";
+---
+
+<Features2
+  rows={[
+    {
+      title: "Sell in person and online",
+      description: "One catalog for your shop and your website.",
+      points: ["Shared stock", "One dashboard"],
+      link: { label: "See how", href: "/pos" },
+      media: { src: "/pos.png", alt: "" },
+    },
+  ]}
+/>
 ```
 
 ## Props

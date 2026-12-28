@@ -14,7 +14,7 @@ seoDescription: "Plans with a monthly or yearly switch that works without JavaSc
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Pricing2 } from "@/components/blocks/pricing-2";
 
 export default function Page() {
@@ -41,6 +41,33 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Pricing2 from "@/components/blocks/pricing-2.astro";
+---
+
+<Pricing2
+  plans={[
+    {
+      name: "Starter",
+      monthlyPrice: "$12",
+      yearlyPrice: "$120",
+      features: ["One store", "Email support"],
+      cta: { label: "Start free", href: "/signup" },
+    },
+    {
+      name: "Pro",
+      monthlyPrice: "$29",
+      yearlyPrice: "$290",
+      features: ["Three stores", "Priority support"],
+      cta: { label: "Choose Pro", href: "/signup?plan=pro" },
+      featured: true,
+      badge: "Popular",
+    },
+  ]}
+/>
 ```
 
 The monthly and yearly switch is a [Toggle Group](/docs/primitives/toggle-group): two radio buttons and CSS, so it works without JavaScript.

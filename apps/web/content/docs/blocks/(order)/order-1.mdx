@@ -14,7 +14,7 @@ seoDescription: "Order confirmation with its status, items, totals and shipping 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Order1 } from "@/components/blocks/order-1";
 
 export default function Page() {
@@ -31,6 +31,23 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Order1 from "@/components/blocks/order-1.astro";
+---
+
+<Order1
+  status="pending"
+  title="We're waiting for your payment"
+  description="Bank transfers take up to two days. We'll email you when it arrives."
+  reference="Order #1024"
+  items={[{ name: "Linen shirt", variant: "Sand / M", quantity: 2, total: "$96.00" }]}
+  summary={[{ label: "Subtotal", value: "$96.00" }]}
+  total="$96.00"
+  details={[{ title: "Payment method", lines: ["Bank transfer"] }]}
+/>
 ```
 
 `status` sets the icon and its color, and the text is yours to match it.

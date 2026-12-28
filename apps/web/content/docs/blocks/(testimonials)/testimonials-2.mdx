@@ -14,7 +14,7 @@ seoDescription: "One large centered quote with a company logo, avatar, name and 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Testimonials2 } from "@/components/blocks/testimonials-2";
 
 export default function Page() {
@@ -28,6 +28,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Testimonials2 from "@/components/blocks/testimonials-2.astro";
+---
+
+<Testimonials2
+  quote="We doubled our online sales in three months."
+  name="Ana López"
+  role="Founder, Acme"
+  image="/team/ana.jpg"
+>
+  <img slot="logo" src="/logos/acme.svg" alt="Acme" class="h-8" />
+</Testimonials2>
 ```
 
 ## Props

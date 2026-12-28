@@ -13,7 +13,7 @@ seoDescription: "Button that switches the page between light and dark mode. A fr
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Navbar1 } from "@/components/blocks/navbar-1";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
@@ -26,21 +26,20 @@ export default function Page() {
 }
 ```
 
-Every navbar shows what you put inside it at its end, on phones too. The choice is saved in the browser. Going back to the system's mode forgets it, so the page follows the system again.
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Navbar1 from "@/components/blocks/navbar-1.astro";
+import ThemeToggle from "@/components/ui/theme-toggle.astro";
+---
 
-It also installs the theme script. [Put it in the `<head>`](/docs/theming#light-and-dark-mode), or the choice is lost on the next page; projects made with [`tenso create`](/docs/cli#create) already have it there.
-
-### In Astro with React
-
-Give the toggle its own `client:load`, even inside a navbar that has one. Without it the button shows but does nothing:
-
-```astro
-<Navbar1 client:load>
-  <ThemeToggle client:load />
+<Navbar1>
+  <ThemeToggle />
 </Navbar1>
 ```
 
-The [native Astro](/docs/astro) toggle needs no directive.
+Every navbar shows what you put inside it at its end, on phones too. The choice is saved in the browser. Going back to the system's mode forgets it, so the page follows the system again.
+
+It also installs the theme script. [Put it in the `<head>`](/docs/theming#light-and-dark-mode), or the choice is lost on the next page; projects made with [`tenso create`](/docs/cli#create) already have it there.
 
 ## Props
 

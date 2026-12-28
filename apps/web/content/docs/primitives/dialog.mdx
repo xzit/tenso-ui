@@ -13,7 +13,7 @@ seoDescription: "Modal and side sheet built on native <dialog>. A free Tailwind 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 "use client";
 
 import { buttonClass } from "@/components/ui/button";
@@ -33,21 +33,42 @@ export default function Page() {
 }
 ```
 
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { buttonClass } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+---
+
+<Dialog>
+  <DialogTrigger class={buttonClass({ variant: "outline" })}>Open</DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Title</DialogTitle>
+    <DialogDescription>Description</DialogDescription>
+    <DialogClose class={buttonClass()}>Close</DialogClose>
+  </DialogContent>
+</Dialog>
+```
+
 Built on the native `<dialog>`: focus stays inside, and Escape, a click on the backdrop or a link inside closes it.
 
 ### Open it from elsewhere
 
-Pass `open` and `onOpenChange` to control it from your own state, such as opening the cart when a product is added:
+To open it from your own code, such as the cart when a product is added:
 
-```tsx
+```tsx tab="React" tab-group="ui"
 const [open, setOpen] = React.useState(false);
 
 <Dialog open={open} onOpenChange={setOpen}>
 ```
 
-In [native Astro](/docs/astro), call `openDialog` and `closeDialog` with the `<dialog>` from a script:
-
-```astro title="src/pages/index.astro"
+```astro title="src/pages/index.astro" tab="Astro"
 ---
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 ---

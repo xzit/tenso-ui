@@ -14,7 +14,7 @@ seoDescription: "One featured post with a large image next to a list of recent p
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { BlogList2 } from "@/components/blocks/blog-list-2";
 
 export default function Page() {
@@ -34,6 +34,26 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import BlogList2 from "@/components/blocks/blog-list-2.astro";
+---
+
+<BlogList2
+  posts={[
+    {
+      title: "How we opened our second store",
+      excerpt: "What we learned in our first year.",
+      href: "/blog/second-store",
+      category: "Stories",
+      date: "Jan 15, 2027",
+      image: { src: "/blog/store.jpg", alt: "" },
+    },
+    { title: "Five tips for product photos", href: "/blog/photos", date: "Jan 8, 2027" },
+  ]}
+/>
 ```
 
 The first post is featured large, with the rest listed beside it.

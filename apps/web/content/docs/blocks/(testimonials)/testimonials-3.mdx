@@ -14,7 +14,7 @@ seoDescription: "Wall of quote cards in columns of different heights, each with 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Testimonials3 } from "@/components/blocks/testimonials-3";
 
 export default function Page() {
@@ -28,6 +28,20 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Testimonials3 from "@/components/blocks/testimonials-3.astro";
+---
+
+<Testimonials3
+  title="Loved by makers"
+  testimonials={[
+    { quote: "Setting up took one afternoon.", name: "Ana López", role: "Founder, Acme", image: "/team/ana.jpg" },
+    { quote: "Our customers love the checkout.", name: "Luis García", initials: "LG" },
+  ]}
+/>
 ```
 
 ## Props

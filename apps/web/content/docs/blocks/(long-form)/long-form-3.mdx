@@ -14,7 +14,7 @@ seoDescription: "Long-form page with each section heading on the left and its te
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { LongForm3 } from "@/components/blocks/long-form-3";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import LongForm3 from "@/components/blocks/long-form-3.astro";
+---
+
+<LongForm3
+  title="Terms of service"
+  updated="Last updated: March 2, 2027"
+  sections={[
+    { title: "Using our service", content: "Your terms go here." },
+    { title: "Payments", content: "Your terms go here." },
+  ]}
+/>
 ```
 
 Each section gets an anchor from its title, such as `#your-rights`, so you can link straight to it.

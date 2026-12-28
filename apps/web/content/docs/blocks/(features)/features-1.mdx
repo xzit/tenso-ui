@@ -14,7 +14,7 @@ seoDescription: "Centered heading over a three-column grid of features. Built wi
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Features1 } from "@/components/blocks/features-1";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Features1 from "@/components/blocks/features-1.astro";
+---
+
+<Features1
+  title="Everything you need"
+  features={[
+    { title: "Fast", description: "Static pages by default." },
+    { title: "Yours", description: "The code lives in your project." },
+    { title: "Brandable", description: "Change the tokens, not the markup." },
+  ]}
+/>
 ```
 
 ## Props

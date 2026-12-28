@@ -13,7 +13,7 @@ seoDescription: "Small status or category label. A free Tailwind CSS component y
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Badge } from "@/components/ui/badge";
 
 export default function Page() {
@@ -24,6 +24,15 @@ export default function Page() {
     </>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Badge from "@/components/ui/badge.astro";
+---
+
+<Badge>Category</Badge>
+<Badge variant="outline">New</Badge>
 ```
 
 ## Props

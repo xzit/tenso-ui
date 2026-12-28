@@ -13,12 +13,20 @@ seoDescription: "Native multi-line text field styled with tokens. A free Tailwin
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Textarea } from "@/components/ui/textarea";
 
 export default function Page() {
   return <Textarea name="message" rows={6} />;
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Textarea from "@/components/ui/textarea.astro";
+---
+
+<Textarea name="message" rows={6} />
 ```
 
 ## Props

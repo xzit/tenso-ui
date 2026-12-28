@@ -14,7 +14,7 @@ seoDescription: "Questions in an accordion, each in its own card. Built with Tai
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Faq3 } from "@/components/blocks/faq-3";
 
 export default function Page() {
@@ -27,6 +27,19 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Faq3 from "@/components/blocks/faq-3.astro";
+---
+
+<Faq3
+  items={[
+    { question: "Do I need an account?", answer: "No." },
+    { question: "Can I cancel anytime?", answer: "Yes." },
+  ]}
+/>
 ```
 
 Built on the [Accordion](/docs/primitives/accordion) primitive, so it works without JavaScript.

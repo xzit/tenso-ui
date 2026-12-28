@@ -14,7 +14,7 @@ seoDescription: "Long-form page such as a privacy policy, terms or a guide, in o
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { LongForm1 } from "@/components/blocks/long-form-1";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import LongForm1 from "@/components/blocks/long-form-1.astro";
+---
+
+<LongForm1
+  title="Terms of service"
+  updated="Last updated: March 2, 2027"
+  sections={[
+    { title: "Using our service", content: "Your terms go here." },
+    { title: "Payments", content: "Your terms go here." },
+  ]}
+/>
 ```
 
 Each section gets an anchor from its title, such as `#your-rights`, so you can link straight to it.

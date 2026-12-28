@@ -14,7 +14,7 @@ seoDescription: "Centered call to action card with a heading, text and two butto
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Cta1 } from "@/components/blocks/cta-1";
 
 export default function Page() {
@@ -26,6 +26,18 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Cta1 from "@/components/blocks/cta-1.astro";
+---
+
+<Cta1
+  title="Ready to open your shop?"
+  primaryCta={{ label: "Start free", href: "/signup" }}
+  secondaryCta={{ label: "See pricing", href: "/pricing" }}
+/>
 ```
 
 For an email signup, use a [newsletter block](/docs/blocks/newsletter) instead.

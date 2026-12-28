@@ -13,7 +13,7 @@ seoDescription: "Native select menu with a themed box and chevron. A free Tailwi
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Field } from "@/components/ui/field";
 import { Select } from "@/components/ui/select";
 
@@ -28,6 +28,25 @@ export default function Page() {
     </Field>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Field from "@/components/ui/field.astro";
+import Select from "@/components/ui/select.astro";
+---
+
+<Field id="sort" label="Sort by">
+  {(control: object) => (
+    <Select {...control} name="sort">
+      <option value="featured">Featured</option>
+      <option value="newest" selected>
+        Newest
+      </option>
+      <option value="price-asc">Price: low to high</option>
+    </Select>
+  )}
+</Field>
 ```
 
 A real `<select>`, so phones open their own picker. `className` goes to the wrapper `<span>`, so set the width there, such as `className="w-48"`.

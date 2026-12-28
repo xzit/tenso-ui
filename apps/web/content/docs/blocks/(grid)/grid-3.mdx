@@ -14,7 +14,7 @@ seoDescription: "Mosaic of image tiles with captions, some spanning two columns 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Grid3 } from "@/components/blocks/grid-3";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Grid3 from "@/components/blocks/grid-3.astro";
+---
+
+<Grid3
+  title="Recent work"
+  tiles={[
+    { caption: "Summer menu", span: "large", image: { src: "/work/menu.jpg", alt: "Summer menu" } },
+    { caption: "Shop front", image: { src: "/work/front.jpg", alt: "Shop front" } },
+    { caption: "Packaging", span: "tall", href: "/work/packaging" },
+  ]}
+/>
 ```
 
 The mosaic fills its gaps on its own.

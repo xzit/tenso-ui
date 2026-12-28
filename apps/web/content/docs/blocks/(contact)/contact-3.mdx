@@ -14,7 +14,7 @@ seoDescription: "Cards for each way to get in touch, with an icon and a link, ab
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Contact3 } from "@/components/blocks/contact-3";
 
 export default function Page() {
@@ -28,6 +28,25 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Contact3 from "@/components/blocks/contact-3.astro";
+---
+
+<Contact3
+  channels={[
+    {
+      title: "Sales",
+      description: "Talk about plans for your team.",
+      link: { label: "sales@example.com", href: "mailto:sales@example.com" },
+    },
+    { title: "Support", link: { label: "Open the help center", href: "/help" } },
+  ]}
+>
+  <img slot="media" src="/map.png" alt="" class="aspect-21/9 w-full rounded-lg object-cover" />
+</Contact3>
 ```
 
 ## Props

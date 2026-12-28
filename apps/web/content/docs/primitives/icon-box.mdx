@@ -13,7 +13,7 @@ seoDescription: "Box around an icon in the theme color. A free Tailwind CSS comp
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { IconBox } from "@/components/ui/icon-box";
 import { Sparkles } from "lucide-react";
 
@@ -29,6 +29,20 @@ export default function Page() {
     </>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import IconBox from "@/components/ui/icon-box.astro";
+import { Sparkles } from "@lucide/astro";
+---
+
+<IconBox>
+  <Sparkles />
+</IconBox>
+<IconBox class="bg-rose-100 text-rose-700">
+  <Sparkles />
+</IconBox>
 ```
 
 The icon takes the box's text color through `currentColor` and scales with `size`. To give one box its own color, pass Tailwind classes in `className`.

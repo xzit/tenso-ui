@@ -14,7 +14,7 @@ seoDescription: "Heading, text and an image next to a two by two grid of number 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Stats3 } from "@/components/blocks/stats-3";
 
 export default function Page() {
@@ -29,6 +29,22 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Stats3 from "@/components/blocks/stats-3.astro";
+---
+
+<Stats3
+  title="Growing with our makers"
+  stats={[
+    { value: "500+", label: "Shops", description: "Selling every day." },
+    { value: "40k", label: "Customers" },
+  ]}
+>
+  <img slot="media" src="/stats.jpg" alt="" class="aspect-video w-full rounded-lg object-cover" />
+</Stats3>
 ```
 
 ## Props

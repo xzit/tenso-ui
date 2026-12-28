@@ -13,7 +13,7 @@ seoDescription: "Quantity, remove, discount code and checkout for a shopping car
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { CartCheckout, CartItemText, CartQuantity, CartRemove } from "@/components/ui/cart-form";
 import { Item, ItemActions, ItemContent } from "@/components/ui/item";
 import { startCheckout, updateCart } from "./actions";
@@ -36,6 +36,26 @@ export default function Page() {
     </>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { CartCheckout, CartItemText, CartQuantity, CartRemove } from "@/components/ui/cart-form";
+import { Item, ItemActions, ItemContent } from "@/components/ui/item";
+
+const item = { id: "line-1", name: "Linen shirt", price: "$48.00", total: "$96.00", quantity: 2 };
+---
+
+<Item>
+  <ItemContent>
+    <CartItemText item={item} />
+  </ItemContent>
+  <ItemActions>
+    <CartQuantity item={item} action="/api/cart" />
+    <CartRemove item={item} action="/api/cart" />
+  </ItemActions>
+</Item>
+<CartCheckout label="Checkout" action="/api/checkout" />
 ```
 
 The three [cart](/docs/blocks/cart) blocks are built with it, so start with one of them. Use it on its own to lay out a cart your way. [Cart 1](/docs/blocks/cart-1#usage) lists the fields each control sends.

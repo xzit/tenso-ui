@@ -13,7 +13,7 @@ seoDescription: "Native number input with buttons to lower and raise it. A free 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Field } from "@/components/ui/field";
 import { NumberField } from "@/components/ui/number-field";
 
@@ -26,6 +26,19 @@ export default function Page() {
     </form>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Field from "@/components/ui/field.astro";
+import NumberField from "@/components/ui/number-field.astro";
+---
+
+<form>
+  <Field id="guests" label="Guests">
+    {(control: object) => <NumberField {...control} name="guests" min={1} max={8} value={2} />}
+  </Field>
+</form>
 ```
 
 It is a real `<input type="number">`, so it goes with the form and takes typing and arrow keys. The buttons follow `min`, `max` and `step`. Name it with a [Label](/docs/primitives/label) or `aria-label`.

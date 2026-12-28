@@ -13,7 +13,7 @@ seoDescription: "An image from plain data or an element of your own, with a plac
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Media } from "@/components/ui/media";
 
 export default function Page() {
@@ -21,12 +21,20 @@ export default function Page() {
 }
 ```
 
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Media from "@/components/ui/media.astro";
+---
+
+<Media source={{ src: "/shirt-front.jpg", alt: "Linen shirt" }} class="aspect-square" />
+```
+
 The product, cart and order blocks show their images with it, so each `image` takes one of these:
 
 | Value | Shows |
 | --- | --- |
-| `{ src, alt }` | The image, cropped to fit. Use it in Astro pages, where props can't hold elements |
-| An element, such as a `next/image` | The element as it is, with its own classes |
+| `{ src, alt }` | The image, cropped to fit |
+| An element, such as a `next/image`, or a component in Astro | What you pass as it is, with its own classes |
 | Nothing | A [placeholder](/docs/primitives/placeholder) |
 
 ## Props

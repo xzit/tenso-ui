@@ -14,7 +14,7 @@ seoDescription: "Product grid with a sidebar of filters, a sort menu and page li
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ProductList2 } from "@/components/blocks/product-list-2";
 
 export default function Page() {
@@ -36,6 +36,28 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import ProductList2 from "@/components/blocks/product-list-2.astro";
+---
+
+<ProductList2
+  title="Shirts"
+  resultCount="12 products"
+  filters={[
+    {
+      title: "Size",
+      name: "size",
+      open: true,
+      options: [
+        { label: "Small", value: "s" },
+        { label: "Medium", value: "m", checked: true },
+      ],
+    },
+  ]}
+/>
 ```
 
 The filters and the sort menu are one GET form, so your page receives them as URL parameters, such as `?size=m&sort=newest`. Mark the current ones with `checked` and `selected`. Pass `autoApply` to send them on every change, without the button, and `params` with the other parameters to keep, such as a search.

@@ -14,7 +14,7 @@ seoDescription: "Grid of blog posts with image, category, date, title and excerp
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { BlogList1 } from "@/components/blocks/blog-list-1";
 
 export default function Page() {
@@ -31,6 +31,23 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import BlogList1 from "@/components/blocks/blog-list-1.astro";
+---
+
+<BlogList1
+  posts={[
+    {
+      title: "How we opened our second store",
+      excerpt: "What changed in our first year selling online.",
+      href: "/blog/second-store",
+    },
+  ]}
+  viewAll={{ label: "All posts", href: "/blog" }}
+/>
 ```
 
 ### As a blog page

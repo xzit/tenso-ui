@@ -14,7 +14,7 @@ seoDescription: "Heading and text on one side, a grid of logos on the other. Bui
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Logos3 } from "@/components/blocks/logos-3";
 
 export default function Page() {
@@ -29,6 +29,23 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Logos3 from "@/components/blocks/logos-3.astro";
+import Acme from "../logos/acme.svg";
+import Globex from "../logos/globex.svg";
+---
+
+<Logos3
+  title="Loved by small brands"
+  description="Over 500 shops sell with us."
+  logos={[
+    { name: "Acme", logo: Acme },
+    { name: "Globex", logo: Globex },
+  ]}
+/>
 ```
 
 ## Props

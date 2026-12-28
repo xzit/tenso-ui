@@ -13,7 +13,7 @@ seoDescription: "Amounts and a total, for a cart, an order or an invoice. A free
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Summary } from "@/components/ui/summary";
 
 export default function Page() {
@@ -27,6 +27,20 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Summary from "@/components/ui/summary.astro";
+---
+
+<Summary
+  rows={[
+    { label: "Subtotal", value: "$120.00" },
+    { label: "Shipping", value: "$8.00" },
+  ]}
+  total="$128.00"
+/>
 ```
 
 Amounts are text you format yourself, and it doesn't add them up.

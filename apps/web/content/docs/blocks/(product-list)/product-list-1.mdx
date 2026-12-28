@@ -14,7 +14,7 @@ seoDescription: "Product grid with a sort menu and page links. Built with Tailwi
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ProductList1 } from "@/components/blocks/product-list-1";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import ProductList1 from "@/components/blocks/product-list-1.astro";
+---
+
+<ProductList1
+  title="Shirts"
+  products={[
+    { name: "Linen shirt", href: "/shop/linen-shirt", price: "$48.00", subtitle: "Sand" },
+    { name: "Oxford shirt", href: "/shop/oxford-shirt", price: "$36.00", compareAtPrice: "$52.00", badge: "Sale" },
+  ]}
+  pagination={false}
+/>
 ```
 
 Picking a sort option reloads the page with it in the URL, such as `?sort=newest`. Mark the current one with `selected`. Pass `params` with the other parameters to keep, such as a search.

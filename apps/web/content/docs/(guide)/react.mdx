@@ -1,0 +1,75 @@
+---
+title: React
+description: Use tenso/ui in Next.js, React Router, TanStack Start, Vite, or as React islands in Astro.
+icon: Atom
+seoTitle: "React components and blocks for Tailwind CSS"
+seoDescription: "Use tenso/ui blocks and primitives in Next.js, React Router, TanStack Start, Vite or Astro. React 19, Tailwind CSS v4 and no UI library."
+---
+
+Every block and primitive comes as a React component in TypeScript. They work in any React 19 app with Tailwind CSS v4.
+
+## Start
+
+For a new project, `--app` takes `next`, `react-router`, `tanstack`, `vite` or `astro`:
+
+<CliCommand args="create my-site --app next" />
+
+In a project you have, follow [Installation](/docs/installation#existing-project).
+
+## Use a block
+
+```tsx title="app/page.tsx"
+import { Features1 } from "@/components/blocks/features-1";
+import { Hero1 } from "@/components/blocks/hero-1";
+
+export default function Page() {
+  return (
+    <>
+      <Hero1
+        title="Your product, explained in one line"
+        primaryCta={{ label: "Get started", href: "/signup" }}
+        media={<img src="/workshop.jpg" alt="Our workshop" className="rounded-lg" />}
+      />
+      <Features1 className="bg-surface" />
+    </>
+  );
+}
+```
+
+Logos, images and icons are props that take an element. React Router's template names its import alias `~/` instead of `@/`, and the CLI follows the one in your project.
+
+## Server and client components
+
+Most components are server components. The ones that need the browser, such as Dialog, already start with `"use client"`, so you can use them from a server page.
+
+## Forms
+
+`action` takes a URL or a function, such as a [server action](https://react.dev/reference/rsc/server-functions):
+
+```tsx title="app/page.tsx"
+import { Newsletter1 } from "@/components/blocks/newsletter-1";
+import { subscribe } from "./actions";
+
+export default function Page() {
+  return <Newsletter1 action={subscribe} />;
+}
+```
+
+[Contact 1](/docs/blocks/contact-1#say-how-it-went) shows how to answer with errors.
+
+## In an Astro project
+
+Astro takes React components through `@astrojs/react`, or [native ones](/docs/astro) with no React. For a new project with React:
+
+<CliCommand args="create my-site --app astro --ui react" />
+
+- **Interactive components need a `client:` directive**, also inside another one that has it. Without it they show but do nothing:
+
+  ```astro
+  <Navbar1 client:load>
+    <ThemeToggle client:load />
+  </Navbar1>
+  ```
+
+- **Lists take images as data** in an `.astro` page, `{ src, alt }`, since props there can't hold elements.
+- **[Field](/docs/primitives/field) works inside a React component only.** Written straight in an `.astro` page, it can't reach its control.

@@ -67,12 +67,27 @@ function pages(dir: URL): URL[] {
 }
 
 describe("docs examples", () => {
+  test("every component page has its examples for each framework", () => {
+    for (const section of ["blocks/", "primitives/"]) {
+      for (const page of pages(new URL(section, docs))) {
+        const source = readFileSync(page, "utf8");
+        const count = (tab: string) => source.split(` tab="${tab}"`).length - 1;
+        if (!source.includes("<InstallCommand")) continue;
+        assert.ok(count("React") > 0, `${page.pathname}: no example with tabs`);
+        assert.ok(
+          count("Astro") >= source.split(' tab-group="ui"').length - 1,
+          `${page.pathname}: an Astro tab is missing`,
+        );
+      }
+    }
+  });
+
   test("every titled tsx example compiles against the components", () => {
     rmSync(out, { recursive: true, force: true });
     const files: string[] = [];
     for (const page of pages(docs)) {
       const source = readFileSync(page, "utf8");
-      const examples = [...source.matchAll(/```tsx title="([^"]+)"\n([\s\S]*?)```/g)].map(([, title, code]) => {
+      const examples = [...source.matchAll(/```tsx title="([^"]+)"[^\n]*\n([\s\S]*?)```/g)].map(([, title, code]) => {
         if (title === "app/root.tsx") assert.doesNotMatch(code!, /"@\//, `${page.pathname}: React Router uses "~/"`);
         return code!;
       });

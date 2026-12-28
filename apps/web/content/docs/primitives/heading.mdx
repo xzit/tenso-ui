@@ -13,7 +13,7 @@ seoDescription: "Section and page heading that follows the theme. A free Tailwin
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Heading } from "@/components/ui/heading";
 
 export default function Page() {
@@ -29,6 +29,20 @@ export default function Page() {
     </>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Heading from "@/components/ui/heading.astro";
+---
+
+<Heading as="h1" size="display">
+  Welcome
+</Heading>
+<Heading>Our services</Heading>
+<Heading as="h3" class="text-lg">
+  Small card title
+</Heading>
 ```
 
 The sizes grow with the screen and follow the theme's heading size. For a fixed size, pass a text size class such as `text-lg`.
