@@ -70,7 +70,20 @@ export const STARTERS: Starter[] = [
     home: ["src/routes/index.tsx"],
   },
   { app: "spa", ui: "react", title: "Vite + React (single page, no router)", scaffold: scaffoldVite, home: [] },
-  { app: "astro", ui: "react", title: "Astro + React", scaffold: scaffoldAstro, home: ["src/pages/index.astro"] },
+  {
+    app: "astro",
+    ui: "astro",
+    title: "Astro (experimental)",
+    scaffold: (name, parent, pm) => scaffoldAstro(name, parent, pm, ["tailwind"]),
+    home: ["src/pages/index.astro"],
+  },
+  {
+    app: "astro",
+    ui: "react",
+    title: "Astro + React",
+    scaffold: (name, parent, pm) => scaffoldAstro(name, parent, pm, ["react", "tailwind"]),
+    home: ["src/pages/index.astro"],
+  },
 ];
 
 /** The starter for an app and ui, or an error that names what the app supports. */
@@ -90,7 +103,7 @@ export const STARTER_LAYOUT = encodePreset([1, 17]);
 export interface CreateOptions {
   /** App framework: next, react-router, tanstack, vite (or spa) or astro. */
   app?: string;
-  /** Component library. Defaults to react. */
+  /** Component library: react or astro. Defaults to react, or to the pick in the prompt. */
   ui?: string;
   packageManager?: string;
   /** "route=code" pairs, e.g. "/=j9wepu". */
@@ -309,7 +322,7 @@ function scaffoldTanStack(name: string, parent: string, pm: PackageManager) {
   }
 }
 
-function scaffoldAstro(name: string, parent: string, pm: PackageManager) {
+function scaffoldAstro(name: string, parent: string, pm: PackageManager, integrations: string[]) {
   runPackage(
     pm,
     "create-astro@latest",
@@ -318,7 +331,7 @@ function scaffoldAstro(name: string, parent: string, pm: PackageManager) {
   );
   const dir = path.join(parent, name);
   install(pm, dir);
-  runBinary(pm, "astro", ["add", "react", "tailwind", "--yes"], dir);
+  runBinary(pm, "astro", ["add", ...integrations, "--yes"], dir);
   addPathAlias(path.join(dir, "tsconfig.json"));
 }
 
@@ -447,9 +460,9 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
   if (!uiSchema.safeParse(ui).success) {
     throw new Error(`Unknown ui "${ui}". Use one of: ${uiSchema.options.join(", ")}.`);
   }
-  // With an app, the pair is checked now; without one, the prompt only offers apps that support the ui.
+  // With an app, the pair is checked now; without one, the prompt offers every app, or the ones that support --ui.
   if (flagApp) findStarter(flagApp, ui as Ui);
-  const choices = STARTERS.filter((starter) => starter.ui === ui);
+  const choices = STARTERS.filter((starter) => (opts.ui === undefined ? true : starter.ui === ui));
   if (choices.length === 0) {
     throw new Error(
       `--ui ${ui} isn't supported yet. Use: ${[...new Set(STARTERS.map((entry) => entry.ui))].join(", ")}.`,
@@ -474,7 +487,7 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
       `tenso create needs a terminal to ask for the ${!name ? "project name" : "framework"}. Pass a name and --app, or --yes to use my-site and Next.js, e.g. "${tensoCommand("create my-site --app next")}".`,
     );
   }
-  const answers: { name?: string; app?: App } = interactive
+  const answers: { name?: string; starter?: Starter } = interactive
     ? await prompts([
         {
           type: name ? null : "text",
@@ -484,15 +497,15 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
         },
         {
           type: flagApp ? null : "select",
-          name: "app",
+          name: "starter",
           message: "Which framework?",
-          choices: choices.map((starter) => ({ title: starter.title, value: starter.app })),
+          choices: choices.map((starter) => ({ title: starter.title, value: starter })),
         },
       ])
     : {};
 
   const projectName = (name ?? answers.name ?? "my-site").trim();
-  const starter = findStarter(flagApp ?? answers.app ?? choices[0]!.app, ui as Ui);
+  const starter = flagApp ? findStarter(flagApp, ui as Ui) : (answers.starter ?? choices[0]!);
   const pm = (opts.packageManager as PackageManager | undefined) ?? detectInvokingPackageManager();
   if (!projectName) {
     console.log(pc.red("Cancelled."));
@@ -513,7 +526,7 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
   starter.scaffold(folder, parent, pm);
 
   console.log(pc.bold("\nSetting up tenso/ui\n"));
-  await initCommand(dir, { yes: true, nextHint: false });
+  await initCommand(dir, { yes: true, nextHint: false, ui: starter.ui });
   // init guesses app and ui from package.json; create knows them, so it writes them as picked.
   saveConfig(dir, { ...loadConfig(dir), app: starter.app, ui: starter.ui });
   if (opts.theme) {

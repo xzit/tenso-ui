@@ -2,15 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import prompts from "prompts";
 import { pc } from "../colors.js";
-import {
-  appSchema,
-  SUPPORTED_UI,
-  TOKEN_LAYER_ANCHOR,
-  tokenLayerCss,
-  type App,
-  type TensoConfig,
-  type Ui,
-} from "@tenso-ui/core";
+import { SUPPORTED_UI, TOKEN_LAYER_ANCHOR, tokenLayerCss, type App, type TensoConfig, type Ui } from "@tenso-ui/core";
 import {
   aliasSetupHint,
   CONFIG_FILENAME,
@@ -63,29 +55,44 @@ export function detectApp(cwd: string): App {
   return "next";
 }
 
-/** Guesses the component language from package.json, defaulting to React. */
+/**
+ * Guesses the component language from package.json, defaulting to React. An Astro project with React keeps React:
+ * `init --ui astro` picks native components there.
+ */
 export function detectUi(cwd: string): Ui {
   const deps = readDeps(cwd);
   if (deps.react) return "react";
+  if (deps.astro) return "astro";
   if (deps.vue) return "vue";
   if (deps.svelte) return "svelte";
   if (deps["solid-js"]) return "solid";
   return "react";
 }
 
-export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?: boolean } = {}) {
+/** Checks --ui: a language the CLI installs, and native Astro only in an Astro project. */
+function parseUi(value: string, app: App): Ui {
+  if (!SUPPORTED_UI.includes(value as Ui)) {
+    throw new Error(`Unknown ui "${value}". Use one of: ${SUPPORTED_UI.join(", ")}.`);
+  }
+  if (value === "astro" && app !== "astro") throw new Error("--ui astro needs an Astro project.");
+  return value as Ui;
+}
+
+export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?: boolean; ui?: string } = {}) {
   if (configExists(cwd)) {
     // A second run repairs the CSS (moved, deleted or without the token layer) instead of doing nothing,
     // so "Run tenso init" is always an answer to a missing token layer.
     const config = loadConfig(cwd);
+    if (opts.ui && opts.ui !== config.ui) {
+      throw new Error(`${CONFIG_FILENAME} already sets "ui": "${config.ui}". Change it there to use ${opts.ui}.`);
+    }
     const cssPath = path.join(cwd, config.tailwind.css);
     if (existsSync(cssPath) && readFileSync(cssPath, "utf-8").includes(TOKEN_LAYER_ANCHOR)) {
       // Nothing to write, but the checks run again: a second run is how people see whether their fixes took.
       const css = readFileSync(cssPath, "utf-8");
       warnWithoutTailwind(css, config.tailwind.css);
       warnUnlayeredRules(css, config.tailwind.css);
-      if ((config.ui ?? "react") === "react")
-        warnMissingPackages(cwd, config.app ?? detectApp(cwd), config.tailwind.css);
+      warnMissingPackages(cwd, config);
       const projectPaths = readProjectPaths(cwd);
       reportAliases(cwd, config, projectPaths.source, detectAliasPrefix(cwd, projectPaths) !== null);
       console.log(
@@ -95,7 +102,7 @@ export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?:
     }
     console.log(pc.dim(`${CONFIG_FILENAME} already exists. Adding the token layer to ${config.tailwind.css}.`));
     injectTokenLayer(cwd, config.tailwind.css);
-    if ((config.ui ?? "react") === "react") warnMissingPackages(cwd, config.app ?? detectApp(cwd), config.tailwind.css);
+    warnMissingPackages(cwd, config);
     return;
   }
 
@@ -111,17 +118,18 @@ export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?:
   const alias = detectAliasPrefix(cwd, projectPaths);
   const prefix = alias?.prefix ?? "@/";
   const app = detectApp(cwd);
-  const ui = detectUi(cwd);
+  const ui = opts.ui ? parseUi(opts.ui, app) : detectUi(cwd);
   if (!SUPPORTED_UI.includes(ui)) {
     console.log(
       pc.yellow(
-        `⚠ This looks like a ${ui} project. tenso/ui only ships React components for now, so "tenso add" will refuse to install.`,
+        `⚠ This looks like a ${ui} project. tenso/ui only ships React and Astro components for now, so "tenso add" will refuse to install.`,
       ),
     );
   }
 
   const defaults = {
     app,
+    ui,
     css: defaultCssPath(cwd, app),
     componentsAlias: `${prefix}components`,
     uiAlias: `${prefix}components/ui`,
@@ -136,6 +144,13 @@ export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?:
     );
   }
 
+  const apps: { title: string; value: App }[] = [
+    { title: "Next.js (App Router)", value: "next" },
+    { title: "React Router (framework mode)", value: "react-router" },
+    { title: "Astro", value: "astro" },
+    { title: "Single-page app (Vite + React, no router)", value: "spa" },
+    { title: "TanStack Start or TanStack Router (file routes)", value: "tanstack" },
+  ];
   const answers = opts.yes
     ? defaults
     : await prompts([
@@ -143,20 +158,24 @@ export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?:
           type: "select",
           name: "app",
           message: "Which app framework are you using?",
+          choices: apps,
+          initial: apps.findIndex((choice) => choice.value === app),
+        },
+        {
+          type: (prev: App) => (prev === "astro" && !opts.ui ? "select" : null),
+          name: "ui",
+          message: "Which components?",
           choices: [
-            { title: "Next.js (App Router)", value: "next" },
-            { title: "React Router (framework mode)", value: "react-router" },
-            { title: "Astro (with React)", value: "astro" },
-            { title: "Single-page app (Vite + React, no router)", value: "spa" },
-            { title: "TanStack Start or TanStack Router (file routes)", value: "tanstack" },
+            { title: "Native Astro (experimental)", value: "astro" },
+            { title: "React", value: "react" },
           ],
-          initial: appSchema.options.indexOf(app),
+          initial: ui === "react" ? 1 : 0,
         },
         {
           type: "text",
           name: "css",
           message: "Where does your global CSS live?",
-          initial: (prev: string) => defaultCssPath(cwd, prev),
+          initial: (_prev: unknown, values: { app: App }) => defaultCssPath(cwd, values.app),
         },
         { type: "text", name: "componentsAlias", message: "Alias for components", initial: defaults.componentsAlias },
         { type: "text", name: "uiAlias", message: "Alias for primitives", initial: defaults.uiAlias },
@@ -169,9 +188,11 @@ export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?:
     return;
   }
 
+  // Native Astro was only a guess for the detected app; another one picked in the prompt needs React.
+  const pickedUi = (answers.ui as Ui | undefined) ?? (ui === "astro" && answers.app !== "astro" ? "react" : ui);
   const config: TensoConfig = {
     $schema: "https://ui.tenso.co/schema/wireframe.json",
-    ui,
+    ui: pickedUi,
     app: answers.app as App,
     tailwind: { css: answers.css },
     aliases: {
@@ -190,7 +211,7 @@ export async function initCommand(cwd: string, opts: { yes?: boolean; nextHint?:
   console.log(pc.green(`✓ Created ${getConfigPath(cwd)}`));
 
   injectTokenLayer(cwd, config.tailwind.css);
-  if (ui === "react") warnMissingPackages(cwd, config.app ?? app, config.tailwind.css);
+  warnMissingPackages(cwd, config);
   reportAliases(cwd, config, projectPaths.source, alias !== null);
   // create prints its own next steps.
   if (opts.nextHint !== false) {
@@ -248,10 +269,10 @@ function warnWithoutTailwind(css: string, cssRelativePath: string) {
 }
 
 const ASTRO_ADD: Record<PackageManager, string> = {
-  npm: "npx astro add react tailwind",
-  pnpm: "pnpm astro add react tailwind",
-  yarn: "yarn astro add react tailwind",
-  bun: "bunx astro add react tailwind",
+  npm: "npx astro add",
+  pnpm: "pnpm astro add",
+  yarn: "yarn astro add",
+  bun: "bunx astro add",
 };
 
 /**
@@ -260,20 +281,23 @@ const ASTRO_ADD: Record<PackageManager, string> = {
  * breaks the build with no hint why. Checks package.json only; a project without one is
  * left alone.
  */
-function warnMissingPackages(cwd: string, app: App, cssRelativePath: string) {
+function warnMissingPackages(cwd: string, config: TensoConfig) {
+  if (!SUPPORTED_UI.includes(config.ui)) return;
   if (!existsSync(path.join(cwd, "package.json"))) return;
   const deps = readDeps(cwd);
-  const css = readFileSync(path.join(cwd, cssRelativePath), "utf-8");
+  const css = readFileSync(path.join(cwd, config.tailwind.css), "utf-8");
+  const app = config.app ?? detectApp(cwd);
+  const react = config.ui === "react";
   const missing = [
-    ...(deps.react ? [] : ["react"]),
-    ...(app === "astro" && !deps["@astrojs/react"] ? ["@astrojs/react"] : []),
+    ...(react && !deps.react ? ["react"] : []),
+    ...(react && app === "astro" && !deps["@astrojs/react"] ? ["@astrojs/react"] : []),
     // Without the import, warnWithoutTailwind has already said to set Tailwind up.
     ...(!deps.tailwindcss && importsTailwindV4(css) ? ["tailwindcss"] : []),
   ];
   if (missing.length === 0) return;
   const fix =
     app === "astro"
-      ? `Add them with: ${ASTRO_ADD[detectPackageManager(cwd)]}`
+      ? `Add them with: ${ASTRO_ADD[detectPackageManager(cwd)]} ${react ? "react " : ""}tailwind`
       : "Install React 19 and Tailwind CSS v4 (https://tailwindcss.com/docs/installation).";
   console.log(
     pc.yellow(`⚠ package.json has no ${missing.join(", ")}, so the components tenso adds won't build.\n  ${fix}`),

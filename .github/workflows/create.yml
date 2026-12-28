@@ -56,7 +56,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        app: [next, react-router, tanstack, vite, astro]
+        # The second Astro is the one with native components.
+        app: [next, react-router, tanstack, vite, astro, "astro --ui astro"]
     defaults:
       run:
         shell: bash

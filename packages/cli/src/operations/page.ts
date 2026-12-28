@@ -175,7 +175,7 @@ interface AdapterInput {
   page: PageSections;
   /** Whether the page renders inside the shared layout file. */
   inLayout: boolean;
-  /** Blocks that need client-side JavaScript (Astro hydrates them). */
+  /** React blocks that need client-side JavaScript (Astro hydrates them). */
   interactive: Set<string>;
   /** Example props per block, written out in the page; empty for bare blocks. */
   examples: Map<string, RegistryExample>;
@@ -219,7 +219,11 @@ interface Adapter {
 function importLines(names: string[], config: TensoConfig) {
   return [...new Set(names)]
     .sort()
-    .map((name) => `import { ${blockExportName(name)} } from "${config.aliases.blocks}/${name}";`);
+    .map((name) =>
+      config.ui === "astro"
+        ? `import ${blockExportName(name)} from "${config.aliases.blocks}/${name}.astro";`
+        : `import { ${blockExportName(name)} } from "${config.aliases.blocks}/${name}";`,
+    );
 }
 
 /** The blocks as JSX elements, each with its example props when there are any. */

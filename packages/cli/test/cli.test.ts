@@ -311,11 +311,32 @@ describe("init run again", () => {
 });
 
 describe("init and missing packages", () => {
+  test("an Astro project gets native components, or React ones when it has React or asks for them", async () => {
+    const cases: [dependencies: object, ui: string | undefined, expected: string, missing: RegExp][] = [
+      [{ astro: "7" }, undefined, "astro", /has no tailwindcss,[\s\S]*astro add tailwind/],
+      [{ astro: "7", react: "19" }, undefined, "react", /has no @astrojs\/react, tailwindcss/],
+      [{ astro: "7", react: "19" }, "astro", "astro", /has no tailwindcss,/],
+    ];
+    for (const [dependencies, ui, expected, missing] of cases) {
+      const dir = project();
+      writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies }));
+      const output = await captureLog(() => initCommand(dir, { yes: true, ui }));
+      assert.equal(loadConfig(dir).ui, expected);
+      assert.match(output, missing);
+      rmSync(dir, { recursive: true, force: true });
+    }
+    const dir = project();
+    writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { next: "16", react: "19" } }));
+    await assert.rejects(() => initCommand(dir, { yes: true, ui: "astro" }), /needs an Astro project/);
+    await assert.rejects(() => initCommand(dir, { yes: true, ui: "vue" }), /Unknown ui "vue"/);
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   test("names what an Astro project lacks to build the React components, with the astro add command", async () => {
     const dir = project();
     try {
       writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { astro: "5" } }));
-      const output = await captureLog(() => initCommand(dir, { yes: true }));
+      const output = await captureLog(() => initCommand(dir, { yes: true, ui: "react" }));
       assert.match(output, /package\.json has no react, @astrojs\/react, tailwindcss/);
       assert.match(output, /Add them with: \S+ astro add react tailwind/);
     } finally {
@@ -1282,8 +1303,8 @@ describe("create", () => {
     );
     await assert.rejects(createCommand("site", dir, { app: "next", ui: "angular", yes: true }), /Unknown ui "angular"/);
     await assert.rejects(
-      createCommand("site", dir, { app: "astro", ui: "astro", yes: true }),
-      /--ui astro isn't supported with --app astro\. Use: react\./,
+      createCommand("site", dir, { app: "next", ui: "astro", yes: true }),
+      /--ui astro isn't supported with --app next\. Use: react\./,
     );
     await assert.rejects(createCommand("site", dir, { ui: "vue", yes: true }), /--ui vue isn't supported yet/);
     assert.equal(existsSync(path.join(dir, "site")), false, "nothing runs before the pair is checked");

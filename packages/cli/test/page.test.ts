@@ -605,6 +605,26 @@ describe("add page: Astro", () => {
   });
 });
 
+describe("add page: native Astro", () => {
+  test("installs .astro files and writes pages with default imports and no client directives", async () => {
+    const dir = await project({ astro: "7", tailwindcss: "4" });
+    assert.equal(loadConfig(dir).ui, "astro");
+    await quiet(() => addCommand(["theme-script"], dir, { skipInstall: true }));
+    await quiet(() => runLayout(LAYOUT, dir, { skipInstall: true }));
+    await quiet(() => runPage("/", MAIN, dir, { skipInstall: true }));
+
+    const layout = read(dir, "src/layouts/SiteLayout.astro");
+    assert.match(layout, /^import Navbar1 from "@\/components\/blocks\/navbar-1\.astro";$/m);
+    assert.match(layout, /^import ThemeScript from "@\/lib\/theme-script\.astro";$/m);
+    assert.match(layout, /<Navbar1\n\s+logoHref="\/"/);
+    assert.doesNotMatch(layout + read(dir, "src/pages/index.astro"), /client:|import \{/);
+
+    assert.match(read(dir, "components/blocks/navbar-1.astro"), /from "@\/components\/ui\/dialog";/);
+    assert.ok(existsSync(path.join(dir, "components/ui/dialog/index.ts")));
+    assert.ok(!existsSync(path.join(dir, "components/ui/dialog.tsx")));
+  });
+});
+
 describe("add page: single-page app", () => {
   test("writes a page component and says how to render it", async () => {
     const dir = await project(
@@ -656,7 +676,7 @@ describe("presets against a changed registry", () => {
     saveConfig(dir, { ...loadConfig(dir), ui: "vue" });
     await assert.rejects(
       () => quiet(() => addCommand(["hero-1"], dir, { skipInstall: true })),
-      /only installs react components/,
+      /only installs react, astro components/,
     );
   });
 });
