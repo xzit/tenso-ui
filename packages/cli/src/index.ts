@@ -41,7 +41,7 @@ program
   )
   .option(
     "--ui <ui>",
-    "component library: react, or astro for native Astro components (experimental). Defaults to react",
+    "component library: react or astro. Defaults to astro (native components, experimental) in Astro and react in the rest",
   )
   .option("--pm <package-manager>", "pnpm, npm, yarn or bun. Defaults to the one running the CLI")
   .option(

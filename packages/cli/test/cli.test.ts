@@ -1341,6 +1341,14 @@ describe("create", () => {
     assert.equal(findStarter("tanstack", "react").title, "TanStack Start");
   });
 
+  test("without --ui, Astro gets native components and the rest get React", async () => {
+    const { APP_NAMES, findStarter } = await import("../src/commands/create.js");
+    for (const app of Object.keys(APP_NAMES) as (keyof typeof APP_NAMES)[]) {
+      assert.equal(findStarter(app).ui, app === "astro" ? "astro" : "react", app);
+    }
+    assert.equal(findStarter("astro", "react").title, "Astro + React");
+  });
+
   test("checks the theme id before running the starter, leaving no folder behind", async () => {
     const { createCommand } = await import("../src/commands/create.js");
     const dir = mkdtempSync(path.join(tmpdir(), "tenso-create-"));

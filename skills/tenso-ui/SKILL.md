@@ -74,7 +74,7 @@ Copy this checklist and work through it:
 - [ ] 6. Verified: typecheck, build, 375px and 1280px
 ```
 
-1. **Set up.** Call `get_project_config`. If `wireframe.json` is missing, run `npx tenso-ui init --yes` in the project. For a new project, `npx tenso-ui create <folder> --app <next|react-router|tanstack|vite|astro> --yes` runs the official starter and sets everything up; it needs an empty folder. For Astro with no React, add `--ui astro`.
+1. **Set up.** Call `get_project_config`. If `wireframe.json` is missing, run `npx tenso-ui init --yes` in the project. For a new project, `npx tenso-ui create <folder> --app <next|react-router|tanstack|vite|astro> --yes` runs the official starter and sets everything up; it needs an empty folder. `astro` has no React; for React in Astro, add `--ui react`.
 2. **Theme.** Follow [rules/theming.md](rules/theming.md).
 3. **Layout.** With a layout code from the builder, write it once with `add_layout` (`add layout <code>`). If the site already has its own shared header and footer, keep that layout and put the blocks there.
 4. **Blocks.** Find them with `search_items` or the table above, then add them with `add_items` (`add <names...> --yes`). Items returned under `locked` need a Pro license: tell the user, and don't rebuild them by hand.

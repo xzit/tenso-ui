@@ -38,7 +38,7 @@ export const APP_OPTIONS: AppOption[] = [
     icon: siTanstack,
   },
   { value: "vite", flags: "--app vite", title: "Vite", detail: "SPA, no router", icon: siVite },
-  { value: "astro", flags: "--app astro --ui astro", title: "Astro", detail: "Native, experimental", icon: siAstro },
+  { value: "astro", flags: "--app astro", title: "Astro", detail: "Native, experimental", icon: siAstro },
   {
     value: "astro-react",
     flags: "--app astro --ui react",

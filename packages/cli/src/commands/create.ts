@@ -52,6 +52,7 @@ interface Starter {
 /**
  * Every app and ui pair create supports. A new framework or component library
  * is a new row; --app and --ui are checked against this list before anything runs.
+ * The first row of an app is the one it gets without --ui.
  */
 export const STARTERS: Starter[] = [
   { app: "next", ui: "react", title: "Next.js (App Router)", scaffold: scaffoldNext, home: ["src/app/page.tsx"] },
@@ -86,9 +87,9 @@ export const STARTERS: Starter[] = [
   },
 ];
 
-/** The starter for an app and ui, or an error that names what the app supports. */
-export function findStarter(app: App, ui: Ui): Starter {
-  const starter = STARTERS.find((entry) => entry.app === app && entry.ui === ui);
+/** The starter for an app and ui, or the app's first one without ui. Throws an error that names what the app supports. */
+export function findStarter(app: App, ui?: Ui): Starter {
+  const starter = STARTERS.find((entry) => entry.app === app && (ui === undefined || entry.ui === ui));
   if (starter) return starter;
   const supported = STARTERS.filter((entry) => entry.app === app).map((entry) => entry.ui);
   throw new Error(`--ui ${ui} isn't supported with --app ${APP_NAMES[app]}. Use: ${supported.join(", ")}.`);
@@ -103,7 +104,7 @@ export const STARTER_LAYOUT = encodePreset([1, 17]);
 export interface CreateOptions {
   /** App framework: next, react-router, tanstack, vite (or spa) or astro. */
   app?: string;
-  /** Component library: react or astro. Defaults to react, or to the pick in the prompt. */
+  /** Component library: react or astro. Defaults to the app's first starter, or to the pick in the prompt. */
   ui?: string;
   packageManager?: string;
   /** "route=code" pairs, e.g. "/=j9wepu". */
@@ -456,13 +457,13 @@ function isUsableTarget(dir: string) {
 
 export async function createCommand(name: string | undefined, cwd: string, opts: CreateOptions = {}) {
   const flagApp = opts.app === undefined ? undefined : parseApp(opts.app);
-  const ui = opts.ui ?? "react";
-  if (!uiSchema.safeParse(ui).success) {
-    throw new Error(`Unknown ui "${ui}". Use one of: ${uiSchema.options.join(", ")}.`);
+  if (opts.ui !== undefined && !uiSchema.safeParse(opts.ui).success) {
+    throw new Error(`Unknown ui "${opts.ui}". Use one of: ${uiSchema.options.join(", ")}.`);
   }
+  const ui = opts.ui as Ui | undefined;
   // With an app, the pair is checked now; without one, the prompt offers every app, or the ones that support --ui.
-  if (flagApp) findStarter(flagApp, ui as Ui);
-  const choices = STARTERS.filter((starter) => (opts.ui === undefined ? true : starter.ui === ui));
+  const flagStarter = flagApp && findStarter(flagApp, ui);
+  const choices = STARTERS.filter((starter) => ui === undefined || starter.ui === ui);
   if (choices.length === 0) {
     throw new Error(
       `--ui ${ui} isn't supported yet. Use: ${[...new Set(STARTERS.map((entry) => entry.ui))].join(", ")}.`,
@@ -505,7 +506,7 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
     : {};
 
   const projectName = (name ?? answers.name ?? "my-site").trim();
-  const starter = flagApp ? findStarter(flagApp, ui as Ui) : (answers.starter ?? choices[0]!);
+  const starter = flagStarter ?? answers.starter ?? choices[0]!;
   const pm = (opts.packageManager as PackageManager | undefined) ?? detectInvokingPackageManager();
   if (!projectName) {
     console.log(pc.red("Cancelled."));
