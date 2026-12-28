@@ -5,6 +5,8 @@ export interface RegistryFile {
   path: string;
   target: string;
   content: string;
+  /** Component language of the file. Files every language shares have none. */
+  ui?: string;
 }
 
 export interface RegistryItem {
