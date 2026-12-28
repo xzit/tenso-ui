@@ -492,6 +492,22 @@ describe("diff", () => {
 });
 
 describe("items with files for several component languages", () => {
+  test("add warns about a file that takes the import of a component folder", async () => {
+    const dir = project();
+    await initProject(dir);
+    saveConfig(dir, { ...loadConfig(dir), ui: "astro" });
+    const ui = path.join(dir, "components/ui");
+    assert.doesNotMatch(await captureLog(() => addCommand(["button"], dir, { dryRun: true })), /same import/);
+
+    mkdirSync(ui, { recursive: true });
+    writeFileSync(path.join(ui, "button.tsx"), "mine");
+    for (const opts of [{ dryRun: true }, { skipInstall: true }]) {
+      const output = await captureLog(() => addCommand(["button"], dir, opts));
+      assert.match(output, /components\/ui\/button\.tsx has the same import/);
+    }
+    assert.equal(readFileSync(path.join(ui, "button.tsx"), "utf8"), "mine");
+  });
+
   test("add, view and diff only read the project's own", async () => {
     const dir = project();
     await initProject(dir);

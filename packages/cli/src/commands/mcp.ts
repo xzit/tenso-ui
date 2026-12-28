@@ -295,6 +295,7 @@ export function createMcpServer(opts: { cwd: string; version: string }) {
             addedDependencies: plan.addedDependencies,
             locked: plan.locked,
             npmDependencies: plan.npmDependencies,
+            hints: plan.hints,
           });
         }
         const result = await runAdd(names, projectCwd, { overwrite, skipInstall, quiet: true });
@@ -309,6 +310,7 @@ export function createMcpServer(opts: { cwd: string; version: string }) {
           addedDependencies: plan.addedDependencies,
           locked: plan.locked,
           npm: result.npm,
+          hints: plan.hints,
         });
       } catch (err) {
         return toolError(err);

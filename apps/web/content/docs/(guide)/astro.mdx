@@ -112,5 +112,6 @@ import Contact1 from "@/components/blocks/contact-1.astro";
 
 ## Limits
 
+- **Components from shadcn/ui:** a file such as `components/ui/button.tsx` takes the import of the `button` folder, and the build fails. [`add`](/docs/cli#add) names the files to rename or delete.
 - **Hiding an icon:** `null` doesn't hide the default icon of a block, such as `featureIcon`. An empty slot (`<Fragment slot="featureIcon" />`) does, though some blocks keep its space.
 - **The same block twice in a page:** blocks with a form, tabs, questions or a monthly and yearly switch use fixed ids, so two of the same share them. Use two different blocks, or change the ids in your copy.

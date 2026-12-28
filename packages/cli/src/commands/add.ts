@@ -57,6 +57,9 @@ export async function addCommand(
   }
 
   const npmDeps = plan.npmDependencies;
+  const printHints = () => {
+    for (const hint of plan.hints) console.log(pc.yellow(`\n⚠ ${hint}`));
+  };
 
   if (opts.dryRun) {
     console.log(pc.yellow("\n[dry-run] No files were written.\n"));
@@ -75,6 +78,7 @@ export async function addCommand(
     if (npmDeps.length > 0) {
       console.log(pc.dim(`\nRequired npm dependencies: ${npmDeps.join(", ")}`));
     }
+    printHints();
     return;
   }
 
@@ -127,4 +131,5 @@ export async function addCommand(
   } else {
     console.log(pc.green(`\n✓ Done (${count} item${count > 1 ? "s" : ""})`));
   }
+  printHints();
 }

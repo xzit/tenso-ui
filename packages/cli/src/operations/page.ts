@@ -778,7 +778,7 @@ export async function planPage(route: string, code: string, cwd: string, opts: P
     locked,
     files: [plannedFile(output.page, opts.overwrite)],
     inLayout,
-    hints: [...output.hints, ...noLayoutHint],
+    hints: [...output.hints, ...noLayoutHint, ...(add?.hints ?? [])],
     blocked,
   };
 }
@@ -911,7 +911,7 @@ export async function planLayout(code: string, cwd: string, opts: PageOptions = 
     locked,
     file,
     outside: pagesOutsideLayout(adapter, cwd, config),
-    hints: kept ? [] : adapter.layoutHints(cwd, config),
+    hints: kept ? [] : [...adapter.layoutHints(cwd, config), ...(add?.hints ?? [])],
   };
 }
 
