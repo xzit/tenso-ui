@@ -12,7 +12,7 @@ By taking part you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## Setup
 
-You need Node.js 20 or later (the repo is developed on Node 22) and pnpm. Run everything from the repo root.
+You need Node.js 22.12 or later and pnpm. Run everything from the repo root.
 
 ```bash
 pnpm install
