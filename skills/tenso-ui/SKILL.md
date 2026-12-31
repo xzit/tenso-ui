@@ -2,7 +2,7 @@
 name: tenso-ui
 description: Builds and themes websites with tenso/ui, a CLI that copies wireframe primitives and website blocks (navbar, hero, pricing, footer…) into React and Astro projects as code the user owns. Use when the user mentions tenso/ui, tenso-ui or the tenso CLI, when the project has a wireframe.json, or when they ask for a landing page, a page from a preset code, or a theme from ui.tenso.co.
 license: MIT
-compatibility: Needs Node 20+, a React project (Next.js, React Router, TanStack Start, Vite or Astro) or an Astro project without React and network access to npm and ui.tenso.co.
+compatibility: Needs Node 22.12+, a React project (Next.js, React Router, TanStack Start, Vite or Astro) or an Astro project without React and network access to npm and ui.tenso.co.
 allowed-tools: Bash(npx tenso-ui *), Bash(pnpm dlx tenso-ui *), Bash(pnpm exec tenso *), Bash(yarn tenso *), Bash(bunx tenso-ui *), Bash(bun run tenso *)
 ---
 

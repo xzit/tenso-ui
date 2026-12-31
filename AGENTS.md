@@ -20,7 +20,7 @@ Each part of the repo has its own AGENTS.md with the details. The closest one to
 
 ## Setup and commands
 
-pnpm workspace, Node 20+ (developed on Node 22). Run everything from the repo root.
+pnpm workspace, Node 22.12+. Run everything from the repo root.
 
 ```bash
 pnpm install
