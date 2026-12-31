@@ -470,6 +470,50 @@ describe("diff", () => {
   });
 });
 
+describe("items with files for several component languages", () => {
+  test("add, view and diff only read the project's own", async () => {
+    const dir = project();
+    await initProject(dir);
+    const registry = path.join(dir, "registry");
+    mkdirSync(registry);
+    const item = {
+      name: "box",
+      type: "registry:ui",
+      ui: ["react", "astro"],
+      files: [
+        { path: "box.tsx", content: "react", target: "{{ui}}/box.tsx", ui: "react" },
+        { path: "box.astro", content: "astro", target: "{{ui}}/box.astro", ui: "astro" },
+        { path: "box.ts", content: "shared", target: "{{ui}}/box.ts" },
+      ],
+    };
+    writeFileSync(path.join(registry, "box.json"), JSON.stringify(item));
+    writeFileSync(path.join(registry, "index.json"), JSON.stringify([{ ...item, files: undefined }]));
+    const config = { ...loadConfig(dir), registries: { "@tenso-ui": pathToFileURL(registry).href + "/{name}.json" } };
+    saveConfig(dir, config);
+
+    await addCommand(["box"], dir, { skipInstall: true });
+    assert.ok(!existsSync(path.join(dir, "components/ui/box.astro")));
+
+    const [viewed] = JSON.parse(await captureLog(() => viewCommand(["box"], dir, { json: true })));
+    assert.deepEqual(
+      viewed.files.map((file: { content: string }) => file.content),
+      ["react", "shared"],
+    );
+
+    for (const names of [["box"], []]) {
+      const { files } = await computeDiff(names, dir);
+      assert.deepEqual(
+        files.map((file) => [file.target, file.status]),
+        [
+          ["{{ui}}/box.tsx", "unchanged"],
+          ["{{ui}}/box.ts", "unchanged"],
+        ],
+      );
+    }
+    rmSync(dir, { recursive: true, force: true });
+  });
+});
+
 describe("safety", () => {
   test("refuses targets outside the project", () => {
     const config = loadConfig(cwd);

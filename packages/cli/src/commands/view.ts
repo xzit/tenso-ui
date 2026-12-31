@@ -2,7 +2,7 @@ import { pc } from "../colors.js";
 import { hasProAccess } from "../auth.js";
 import type { RegistryItem } from "@tenso-ui/core";
 import { loadConfigOrDefault } from "../config.js";
-import { resolveContentPlaceholders } from "../installer.js";
+import { filesForUi, resolveContentPlaceholders } from "../installer.js";
 import { fetchProItemNames, fetchRegistryItem, proLockedMessage } from "../registry-client.js";
 
 /**
@@ -18,7 +18,7 @@ export async function viewCommand(names: string[], cwd: string, opts: { json?: b
     const item = await fetchRegistryItem(name, config, { pro: pro.has(name) });
     items.push({
       ...item,
-      files: item.files.map((file) => ({
+      files: filesForUi(item, config).map((file) => ({
         ...file,
         target: resolveContentPlaceholders(file.target, config),
         content: resolveContentPlaceholders(file.content, config),

@@ -8,6 +8,7 @@ import { decodePreset, encodePreset, uiSchema, type App, type Ui } from "@tenso-
 import { defaultConfig, loadConfig, saveConfig } from "../config.js";
 import { pageComponentName, resolveLayout, routeSegments } from "../operations/page.js";
 import { addThemeScript } from "../operations/theme-script.js";
+import { assertNodeVersion } from "../node-version.js";
 import { parseJsonc } from "../project-paths.js";
 import { resolveTheme } from "../theme-client.js";
 import { addCommand } from "./add.js";
@@ -47,6 +48,8 @@ interface Starter {
   scaffold(name: string, parent: string, pm: PackageManager): void;
   /** Files of the starter that answer "/", and what only they use, replaced by a page for "/". */
   home: string[];
+  /** npm package of a framework that doesn't start on a Node.js it doesn't support, so create checks it first. */
+  strictNode?: string;
 }
 
 /**
@@ -70,7 +73,14 @@ export const STARTERS: Starter[] = [
     home: ["src/routes/index.tsx"],
   },
   { app: "spa", ui: "react", title: "Vite + React (single page, no router)", scaffold: scaffoldVite, home: [] },
-  { app: "astro", ui: "react", title: "Astro + React", scaffold: scaffoldAstro, home: ["src/pages/index.astro"] },
+  {
+    app: "astro",
+    ui: "react",
+    title: "Astro + React",
+    scaffold: scaffoldAstro,
+    home: ["src/pages/index.astro"],
+    strictNode: "astro",
+  },
 ];
 
 /** The starter for an app and ui, or an error that names what the app supports. */
@@ -506,6 +516,7 @@ export async function createCommand(name: string | undefined, cwd: string, opts:
     );
   }
   assertPackageManager(pm);
+  if (starter.strictNode) assertNodeVersion(starter.strictNode);
   const parent = path.dirname(dir);
   const folder = path.basename(dir);
 

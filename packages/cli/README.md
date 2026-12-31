@@ -8,7 +8,7 @@ Docs and the full catalog: https://ui.tenso.co
 
 ## Requirements
 
-- Node.js 20 or later
+- Node.js 22.12 or later
 - React with Tailwind CSS v4 (Next.js App Router, React Router, TanStack Start, Astro or Vite)
 - A path alias in `tsconfig.json`, such as `"@/*": ["./src/*"]` (the
   create-next-app default)
