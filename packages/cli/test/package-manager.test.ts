@@ -29,15 +29,17 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-/** Puts a pnpm that runs `script` first on the PATH. */
-function fakePnpm(script: string) {
+/** Puts a `name` command that runs `script` first on the PATH. */
+function fakeBin(name: string, script: string) {
   const bin = path.join(root, "bin");
-  mkdirSync(bin);
-  const file = path.join(bin, "pnpm");
+  mkdirSync(bin, { recursive: true });
+  const file = path.join(bin, name);
   writeFileSync(file, `#!/bin/sh\n${script}\n`);
   chmodSync(file, 0o755);
   process.env.PATH = `${bin}${path.delimiter}${originalPath}`;
 }
+
+const fakePnpm = (script: string) => fakeBin("pnpm", script);
 
 /** How pnpm 11 ends an install that left build scripts out. */
 const IGNORED_BUILDS = `[ "$pnpm_config_strict_dep_builds" = false ]`;
@@ -92,6 +94,8 @@ esac`;
 
   beforeEach(() => {
     process.env[REGISTRY_ENV] = `${pathToFileURL(registryDir).href}{name}.json`;
+    // create asks npm which Node.js Astro needs; answering here keeps the tests offline.
+    fakeBin("npm", "echo '>=20'");
   });
 
   test("build scripts that pnpm left out don't stop it, not even inside astro add", async () => {
@@ -103,5 +107,19 @@ esac`;
   test("an install that fails stops it", async () => {
     fakePnpm(astroPnpm("exit 1"));
     await assert.rejects(create(), /pnpm install" exited with code 1/);
+  });
+
+  test("a Node.js that Astro refuses stops it before the starter runs", async () => {
+    fakePnpm(astroPnpm(IGNORED_BUILDS));
+    fakeBin("npm", "echo '>=999.1.0'");
+    await assert.rejects(create(), /astro needs Node\.js >=999\.1\.0, and this is .*--app/);
+    assert.equal(existsSync(path.join(root, "site")), false);
+  });
+
+  test("a Node.js requirement that npm can't tell doesn't stop it", async () => {
+    fakePnpm(astroPnpm(IGNORED_BUILDS));
+    fakeBin("npm", "exit 1");
+    await create();
+    assert.ok(existsSync(path.join(root, "site/wireframe.json")));
   });
 });
