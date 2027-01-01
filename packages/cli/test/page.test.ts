@@ -520,11 +520,11 @@ describe("add page: TanStack", () => {
     assert.equal(loadConfig(dir).app, "tanstack");
     assert.equal(loadConfig(dir).tailwind.css, "src/styles.css");
     const { result } = await quiet(() => runPage("/docs/intro", PAGE, dir, { skipInstall: true, content: false }));
-    const page = read(dir, "src/routes/docs/intro.tsx");
+    const page = read(dir, "src/routes/docs/intro/index.tsx");
     assert.match(page, /^import \{ createFileRoute \} from "@tanstack\/react-router";/);
     assert.match(
       page,
-      /export const Route = createFileRoute\("\/docs\/intro"\)\(\{\n  head: \(\) => \(\{ meta: \[\{ title: "Intro" \}\] \}\),\n  component: DocsIntroPage,\n\}\);/,
+      /export const Route = createFileRoute\("\/docs\/intro\/"\)\(\{\n  head: \(\) => \(\{ meta: \[\{ title: "Intro" \}\] \}\),\n  component: DocsIntroPage,\n\}\);/,
     );
     assert.match(page, /\nfunction DocsIntroPage\(\) \{/, "the component isn't exported: the route reads it");
     assert.match(page, /<Navbar1 \/>\n      <main>/);
@@ -541,7 +541,7 @@ describe("add page: TanStack", () => {
     assert.match(layoutFile, /<Navbar1 \/>\n      <main><Outlet \/><\/main>\n      <Footer1 \/>/);
     assert.deepEqual(
       layout.plan.outside.map((file) => path.relative(dir, file)),
-      ["src/routes/pricing.tsx"],
+      ["src/routes/pricing/index.tsx"],
       "the layout route itself isn't a page outside the layout",
     );
 
@@ -550,10 +550,39 @@ describe("add page: TanStack", () => {
     assert.match(home, /createFileRoute\("\/_site\/"\)/);
     assert.doesNotMatch(home, /<main>/);
     await quiet(() => runPage("/about", MAIN, dir, { skipInstall: true }));
-    assert.match(read(dir, "src/routes/_site/about.tsx"), /createFileRoute\("\/_site\/about"\)/);
+    assert.match(read(dir, "src/routes/_site/about/index.tsx"), /createFileRoute\("\/_site\/about\/"\)/);
 
     // The page added before the layout answers the same URL as one inside it.
-    await assert.rejects(() => planPage("/pricing", PAGE, dir), /src\/routes\/pricing\.tsx already answers \/pricing/);
+    await assert.rejects(
+      () => planPage("/pricing", PAGE, dir),
+      /src\/routes\/pricing\/index\.tsx already answers \/pricing/,
+    );
+  });
+
+  test("a page never becomes the parent of the pages under its route", async () => {
+    const dir = await tanstack();
+    await quiet(() => runLayout(LAYOUT, dir, { skipInstall: true }));
+    // Both orders: the parent's URL first, and last.
+    for (const route of ["/shop", "/shop/product", "/docs/intro", "/docs"]) {
+      await quiet(() => runPage(route, MAIN, dir, { skipInstall: true }));
+      assert.ok(read(dir, `src/routes/_site${route}/index.tsx`).includes(`createFileRoute("/_site${route}/")`));
+      assert.ok(!existsSync(path.join(dir, `src/routes/_site${route}.tsx`)), `${route} isn't a parent route`);
+    }
+  });
+
+  test("a page in the shop.tsx form is a conflict, and a hint for the pages under it", async () => {
+    const dir = await tanstack();
+    const flat = path.join(dir, "src/routes/shop.tsx");
+    writeFileSync(flat, `export const Route = createFileRoute("/shop")({ component: Shop });`);
+    await assert.rejects(() => planPage("/shop", MAIN, dir), /src\/routes\/shop\.tsx already answers \/shop/);
+    const hint = "src/routes/shop.tsx has no <Outlet />, so it would show instead of /shop/product.";
+    const hints = async () => (await planPage("/shop/product", MAIN, dir)).hints;
+    assert.ok((await hints()).some((line) => line.startsWith(hint)));
+
+    // A parent that renders its child routes is fine as it is.
+    writeFileSync(flat, `export const Route = createFileRoute("/shop")({ component: () => <Outlet /> });`);
+    assert.ok(!(await hints()).some((line) => line.includes("<Outlet />")));
+    assert.equal((await planPage("/shop", MAIN, dir, { dryRun: true })).blocked, null);
   });
 
   test("names the routes folder when it isn't there", async () => {

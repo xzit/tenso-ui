@@ -545,11 +545,26 @@ const TANSTACK_ROUTES = "src/routes";
 /** The pathless layout route: its folder groups the pages inside the layout without adding to their URL. */
 const TANSTACK_LAYOUT = "_site";
 
-/** Route file and route id for a page, inside the layout or not: "/pricing" or "/_site/pricing", "/" or "/_site/". */
+/**
+ * Route file and route id for a page, inside the layout or not: "pricing/index.tsx" and "/pricing/", or
+ * "_site/pricing/index.tsx" and "/_site/pricing/". Always an index route: shop.tsx would be the parent of
+ * shop/product.tsx, and a parent without an <Outlet /> shows itself at /shop/product.
+ */
 function tanstackRoute(segments: string[], inLayout: boolean) {
   const parts = [...(inLayout ? [TANSTACK_LAYOUT] : []), ...segments];
-  const id = `/${parts.join("/")}${inLayout && segments.length === 0 ? "/" : ""}`;
-  return { file: `${[...parts, ...(segments.length === 0 ? ["index"] : [])].join("/")}.tsx`, id };
+  return { file: [...parts, "index.tsx"].join("/"), id: `/${parts.map((part) => `${part}/`).join("")}` };
+}
+
+/**
+ * The shop.tsx form of a route, when it holds a page: a component with no <Outlet />. Without a component, or with
+ * an <Outlet />, the file is a parent that renders the routes of its folder, and is fine next to them.
+ */
+function tanstackFlatPage(routes: string, segments: string[], inLayout: boolean) {
+  if (segments.length === 0) return null;
+  const file = path.join(routes, ...(inLayout ? [TANSTACK_LAYOUT] : []), ...segments) + ".tsx";
+  if (!existsSync(file)) return null;
+  const source = readFileSync(file, "utf-8");
+  return /\bcomponent\b/.test(source) && !/\bOutlet\b/.test(source) ? file : null;
 }
 
 const tanstackAdapter: Adapter = {
@@ -564,6 +579,16 @@ const tanstackAdapter: Adapter = {
     const route = tanstackRoute(input.segments, input.inLayout);
     const other = tanstackRoute(input.segments, !input.inLayout);
     const otherPath = path.join(routes, other.file);
+    const conflicts = [
+      existsSync(otherPath) ? otherPath : null,
+      tanstackFlatPage(routes, input.segments, input.inLayout),
+      tanstackFlatPage(routes, input.segments, !input.inLayout),
+    ].filter((file) => file !== null);
+    // Only a hint: the component may render its <Outlet /> in another file.
+    const parents = input.segments
+      .map((_, i) => tanstackFlatPage(routes, input.segments.slice(0, i), input.inLayout))
+      .filter((file) => file !== null)
+      .map((file) => path.relative(input.cwd, file));
     return {
       page: {
         kind: "page",
@@ -582,8 +607,14 @@ const tanstackAdapter: Adapter = {
           { exported: false },
         ),
       },
-      hints: [`The router plugin adds the route to src/routeTree.gen.ts the next time dev or build runs.`],
-      conflicts: existsSync(otherPath) ? [otherPath] : [],
+      hints: [
+        `The router plugin adds the route to src/routeTree.gen.ts the next time dev or build runs.`,
+        ...parents.map(
+          (file) =>
+            `${file} has no <Outlet />, so it would show instead of ${input.route}. Move it to ${file.replace(/\.tsx$/, "/index.tsx")}.`,
+        ),
+      ],
+      conflicts,
     };
   },
   buildLayout: (input) =>
