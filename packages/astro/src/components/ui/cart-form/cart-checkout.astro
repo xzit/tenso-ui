@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Button, ButtonLink } from "@/components/ui/button";
+
+interface Props {
+  /** Text of the button. */
+  label: string;
+  /** Where the button goes: a URL or an Astro action, which gets a POST request. */
+  action?: HTMLAttributes<"form">["action"];
+  /** URL of the checkout, when it's a plain link. Used in place of `action`. */
+  href?: string;
+  /** `id` of the form, for fields elsewhere on the page that set it as their `form`. */
+  id?: string;
+}
+
+const { label, action, href, id } = Astro.props;
+---
+
+{href ? (
+  <ButtonLink href={href} size="lg" class="w-full">
+    {label}
+  </ButtonLink>
+) : (
+  <form id={id} action={action} method={action ? "post" : undefined}>
+    <Button type="submit" size="lg" class="w-full">
+      {label}
+    </Button>
+  </form>
+)}

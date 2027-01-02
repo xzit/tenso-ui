@@ -1,0 +1,72 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { CartItem } from "./cart";
+
+const quantityButton =
+  "flex h-full w-10 cursor-pointer items-center justify-center hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring active:bg-muted-hover disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4";
+
+/**
+ * The quantity of a line, between two buttons. They send `item` with `intent=decrease` or `intent=increase`, and not
+ * the new number, so fast presses all count.
+ */
+interface Props {
+  /** The line of the cart. */
+  item: CartItem;
+  /** Where the change goes: a URL or an Astro action, which gets a POST request. */
+  action?: HTMLAttributes<"form">["action"];
+}
+
+const { item, action } = Astro.props;
+// Without an action there is nowhere to send a change, so the sample cart stays still.
+const type = action ? "submit" : "button";
+---
+
+<form action={action} method={action ? "post" : undefined}>
+  <input type="hidden" name="item" value={item.id} />
+  <div
+    data-slot="cart-form-quantity"
+    role="group"
+    aria-label={`Quantity of ${item.name}`}
+    class="inline-flex h-10 items-center overflow-hidden rounded-field border-(length:--border-width-control) border-field-edge border-b-field-bottom bg-field text-sm text-foreground"
+  >
+    <button
+      type={type}
+      name="intent"
+      value="decrease"
+      aria-label="Decrease"
+      disabled={item.quantity <= 1}
+      class={quantityButton}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M5 12h14" />
+      </svg>
+    </button>
+    <output class="min-w-10 text-center tabular-nums">{item.quantity}</output>
+    <button
+      type={type}
+      name="intent"
+      value="increase"
+      aria-label="Increase"
+      disabled={item.maxQuantity !== undefined && item.quantity >= item.maxQuantity}
+      class={quantityButton}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+  </div>
+</form>

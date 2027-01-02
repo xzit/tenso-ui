@@ -1,0 +1,49 @@
+---
+import { Avatar } from "@/components/ui/avatar";
+import Container from "@/components/ui/container.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** The quote. Shows sample text when left out. */
+  quote?: string;
+  /** Name of the person. Shows sample text when left out. */
+  name?: string;
+  /** Role or company, next to the name. Shows sample text when left out. */
+  role?: string;
+  /** Photo URL of the person. Shows `initials` when left out. */
+  image?: string;
+  /** Shown in the avatar when there is no `image`. Shows a person icon when left out too. */
+  initials?: string;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  quote = "We launched our new course page in a weekend. Sign-ups doubled in the first month, and we didn't touch a line of custom CSS.",
+  name = "Full name",
+  role = "Founder, Company",
+  image,
+  initials = "FN",
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="testimonials" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container size="md">
+    <figure class="flex flex-col items-center gap-8 text-center">
+      <slot name="logo">
+        <span class="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Company</span>
+      </slot>
+      <blockquote class="font-heading text-subtitle font-(--heading-weight) tracking-(--heading-tracking) text-foreground text-balance">
+        “{quote}”
+      </blockquote>
+      <figcaption class="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+        <Avatar size="lg" src={image} alt={image ? name : ""} fallback={initials} />
+        <span class="flex flex-col sm:items-start">
+          <span class="font-semibold text-foreground">{name}</span>
+          {role && <span class="text-sm text-muted-foreground">{role}</span>}
+        </span>
+      </figcaption>
+    </figure>
+  </Container>
+</section>

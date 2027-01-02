@@ -13,7 +13,7 @@ seoDescription: "Trail of links from the home page to the current page. A free T
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -42,6 +42,35 @@ export default function Page() {
     </Breadcrumb>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+---
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/shop">Shop</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Linen shirt</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
 ```
 
 End the trail with `BreadcrumbPage`, which marks the current page for screen readers.

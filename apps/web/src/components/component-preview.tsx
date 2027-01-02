@@ -10,6 +10,12 @@ import { DocsPreview } from "~/components/preview/docs-preview";
 import { PACKAGE_MANAGER_GROUP, PACKAGE_MANAGERS } from "~/lib/package-managers";
 import { getRegistryItem, withDefaultAliases } from "~/lib/registry";
 
+/** Component languages an item has source for, each in a tab. */
+const SOURCES = [
+  { ui: "react", title: "React" },
+  { ui: "astro", title: "Astro" },
+];
+
 /**
  * Live preview and source of a registry item. `height` is the starting height; the frame then
  * follows its content.
@@ -17,7 +23,7 @@ import { getRegistryItem, withDefaultAliases } from "~/lib/registry";
 export async function ComponentPreview({ name, height = 360 }: { name: string; height?: number }) {
   const item = await getRegistryItem(name);
   return (
-    <Tabs items={["Preview", "Code"]}>
+    <Tabs items={["Preview", ...SOURCES.map((source) => source.title)]}>
       <Tab value="Preview" className="p-0">
         <DocsPreview
           name={name}
@@ -26,16 +32,20 @@ export async function ComponentPreview({ name, height = 360 }: { name: string; h
           viewports={item.type === "registry:block"}
         />
       </Tab>
-      <Tab value="Code">
-        {item.files.map((file) => (
-          <ServerCodeBlock
-            key={file.target}
-            lang="tsx"
-            code={withDefaultAliases(file.content)}
-            codeblock={{ title: withDefaultAliases(file.target) }}
-          />
-        ))}
-      </Tab>
+      {SOURCES.map(({ ui, title }) => (
+        <Tab key={ui} value={title}>
+          {item.files
+            .filter((file) => !file.ui || file.ui === ui)
+            .map((file) => (
+              <ServerCodeBlock
+                key={file.target}
+                lang={file.target.split(".").at(-1)!}
+                code={withDefaultAliases(file.content)}
+                codeblock={{ title: withDefaultAliases(file.target) }}
+              />
+            ))}
+        </Tab>
+      ))}
     </Tabs>
   );
 }

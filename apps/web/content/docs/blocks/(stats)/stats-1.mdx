@@ -14,7 +14,7 @@ seoDescription: "Heading over four large numbers with labels and short descripti
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Stats1 } from "@/components/blocks/stats-1";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Stats1 from "@/components/blocks/stats-1.astro";
+---
+
+<Stats1
+  title="Built for growing stores"
+  stats={[
+    { value: "2,000+", label: "Stores" },
+    { value: "98%", label: "Uptime" },
+    { value: "24/7", label: "Support" },
+  ]}
+/>
 ```
 
 ## Props

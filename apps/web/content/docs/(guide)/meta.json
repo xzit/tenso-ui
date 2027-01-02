@@ -9,10 +9,15 @@
     "cli",
     "theming",
     "pages",
-    "mcp",
-    "skills",
     "wireframe-json",
     "contract",
+    "---Frameworks---",
+    "react",
+    "astro",
+    "---AI agents---",
+    "mcp",
+    "skills",
+    "---",
     "[RotateCcwClock][Changelog](/docs/changelog)"
   ]
 }

@@ -14,7 +14,7 @@ seoDescription: "404 page with the message and buttons next to an image. Built w
 
 ## Usage
 
-```tsx title="app/not-found.tsx"
+```tsx title="app/not-found.tsx" tab="React" tab-group="ui"
 import { NotFound3 } from "@/components/blocks/not-found-3";
 
 export default function NotFound() {
@@ -24,6 +24,16 @@ export default function NotFound() {
     />
   );
 }
+```
+
+```astro title="src/pages/404.astro" tab="Astro"
+---
+import NotFound3 from "@/components/blocks/not-found-3.astro";
+---
+
+<NotFound3>
+  <img slot="media" src="/lost.svg" alt="" class="w-full" />
+</NotFound3>
 ```
 
 In Next.js, return it from `app/not-found.tsx`, so your layout keeps the navbar and footer around it.

@@ -14,7 +14,7 @@ seoDescription: "Left-aligned page heading with breadcrumbs, description and act
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Header2 } from "@/components/blocks/header-2";
 
 export default function Page() {
@@ -27,6 +27,19 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Header2 from "@/components/blocks/header-2.astro";
+---
+
+<Header2
+  breadcrumbs={[{ label: "Home", href: "/" }, { label: "Help", href: "/help" }, { label: "Orders" }]}
+  title="Orders"
+  description="Track, change or return an order."
+  actions={[{ label: "Contact support", href: "/contact" }]}
+/>
 ```
 
 ## Props

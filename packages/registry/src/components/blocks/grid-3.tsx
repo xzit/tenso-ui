@@ -1,7 +1,6 @@
-import * as React from "react";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
 
 const spanClasses = {
@@ -11,8 +10,8 @@ const spanClasses = {
 };
 
 export interface GridTile {
-  /** Image of the tile. It fills the tile, so give it `size-full object-cover`. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Image of the tile: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
   /** Text over the bottom of the tile, also read as the image's caption. */
   caption?: string;
   /** Makes the tile larger: `wide` takes two columns, `tall` two rows and `large` both. Tiles without it take one cell. */
@@ -59,7 +58,7 @@ export function Grid3({
           {tiles.map((tile, index) => {
             const figure = (
               <figure className="relative size-full overflow-hidden rounded-lg">
-                {tile.image ?? <Placeholder className="aspect-auto h-full" />}
+                <Media source={tile.image} className="aspect-auto h-full" />
                 {tile.caption && (
                   <figcaption className="absolute bottom-3 left-3 rounded-md bg-background/85 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-sm">
                     {tile.caption}

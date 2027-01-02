@@ -14,7 +14,7 @@ seoDescription: "Signup card with a list of benefits, an email form and an image
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Newsletter3 } from "@/components/blocks/newsletter-3";
 import { subscribe } from "./actions";
 
@@ -28,6 +28,20 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Newsletter3 from "@/components/blocks/newsletter-3.astro";
+---
+
+<Newsletter3
+  title="The course notes, free"
+  benefits={["A lesson every week", "Templates you can copy"]}
+  action="/api/subscribe"
+>
+  <img slot="media" src="/newsletter.jpg" alt="" class="size-full object-cover" />
+</Newsletter3>
 ```
 
 It takes `error` and `value` as [Newsletter 1](/docs/blocks/newsletter-1#say-how-it-went) does.

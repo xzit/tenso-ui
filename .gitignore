@@ -19,3 +19,9 @@ packages/cli/skills/
 
 # pnpm pack output
 *.tgz
+
+# Astro types
+.astro/
+
+# Examples of the docs, written by the Astro tests
+packages/astro/test/site/pages/docs-example-*.astro

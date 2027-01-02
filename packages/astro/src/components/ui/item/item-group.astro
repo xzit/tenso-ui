@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+/** A list of items, as a `<ul>`. Give each `Item` in it `as="li"`. */
+type Props = HTMLAttributes<"ul">;
+
+const { class: className, "data-slot": slot = "item-group", ...props } = Astro.props;
+---
+
+<ul data-slot={slot} class={cn("divide-y divide-border", className)} {...props}>
+  <slot />
+</ul>

@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+const listVariants = {
+  pills: "inline-flex w-fit items-center gap-1 rounded-lg bg-muted p-1",
+  underline: "flex w-full items-center gap-6 shadow-[inset_0_-1px_0_var(--color-border)]",
+};
+
+export type TabsListVariant = keyof typeof listVariants;
+
+interface Props extends HTMLAttributes<"div"> {
+  /**
+   * `pills` puts the triggers on a muted track. `underline` draws a line under the open tab.
+   * @defaultValue "pills"
+   */
+  variant?: TabsListVariant;
+}
+
+const { variant = "pills", class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="tabs-list"
+  data-variant={variant}
+  role="tablist"
+  class={cn("group/tabs-list overflow-x-auto", listVariants[variant], className)}
+  {...props}
+>
+  <slot />
+</div>

@@ -14,7 +14,7 @@ seoDescription: "Centered 404 page with a large code, a message and two buttons.
 
 ## Usage
 
-```tsx title="app/not-found.tsx"
+```tsx title="app/not-found.tsx" tab="React" tab-group="ui"
 import { NotFound1 } from "@/components/blocks/not-found-1";
 
 export default function NotFound() {
@@ -25,6 +25,17 @@ export default function NotFound() {
     />
   );
 }
+```
+
+```astro title="src/pages/404.astro" tab="Astro"
+---
+import NotFound1 from "@/components/blocks/not-found-1.astro";
+---
+
+<NotFound1
+  description="This page may have moved. Head back home or write to us."
+  secondaryCta={{ label: "Write to us", href: "/contact" }}
+/>
 ```
 
 In Next.js, return it from `app/not-found.tsx`, so your layout keeps the navbar and footer around it.

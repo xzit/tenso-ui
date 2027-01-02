@@ -42,7 +42,7 @@ Creates a new project with tenso/ui set up.
 <CliCommand args="create my-site" />
 
 ```bash
-tenso create [name] [--app next|react-router|tanstack|vite|astro] [--ui react] [--layout <code>] [--page <route=code>...]
+tenso create [name] [--app next|react-router|tanstack|vite|astro] [--ui react|astro] [--layout <code>] [--page <route=code>...]
              [--theme <id>] [--pm pnpm|npm|yarn|bun] [--no-content] [--no-example] [--yes]
 ```
 
@@ -53,7 +53,7 @@ The CLI needs Node.js 22.12 or later, and a framework can ask for a newer one. A
 | Option | What it does |
 | --- | --- |
 | `--app` | The framework: `next` (App Router), `react-router` (framework mode), `tanstack` (TanStack Start), `vite` (single page, no router) or `astro`. Without it, you pick from a list. It is stored as [`app`](/docs/wireframe-json#ui-and-app). |
-| `--ui` | The component library, stored as [`ui`](/docs/wireframe-json#ui-and-app). Defaults to `react`, the only one for now. |
+| `--ui` | The component library, stored as [`ui`](/docs/wireframe-json#ui-and-app). Defaults to `astro` with `--app astro`, for [native components](/docs/astro), and to `react` in the rest. For React in Astro, pass `--ui react`. |
 | `--layout` | Writes the shared [layout](/docs/pages#layouts) from a layout code, as [`add layout`](#add-layout) does, before the pages. |
 | `--page` | Adds a page from a [preset code](/docs/pages) instead of the default home page. Repeat it for more pages: `--page /=j9wepu --page /pricing=GpU5c2`. |
 | `--theme` | Applies a [theme](/docs/theming) by id instead of the neutral default. |
@@ -69,17 +69,18 @@ Routes and codes are joined with `=`, because `:` starts a dynamic segment in Re
 Creates `wireframe.json` and adds the token layer to your global CSS.
 
 ```bash
-tenso init [--yes]
+tenso init [--ui react|astro] [--yes]
 ```
 
 | Option | What it does |
 | --- | --- |
+| `--ui` | The component library. Without it, `astro` in an Astro project with no React, and `react` in the rest. |
 | `--yes` | Accepts the defaults without prompts. Without it, `init` needs a terminal and stops with an error instead of waiting. |
 
 It detects your app from `package.json` and stores it as `app` (see [wireframe.json](/docs/wireframe-json#ui-and-app)). It still sets up the project, but warns you when:
 
 - Your CSS doesn't import Tailwind CSS v4 (`@import "tailwindcss";`).
-- `package.json` has no `react`, no `tailwindcss` while your CSS imports it, or, in Astro, no `@astrojs/react`. For Astro it prints the `astro add react tailwind` command.
+- `package.json` has no `tailwindcss` while your CSS imports it or, for React components, no `react` (and `@astrojs/react` in Astro). For Astro it prints the `astro add` command.
 - Your CSS has styles outside a layer, such as the `:root` and `body` rules of a framework's starter. They win over the token layer, so delete them or move them into `@layer base`.
 - No `paths` alias in `tsconfig.json` (or `tsconfig.app.json`, `jsconfig.json`) matches `@/*`. It prints the line to add, and for Vite the `resolve.alias` too; `add` won't write files until it's there.
 

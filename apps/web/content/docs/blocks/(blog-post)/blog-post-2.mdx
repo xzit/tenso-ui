@@ -14,7 +14,7 @@ seoDescription: "Centered article with a wide cover, tags and an author box at t
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { BlogPost2 } from "@/components/blocks/blog-post-2";
 import Content from "./post.mdx";
 
@@ -31,6 +31,23 @@ export default function Page() {
     </BlogPost2>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import BlogPost2 from "@/components/blocks/blog-post-2.astro";
+import { Content } from "../posts/second-store.md";
+---
+
+<BlogPost2
+  title="How we opened our second store"
+  category="Stories"
+  author={{ name: "Ana López", role: "Founder", image: "/team/ana.jpg" }}
+  date="Jan 15, 2027"
+  tags={[{ label: "Retail", href: "/blog/tags/retail" }]}
+>
+  <Content />
+</BlogPost2>
 ```
 
 The body in `children` is styled through the `prose` part, with no typography plugin.

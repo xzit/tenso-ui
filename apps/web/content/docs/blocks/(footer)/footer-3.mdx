@@ -14,7 +14,7 @@ seoDescription: "Footer with link columns, a newsletter form, and social icons i
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Footer3 } from "@/components/blocks/footer-3";
 import { subscribe } from "./actions";
 import { InstagramIcon } from "./icons";
@@ -29,6 +29,18 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Footer3 from "@/components/blocks/footer-3.astro";
+import InstagramIcon from "../icons/instagram.svg";
+---
+
+<Footer3
+  newsletter={{ title: "Stay in the loop", action: "/api/subscribe" }}
+  social={[{ label: "Instagram", href: "https://instagram.com/yourshop", icon: InstagramIcon }]}
+/>
 ```
 
 Until you pass an `icon`, each social link shows a dashed circle. Use an inline SVG that draws with `currentColor`, such as one from [Simple Icons](https://simpleicons.org), so it takes the link's color on hover. The newsletter takes `error` and `value` as [Newsletter 1](/docs/blocks/newsletter-1#say-how-it-went) does.

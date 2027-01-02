@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+export type AlertVariant = keyof typeof variants;
+
+const variants = {
+  default: "border-border bg-surface text-foreground shadow-(--surface-shadow)",
+  destructive:
+    "border-transparent bg-destructive-muted text-destructive-muted-foreground *:data-[slot=alert-description]:text-destructive-muted-foreground",
+};
+
+/** A message for the reader. An `<svg>` right inside it goes at the start, in line with the text. */
+interface Props extends HTMLAttributes<"div"> {
+  /**
+   * `destructive` is for errors. Screen readers say it as soon as it appears, with `role="alert"`.
+   * @defaultValue "default"
+   */
+  variant?: AlertVariant;
+}
+
+const { variant = "default", class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="alert"
+  data-variant={variant}
+  role={variant === "destructive" ? "alert" : undefined}
+  class={cn(
+    "grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-baseline rounded-lg border px-4 py-3 text-sm",
+    "[&>svg]:col-start-1 [&>svg]:row-start-1 [&>svg]:me-3 [&>svg]:size-4 [&>svg]:translate-y-0.75",
+    variants[variant],
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</div>

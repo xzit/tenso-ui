@@ -1,0 +1,22 @@
+---
+import { ButtonLink } from "@/components/ui/button";
+
+/** What shows in a cart with nothing in it. */
+interface Props {
+  /** Text shown in place of the items. */
+  text: string;
+  /** Link to keep shopping, with a `label` and an `href`. */
+  link?: { label: string; href: string };
+}
+
+const { text, link } = Astro.props;
+---
+
+<div data-slot="cart-form-empty" class="flex flex-1 flex-col items-center justify-center gap-6 py-16 text-center">
+  <p class="text-muted-foreground">{text}</p>
+  {link && (
+    <ButtonLink href={link.href} variant="outline">
+      {link.label}
+    </ButtonLink>
+  )}
+</div>

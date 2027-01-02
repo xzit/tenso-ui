@@ -50,7 +50,7 @@ It installs the blocks and writes the page, inside the layout when there is one:
 | --- | --- | --- |
 | Next.js | `app/pricing/page.tsx` | `app/page.tsx` |
 | React Router | `app/routes/pricing.tsx` | `app/routes/home.tsx` |
-| TanStack Start | `src/routes/pricing.tsx` | `src/routes/index.tsx` |
+| TanStack Start | `src/routes/pricing/index.tsx` | `src/routes/index.tsx` |
 | Astro | `src/pages/pricing.astro` | `src/pages/index.astro` |
 | Vite | `src/pages/pricing.tsx` | `src/pages/home.tsx` |
 
@@ -76,7 +76,7 @@ export default function HomePage() {
 }
 ```
 
-Images, icons and logos show a placeholder until you pass your own. For blocks with no props, add `--no-content`.
+Images, icons and logos show a placeholder until you pass your own (in Astro, [as slots](/docs/astro#logos-images-and-icons)). For blocks with no props, add `--no-content`.
 
 ### Existing files
 

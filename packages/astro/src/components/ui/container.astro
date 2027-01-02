@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+export type ContainerSize = keyof typeof sizes;
+
+const sizes = {
+  sm: "max-w-3xl",
+  md: "max-w-5xl",
+  lg: "max-w-6xl",
+  xl: "max-w-7xl",
+};
+
+interface Props extends HTMLAttributes<"div"> {
+  /**
+   * Largest width of the content: `sm` 48rem, `md` 64rem, `lg` 72rem, `xl` 80rem.
+   * @defaultValue "lg"
+   */
+  size?: ContainerSize;
+}
+
+const { size = "lg", class: className, ...props } = Astro.props;
+---
+
+<div data-slot="container" class={cn("mx-auto w-full px-4 sm:px-6 lg:px-8", sizes[size], className)} {...props}>
+  <slot />
+</div>

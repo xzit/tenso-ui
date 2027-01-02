@@ -14,7 +14,7 @@ seoDescription: "Compact product page with one image, a buy panel and tabs for d
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ProductDetail3 } from "@/components/blocks/product-detail-3";
 import { addToCart } from "./actions";
 
@@ -32,6 +32,23 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import ProductDetail3 from "@/components/blocks/product-detail-3.astro";
+---
+
+<ProductDetail3
+  name="Linen shirt"
+  price="$48.00"
+  productId="linen-shirt"
+  action="/api/cart"
+  details={[
+    { title: "Details", content: "Relaxed fit, mother-of-pearl buttons." },
+    { title: "Shipping", content: "Ships in 2 business days." },
+  ]}
+/>
 ```
 
 The options, the quantity and the button are one form that sends `product`, `variant`, each option by its `name`, `plan` and `quantity` to `action`. Pass `variants` for the price and stock of each combination; [Product Form](/docs/primitives/product-form) explains how sold out choices look, and how to offer [subscriptions](/docs/primitives/product-form#plans) with `plans`. Fields put inside the block go over the button and are sent too.

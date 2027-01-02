@@ -28,11 +28,14 @@ export function withThemeScript(source: string, module: string): string | null {
 }
 
 /** The same for an Astro page or layout, whose imports go in the frontmatter. */
-function withAstroThemeScript(source: string, module: string) {
+function withAstroThemeScript(source: string, config: TensoConfig) {
   if (source.includes(TAG) || !source.startsWith("---\n")) return source;
   const next = afterHead(source, TAG);
   if (next === source) return source;
-  return next.replace("---\n", `---\nimport { ThemeScript } from "${module}";\n`);
+  const module = themeScriptModule(config);
+  const line =
+    config.ui === "astro" ? `import ThemeScript from "${module}.astro";` : `import { ThemeScript } from "${module}";`;
+  return next.replace("---\n", `---\n${line}\n`);
 }
 
 /** Import path of theme-script, which is installed next to utils. */
@@ -45,10 +48,8 @@ function themeScriptModule(config: TensoConfig) {
  * outside a layout has a `<head>` of its own, so one without it would stay light on a dark site.
  */
 export function withInstalledThemeScript(source: string, cwd: string, config: TensoConfig) {
-  const module = themeScriptModule(config);
-  return existsSync(path.join(cwd, `${aliasToFsPath(module, cwd)}.tsx`))
-    ? withAstroThemeScript(source, module)
-    : source;
+  const file = `${aliasToFsPath(themeScriptModule(config), cwd)}.${config.ui === "astro" ? "astro" : "tsx"}`;
+  return existsSync(path.join(cwd, file)) ? withAstroThemeScript(source, config) : source;
 }
 
 function astroFiles(dir: string): string[] {
@@ -72,7 +73,8 @@ const ROOT_DOCUMENTS: Partial<Record<App, string>> = {
  * a flash. Only for new projects: elsewhere the root document is the user's. Returns the files it changed.
  */
 export function addThemeScript(cwd: string, app: App): string[] {
-  const module = themeScriptModule(loadConfig(cwd));
+  const config = loadConfig(cwd);
+  const module = themeScriptModule(config);
   const edits: { file: string; edit: (source: string) => string | null }[] = [];
   const root = ROOT_DOCUMENTS[app];
   if (root) edits.push({ file: path.join(cwd, root), edit: (source) => withThemeScript(source, module) });
@@ -86,7 +88,7 @@ export function addThemeScript(cwd: string, app: App): string[] {
   }
   if (app === "astro") {
     for (const file of astroFiles(path.join(cwd, "src"))) {
-      edits.push({ file, edit: (source) => withAstroThemeScript(source, module) });
+      edits.push({ file, edit: (source) => withAstroThemeScript(source, config) });
     }
   }
   return edits.flatMap(({ file, edit }) => {

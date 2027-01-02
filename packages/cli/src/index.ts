@@ -39,7 +39,10 @@ program
     "--app <app>",
     "framework: next, react-router, tanstack (TanStack Start), vite or astro. Without it, you pick from a list",
   )
-  .option("--ui <ui>", "component library. Defaults to react, the only one for now")
+  .option(
+    "--ui <ui>",
+    "component library: react or astro. Defaults to astro (native components, experimental) in Astro and react in the rest",
+  )
   .option("--pm <package-manager>", "pnpm, npm, yarn or bun. Defaults to the one running the CLI")
   .option(
     "--page <route=code>",
@@ -74,8 +77,9 @@ program
 program
   .command("init")
   .description("Create wireframe.json and add the token layer to your global CSS")
+  .option("--ui <ui>", "component library: react, or astro for native Astro components (experimental)")
   .option("-y, --yes", "use the defaults without asking")
-  .action(async (options: { yes?: boolean }) => {
+  .action(async (options: { yes?: boolean; ui?: string }) => {
     await initCommand(process.cwd(), options);
   });
 

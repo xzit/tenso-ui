@@ -1,0 +1,118 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Field from "@/components/ui/field.astro";
+import Heading from "@/components/ui/heading.astro";
+import Input from "@/components/ui/input.astro";
+import Placeholder from "@/components/ui/placeholder.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Heading. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Short list of what subscribers get, each with a check mark. Shows sample items when left out. */
+  benefits?: string[];
+  /**
+   * Placeholder of the email field, also its accessible name.
+   * @defaultValue "Enter your email"
+   */
+  placeholder?: string;
+  /**
+   * Label of the submit button.
+   * @defaultValue "Subscribe"
+   */
+  buttonLabel?: string;
+  /** Small print under the form. Shows sample text when left out. */
+  note?: string;
+  /** URL or Astro action the form sends its `email` field to. It gets a POST request. Without it the form submits to the current page. */
+  action?: HTMLAttributes<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`. */
+  value?: string;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Tips and resources, twice a month",
+  description = "Practical ideas you can use the same day, from people who do the work.",
+  benefits = ["Short guides and checklists", "Early access to new releases", "Members-only discounts"],
+  placeholder = "Enter your email",
+  buttonLabel = "Subscribe",
+  note = "We care about your data. Unsubscribe at any time.",
+  action,
+  error,
+  value,
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="newsletter" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container>
+    <div class="grid overflow-hidden rounded-xl border border-border shadow-(--surface-shadow) md:grid-cols-2 bg-surface">
+      <div class="flex flex-col gap-6 p-6 sm:p-10">
+        <div class="flex flex-col gap-3">
+          <Heading size="subtitle" class="text-balance">
+            {title}
+          </Heading>
+          {description && <p class="text-muted-foreground">{description}</p>}
+        </div>
+        {benefits.length > 0 && (
+          <ul class="flex flex-col gap-2 text-sm text-foreground">
+            {benefits.map((benefit) => (
+              <li class="flex gap-2">
+                <slot name="checkIcon">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-0.5 size-4 shrink-0 text-primary-muted-foreground"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </slot>
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div class="flex flex-col gap-3">
+          <form
+            action={action}
+            method={action ? "post" : undefined}
+            class="flex flex-col gap-3 text-start sm:flex-row sm:items-start"
+          >
+            <Field id="newsletter-3-email" label={placeholder} hideLabel error={error} class="flex-1">
+              {(control: object) => (
+                <Input
+                  {...control}
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder={placeholder}
+                  value={value}
+                />
+              )}
+            </Field>
+            <Button type="submit">{buttonLabel}</Button>
+          </form>
+          {note && <p class="text-xs text-muted-foreground">{note}</p>}
+        </div>
+      </div>
+      <div class="order-first md:order-last">
+        <slot name="media">
+          <Placeholder class="aspect-auto h-full min-h-56 rounded-none border-0" />
+        </slot>
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { buttonClass } from "@/components/ui/button";
+
+interface Props extends HTMLAttributes<"a"> {
+  /**
+   * Marks the link as the current page.
+   * @defaultValue false
+   */
+  active?: boolean;
+}
+
+const { active = false, class: className, ...props } = Astro.props;
+---
+
+<a
+  data-slot="pagination-link"
+  data-active={active || undefined}
+  aria-current={active ? "page" : undefined}
+  class={buttonClass({ variant: active ? "outline" : "ghost", size: "icon", class: className })}
+  {...props}
+>
+  <slot />
+</a>

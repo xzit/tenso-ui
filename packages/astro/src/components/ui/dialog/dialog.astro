@@ -1,0 +1,33 @@
+<div data-slot="dialog" class="contents">
+  <slot />
+</div>
+
+<script>
+  import { closeDialog, openDialog } from "./dialog";
+
+  // On the document, so it also works for dialogs added later, such as with <ClientRouter />.
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const trigger = target.closest("[data-slot=dialog-trigger]");
+    if (trigger) {
+      const dialog = trigger.closest("[data-slot=dialog]")?.querySelector("dialog");
+      if (dialog) openDialog(dialog);
+      return;
+    }
+    const dialog = target.closest<HTMLDialogElement>("dialog[data-slot=dialog-content]");
+    if (dialog && (target === dialog || target.closest("[data-slot=dialog-close], a[href]"))) closeDialog(dialog);
+  });
+
+  // Escape plays the closing transition too. These events don't bubble, so they are caught on the way down.
+  document.addEventListener(
+    "cancel",
+    (event) => {
+      const dialog = event.target as HTMLDialogElement;
+      if (dialog.dataset.slot !== "dialog-content") return;
+      event.preventDefault();
+      closeDialog(dialog);
+    },
+    true,
+  );
+  document.addEventListener("close", (event) => (event.target as HTMLElement).removeAttribute("data-open"), true);
+</script>

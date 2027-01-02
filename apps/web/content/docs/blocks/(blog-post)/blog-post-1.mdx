@@ -14,7 +14,7 @@ seoDescription: "Single article layout with metadata, cover image and styled bod
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { BlogPost1 } from "@/components/blocks/blog-post-1";
 import Content from "./post.mdx";
 
@@ -25,6 +25,17 @@ export default function Page() {
     </BlogPost1>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import BlogPost1 from "@/components/blocks/blog-post-1.astro";
+import { Content } from "../posts/second-store.md";
+---
+
+<BlogPost1 title="How we opened our second store" date="Jan 15, 2027" author="Ana López">
+  <Content />
+</BlogPost1>
 ```
 
 The body in `children` is styled through the `prose` part, with no typography plugin.

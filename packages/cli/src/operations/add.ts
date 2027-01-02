@@ -27,6 +27,8 @@ export interface AddPlan {
   /** Absolute paths of the planned files that are already in the project: kept unless overwriting. */
   existing: Set<string>;
   npmDependencies: string[];
+  /** What the user has to fix by hand for the new components to work. */
+  hints: string[];
 }
 
 export interface WrittenItem {
@@ -51,6 +53,18 @@ export interface AddResult {
   npm: NpmInstallResult;
 }
 
+/**
+ * Files of the user's that take the import of a component that is a folder:
+ * `@/components/ui/button` finds `button.tsx` (shadcn/ui's, for example)
+ * before `button/index.ts`, so blocks that need the folder fail to build.
+ */
+function shadowingFiles(targets: Iterable<string>): string[] {
+  return [...targets]
+    .filter((target) => path.basename(target) === "index.ts")
+    .flatMap((target) => [".mjs", ".js", ".mts", ".ts", ".jsx", ".tsx"].map((ext) => path.dirname(target) + ext))
+    .filter((file) => existsSync(file));
+}
+
 export async function planAdd(names: string[], cwd: string, opts: { pro?: Set<string> } = {}): Promise<AddPlan> {
   const config = loadConfig(cwd);
   const installCwd = path.resolve(cwd);
@@ -67,6 +81,8 @@ export async function planAdd(names: string[], cwd: string, opts: { pro?: Set<st
     for (const dep of item.dependencies) npmDependencies.add(dep);
   }
 
+  const shadowing = shadowingFiles(targetPaths.values()).map((file) => relativePath(installCwd, file));
+
   return {
     config,
     installCwd,
@@ -77,6 +93,12 @@ export async function planAdd(names: string[], cwd: string, opts: { pro?: Set<st
     targetPaths,
     existing: new Set([...targetPaths.values()].filter((file) => existsSync(file))),
     npmDependencies: [...npmDependencies],
+    hints:
+      shadowing.length > 0
+        ? [
+            `${shadowing.join(", ")} ${shadowing.length > 1 ? "have" : "has"} the same import as the folder of a tenso/ui component, so blocks load the file and the build fails. Rename or delete ${shadowing.length > 1 ? "them" : "it"}.`,
+          ]
+        : [],
   };
 }
 
@@ -129,5 +151,9 @@ export async function runAdd(
 
 /** Path relative to the install directory, with forward slashes. */
 export function relativeToInstall(plan: AddPlan, file: string): string {
-  return path.relative(plan.installCwd, file).split(path.sep).join("/");
+  return relativePath(plan.installCwd, file);
+}
+
+function relativePath(from: string, file: string): string {
+  return path.relative(from, file).split(path.sep).join("/");
 }

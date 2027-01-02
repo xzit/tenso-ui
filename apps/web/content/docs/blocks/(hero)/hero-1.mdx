@@ -14,7 +14,7 @@ seoDescription: "Two-column hero with tagline, headline, description, two button
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Hero1 } from "@/components/blocks/hero-1";
 
 export default function Page() {
@@ -26,6 +26,16 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Hero1 from "@/components/blocks/hero-1.astro";
+---
+
+<Hero1 title="Websites for local businesses" primaryCta={{ label: "Start free", href: "/signup" }}>
+  <img slot="media" src="/hero.jpg" alt="" class="rounded-lg" />
+</Hero1>
 ```
 
 ## Props

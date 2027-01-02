@@ -14,7 +14,7 @@ seoDescription: "Call to action card with a heading, two buttons and an image. B
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Cta2 } from "@/components/blocks/cta-2";
 
 export default function Page() {
@@ -27,6 +27,20 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Cta2 from "@/components/blocks/cta-2.astro";
+---
+
+<Cta2
+  title="Open your shop today"
+  primaryCta={{ label: "Start free", href: "/signup" }}
+  secondaryCta={{ label: "Talk to us", href: "/contact" }}
+>
+  <img slot="media" src="/cta.jpg" alt="" class="size-full object-cover" />
+</Cta2>
 ```
 
 ## Props

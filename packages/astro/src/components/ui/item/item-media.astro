@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+export type ItemMediaSize = keyof typeof mediaSizes;
+
+const mediaSizes = {
+  sm: "size-12",
+  md: "size-16",
+  lg: "size-20",
+  xl: "size-28",
+};
+
+/** A square that crops the image inside to fit. For an icon, use an `IconBox` in its place. */
+interface Props extends HTMLAttributes<"div"> {
+  /**
+   * Size of the square: `sm` 3rem, `md` 4rem, `lg` 5rem, `xl` 7rem.
+   * @defaultValue "md"
+   */
+  size?: ItemMediaSize;
+}
+
+const { size = "md", class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="item-media"
+  data-size={size}
+  class={cn(
+    "shrink-0 overflow-hidden rounded-md *:size-full *:object-cover [&_[data-slot=placeholder]_svg]:size-5",
+    mediaSizes[size],
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</div>

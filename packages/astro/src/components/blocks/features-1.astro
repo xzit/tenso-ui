@@ -1,0 +1,84 @@
+---
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import IconBox from "@/components/ui/icon-box.astro";
+import { cn } from "@/lib/utils";
+
+export interface Feature {
+  /** Icon above the title, shown in a small square. The square is hidden when left out. */
+  icon?: (props: any) => any;
+  /** Title of the feature. */
+  title: string;
+  /** Text under the title. */
+  description: string;
+}
+
+const sampleFeatures: Feature[] = Array.from({ length: 6 }, (_, i) => ({
+  title: `Feature ${i + 1}`,
+  description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros.",
+}));
+
+interface Props {
+  /** Small label above the heading. Shows sample text when left out. */
+  eyebrow?: string;
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Features shown in a grid. Each feature is described below. Shows sample features when left out. */
+  features?: Feature[];
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  eyebrow = "Features",
+  title = "Short heading that explains the value",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+  features = sampleFeatures,
+  class: className,
+} = Astro.props;
+---
+
+<section id="features" data-slot="features" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container>
+    <div class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+      {eyebrow && <p class="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+      <Heading class="text-balance">{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <ul class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <li class="flex flex-col gap-3">
+          {(feature.icon || features === sampleFeatures) && (
+            <IconBox>
+              {feature.icon ? (
+                <feature.icon />
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-5"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              )}
+            </IconBox>
+          )}
+          <Heading as="h3" class="text-lg">
+            {feature.title}
+          </Heading>
+          <p class="text-sm text-muted-foreground">{feature.description}</p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

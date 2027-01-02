@@ -1,0 +1,78 @@
+---
+import { Avatar } from "@/components/ui/avatar";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import { cn } from "@/lib/utils";
+
+export interface GridEntry {
+  /** Title of the row, such as a name. */
+  title: string;
+  /** Short line under the title, such as a role. */
+  subtitle?: string;
+  /** Photo URL shown in the round avatar. */
+  image?: string;
+  /** Shown in the avatar when there is no `image`, usually initials or an icon. Shows a person icon when left out too. */
+  initials?: string;
+  /** Makes the whole row a link. */
+  href?: string;
+}
+
+const sampleEntries: GridEntry[] = Array.from({ length: 9 }, (_, i) => ({
+  title: `Full name ${i + 1}`,
+  subtitle: "Role or title",
+  initials: `N${i + 1}`,
+}));
+
+interface Props {
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Compact rows, each with an avatar, such as people or partners. Each entry is described below. Shows nine sample entries when left out. */
+  entries?: GridEntry[];
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Meet the team",
+  description = "The people you will work with, from the first call to launch day.",
+  entries = sampleEntries,
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="grid" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container class="grid gap-10 lg:grid-cols-3 lg:gap-16">
+    <div class="flex flex-col gap-4">
+      <Heading class="text-balance">{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <ul class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:col-span-2">
+      {entries.map((entry) => {
+        const content = (
+          <>
+            <Avatar size="lg" src={entry.image} alt={entry.image ? entry.title : ""} fallback={entry.initials} />
+            <div class="flex min-w-0 flex-col">
+              <Heading as="h3" class="text-base truncate">
+                {entry.title}
+              </Heading>
+              {entry.subtitle && <p class="truncate text-sm text-muted-foreground">{entry.subtitle}</p>}
+            </div>
+          </>
+        );
+        return (
+          <li>
+            {entry.href ? (
+              <a href={entry.href} class="group flex items-center gap-4 [&_h3]:group-hover:underline">
+                {content}
+              </a>
+            ) : (
+              <div class="flex items-center gap-4">{content}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </Container>
+</section>

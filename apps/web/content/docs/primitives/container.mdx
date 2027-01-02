@@ -13,12 +13,20 @@ seoDescription: "Centered page-width wrapper with responsive padding. A free Tai
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Container } from "@/components/ui/container";
 
 export default function Page() {
   return <Container size="lg">…</Container>;
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Container from "@/components/ui/container.astro";
+---
+
+<Container size="lg">…</Container>
 ```
 
 ## Props

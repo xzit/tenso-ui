@@ -17,15 +17,15 @@ command.
 
 - **Blocks:** 66 full-width page sections in 22 categories, such as navbars, heroes, features, pricing, blog lists,
   product pages, carts and footers.
-- **Primitives:** the 28 small pieces the blocks are built from, such as Button, Card, Input, Tabs, Accordion and
+- **Primitives:** the 30 small pieces the blocks are built from, such as Button, Card, Input, Tabs, Accordion and
   Dialog.
 - **Themes:** pick a color, gray, fonts, radius and field style on [/themes](https://ui.tenso.co/themes) and apply them
   with a short id.
 - **Pages:** put a site together on [/builder](https://ui.tenso.co/builder) and add each page from a short code.
 - **Agents:** a local MCP server, so Claude Code, Cursor or VS Code can search and add blocks for you.
 
-Every component starts as a neutral wireframe and reads its colors, fonts and corners from one token layer in your
-CSS. Components need only React, Tailwind CSS v4 and the small [`cn`](https://www.npmjs.com/package/cn) helper.
+Every component starts as a neutral wireframe and reads its colors, fonts and corners from one token layer in your CSS.
+Components need only React or Astro, Tailwind CSS v4 and the small [`cn`](https://www.npmjs.com/package/cn) helper.
 
 ## Get started
 
@@ -35,12 +35,13 @@ CSS. Components need only React, Tailwind CSS v4 and the small [`cn`](https://ww
 npx tenso-ui create my-site
 ```
 
-It asks for Next.js, React Router, TanStack Start, Vite or Astro, sets up Tailwind CSS v4 and an import alias, and
-leaves a page with a navbar, hero and footer ready to run.
+It asks for Next.js, React Router, TanStack Start, Vite or Astro (with React or native components), sets up Tailwind CSS
+v4 and an import alias, and leaves a page with a navbar, hero and footer ready to run.
 
 ### Existing project
 
-You need React 19, Tailwind CSS v4 and an import alias such as `"@/*": ["./src/*"]` in `tsconfig.json`.
+You need React 19 (or [Astro](https://ui.tenso.co/docs/astro) without it), Tailwind CSS v4 and an import alias such as
+`"@/*": ["./src/*"]` in `tsconfig.json`.
 
 ```bash
 npx tenso-ui init

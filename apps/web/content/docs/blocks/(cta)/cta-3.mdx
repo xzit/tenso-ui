@@ -14,7 +14,7 @@ seoDescription: "Full width call to action band in your primary color, with a he
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Cta3 } from "@/components/blocks/cta-3";
 
 export default function Page() {
@@ -27,6 +27,19 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Cta3 from "@/components/blocks/cta-3.astro";
+---
+
+<Cta3
+  title="Ready to start?"
+  description="Your first month is free."
+  primaryCta={{ label: "Start free", href: "/signup" }}
+  secondaryCta={false}
+/>
 ```
 
 The band takes the theme's primary color, and its buttons invert on their own.

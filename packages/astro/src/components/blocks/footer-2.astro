@@ -1,0 +1,105 @@
+---
+import Container from "@/components/ui/container.astro";
+import Separator from "@/components/ui/separator.astro";
+import { cn } from "@/lib/utils";
+
+export interface SocialLink {
+  /** Name of the network, used as the link's accessible name. */
+  label: string;
+  /** URL of the profile. */
+  href: string;
+  /** Icon of the network. Pass a component. Shows a dashed circle when left out. */
+  icon?: (props: any) => any;
+}
+
+interface Props {
+  /** Where the logo links to. Defaults to the home page. */
+  logoHref?: string;
+  /** Links in the middle row, each with a `label` and an `href`. Shows sample links when left out. */
+  links?: { label: string; href: string }[];
+  /** Social links. Each link is described below. Shows sample links when left out. */
+  social?: SocialLink[];
+  /** Legal links in the bottom row. Shows privacy and terms links when left out. */
+  legal?: { label: string; href: string }[];
+  /** Copyright line in the bottom row. Shows sample text when left out. */
+  copyright?: string;
+  /** Classes added to the footer. */
+  class?: string;
+}
+
+const {
+  logoHref = "/",
+  links = ["Link one", "Link two", "Link three", "Link four", "Link five"].map((label) => ({ label, href: "#" })),
+  social = ["Facebook", "Instagram", "X", "LinkedIn", "YouTube"].map((label) => ({ label, href: "#" })),
+  legal = [
+    { label: "Privacy policy", href: "#" },
+    { label: "Terms of service", href: "#" },
+  ],
+  copyright = "© Company. All rights reserved.",
+  class: className,
+} = Astro.props;
+---
+
+<footer data-slot="footer" class={cn("w-full border-t border-border bg-background py-12", className)}>
+  <Container class="flex flex-col gap-8">
+    <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
+      <a href={logoHref} class="text-foreground">
+        <slot name="logo">
+          <span class="font-heading text-lg font-(--heading-weight) tracking-(--heading-tracking)">Logo</span>
+        </slot>
+      </a>
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm font-medium text-foreground hover:underline underline-offset-4">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ul class="flex gap-3">
+        {social.map((item: SocialLink) => (
+          <li>
+            <a
+              href={item.href}
+              aria-label={item.label}
+              title={item.label}
+              class="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {item.icon ? (
+                <item.icon />
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  class="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width={2}
+                  stroke-linecap="round"
+                >
+                  <circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3.5" />
+                </svg>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Separator />
+    <div class="flex flex-col items-center gap-4 text-sm text-muted-foreground md:flex-row md:justify-center md:gap-6">
+      <p>{copyright}</p>
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        {legal.map((link) => (
+          <li>
+            <a href={link.href} class="underline-offset-4 hover:underline">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</footer>

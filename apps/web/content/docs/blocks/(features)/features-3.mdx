@@ -14,7 +14,7 @@ seoDescription: "Numbered steps joined by a line, with a heading and an optional
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Features3 } from "@/components/blocks/features-3";
 
 export default function Page() {
@@ -30,6 +30,22 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Features3 from "@/components/blocks/features-3.astro";
+---
+
+<Features3
+  title="Start selling in three steps"
+  steps={[
+    { title: "Sign up", description: "Create your account in a minute." },
+    { title: "Add your products", description: "Upload photos and set prices." },
+    { title: "Share your link", description: "Send buyers straight to checkout." },
+  ]}
+  cta={{ label: "Get started", href: "/signup" }}
+/>
 ```
 
 ## Props

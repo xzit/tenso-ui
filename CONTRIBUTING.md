@@ -26,6 +26,7 @@ packages/
   core/       @tenso-ui/core: schemas for wireframe.json, registry items and themes (zod), the Radix Colors palette,
               the theme catalog and the base tokens
   registry/   @tenso-ui/registry: component source and the build to static JSON
+  astro/      @tenso-ui/astro: native Astro version of every component, tested against the React one
   cli/        tenso-ui: the CLI (bins `tenso` and `tenso-ui`): create, init, add, add layout, add page, preset, list, view, diff, theme use/diff/create/options (installs Fontsource fonts), mcp
 skills/
   tenso-ui/   The agent skill (SKILL.md, rules, evals). The CLI build copies it into packages/cli for npm

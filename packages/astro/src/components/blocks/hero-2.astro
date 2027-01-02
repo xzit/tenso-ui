@@ -1,0 +1,62 @@
+---
+import { ButtonLink } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import Placeholder from "@/components/ui/placeholder.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Main heading. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /**
+   * Main button. Link with a `label` and an `href`.
+   * @defaultValue { label: "Get started", href: "#" }
+   */
+  primaryCta?: { label: string; href: string };
+  /**
+   * Second button. Link with a `label` and an `href`.
+   * @defaultValue { label: "Learn more", href: "#" }
+   */
+  secondaryCta?: { label: string; href: string };
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Medium length hero headline goes here",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+  primaryCta = { label: "Get started", href: "#" },
+  secondaryCta = { label: "Learn more", href: "#" },
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="hero" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container class="flex flex-col items-center gap-12">
+    <div class="flex max-w-3xl flex-col items-center gap-6 text-center">
+      <Heading as="h1" size="display" class="text-balance">
+        {title}
+      </Heading>
+      {description && <p class="max-w-2xl text-base text-muted-foreground sm:text-lg">{description}</p>}
+      <div class="flex flex-wrap justify-center gap-3">
+        {primaryCta && (
+          <ButtonLink href={primaryCta.href} size="lg">
+            {primaryCta.label}
+          </ButtonLink>
+        )}
+        {secondaryCta && (
+          <ButtonLink href={secondaryCta.href} size="lg" variant="outline">
+            {secondaryCta.label}
+          </ButtonLink>
+        )}
+      </div>
+    </div>
+    <div class="w-full">
+      <slot name="media">
+        <Placeholder class="aspect-video" />
+      </slot>
+    </div>
+  </Container>
+</section>

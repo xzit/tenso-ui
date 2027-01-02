@@ -14,7 +14,7 @@ seoDescription: "Navbar with centered links, a log in link and a sign up button.
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Navbar1 } from "@/components/blocks/navbar-1";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Navbar1 from "@/components/blocks/navbar-1.astro";
+---
+
+<Navbar1
+  links={[
+    { label: "Product", href: "/product" },
+    { label: "Pricing", href: "/pricing" },
+  ]}
+  secondaryCta={{ label: "Log in", href: "/login" }}
+  primaryCta={{ label: "Start free", href: "/signup" }}
+/>
 ```
 
 Put your own controls inside it, such as a [Theme Toggle](/docs/primitives/theme-toggle): they show at the end, on phones too. Sticks to the top of the page and opens a right menu on small screens. See [Styling with className](/docs/contract#styling-with-classname) to turn that off or make it see-through.

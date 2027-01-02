@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+/** Buttons at the end: next to the only line of text, or centered when there is a title and a description. */
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="alert-action"
+  class={cn(
+    "col-start-3 row-start-1 ms-4 flex items-center gap-2",
+    "[[data-slot=alert-title]+[data-slot=alert-description]~&]:row-end-3 [[data-slot=alert-title]+[data-slot=alert-description]~&]:self-center",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</div>

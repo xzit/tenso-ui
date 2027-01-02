@@ -13,7 +13,7 @@ seoDescription: "Native checkbox with a themed box and check mark. A free Tailwi
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Checkbox } from "@/components/ui/checkbox";
 
 export default function Page() {
@@ -24,6 +24,17 @@ export default function Page() {
     </label>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Checkbox from "@/components/ui/checkbox.astro";
+---
+
+<label class="flex items-center gap-3 text-sm">
+  <Checkbox name="newsletter" checked />
+  Send me product news
+</label>
 ```
 
 A real `<input type="checkbox">`, so it works in any form without JavaScript. `className` goes to the wrapper `<span>`; every other prop goes to the input.

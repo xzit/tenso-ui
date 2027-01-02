@@ -1,0 +1,60 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import type { Product } from "./product";
+
+/** One row per plan, with its price. Nothing shows when the product has no plans. */
+interface Props extends HTMLAttributes<"fieldset"> {
+  /** The product, from `getProduct`. The same in every part. */
+  product: Product;
+  /**
+   * Heading of the plans.
+   * @defaultValue "Purchase options"
+   */
+  label?: string;
+}
+
+const { product, label = "Purchase options", ...props } = Astro.props;
+const { plans, variants = [], variant } = product;
+const lists = [
+  { id: undefined, plans, active: !variant?.plans },
+  ...variants.map((entry) => ({ id: entry.id, plans: entry.plans, active: entry === variant })),
+];
+---
+
+{lists.map(
+  (list) =>
+    list.plans &&
+    list.plans.length > 0 && (
+      <fieldset
+        data-slot="product-form-plans"
+        data-variant={list.id}
+        hidden={!list.active}
+        disabled={!list.active}
+        {...props}
+      >
+        <legend class="mb-3 text-sm font-medium text-foreground">{label}</legend>
+        <ToggleGroup class="flex-col">
+          {list.plans.map((entry) => (
+            <ToggleGroupItem
+              name="plan"
+              value={entry.id}
+              checked={list.active && product.plan?.id === entry.id}
+              class="h-auto w-full justify-between gap-4 rounded-[min(var(--radius-control),var(--radius-md))] py-3 whitespace-normal"
+            >
+              <span class="flex flex-col gap-0.5">
+                <span class="font-medium">{entry.label}</span>
+                {entry.note && <span class="text-muted-foreground">{entry.note}</span>}
+              </span>
+              {entry.price && (
+                <span class="flex shrink-0 flex-wrap justify-end gap-x-2">
+                  {entry.compareAtPrice && <s class="text-muted-foreground">{entry.compareAtPrice}</s>}
+                  {entry.price}
+                </span>
+              )}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </fieldset>
+    ),
+)}

@@ -13,7 +13,7 @@ seoDescription: "Form label. A free Tailwind CSS component you add to your proje
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -25,6 +25,16 @@ export default function Page() {
     </>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Input from "@/components/ui/input.astro";
+import Label from "@/components/ui/label.astro";
+---
+
+<Label for="email">Email</Label>
+<Input id="email" type="email" />
 ```
 
 ## Props

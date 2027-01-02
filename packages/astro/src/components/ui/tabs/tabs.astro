@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div data-slot="tabs" class={cn("flex flex-col gap-4", className)} {...props}>
+  <slot />
+</div>
+
+<script>
+  const triggerSelector = "[data-slot=tabs-trigger]";
+  const rootOf = (element: Element) => element.closest("[data-slot=tabs]")!;
+
+  function select(trigger: HTMLElement) {
+    const root = rootOf(trigger);
+    for (const tab of root.querySelectorAll<HTMLElement>(triggerSelector)) {
+      if (rootOf(tab) !== root) continue;
+      const selected = tab === trigger;
+      tab.dataset.state = selected ? "active" : "inactive";
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls")!);
+      if (!panel) continue;
+      panel.dataset.state = tab.dataset.state;
+      panel.hidden = !selected;
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    const trigger = (event.target as HTMLElement).closest<HTMLElement>(triggerSelector);
+    if (trigger) select(trigger);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const trigger = (event.target as HTMLElement).closest<HTMLElement>(triggerSelector);
+    const list = trigger?.closest("[data-slot=tabs-list]");
+    if (!trigger || !list) return;
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>(`${triggerSelector}:not(:disabled)`));
+    const current = tabs.indexOf(trigger as HTMLButtonElement);
+    const next = {
+      ArrowRight: (current + 1) % tabs.length,
+      ArrowLeft: (current - 1 + tabs.length) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+    select(tabs[next]);
+  });
+</script>

@@ -1,0 +1,114 @@
+---
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import IconBox from "@/components/ui/icon-box.astro";
+import Placeholder from "@/components/ui/placeholder.astro";
+import { cn } from "@/lib/utils";
+
+export interface ContactChannel {
+  /** Heading of the card, such as `"Sales"`. */
+  title: string;
+  /** Text under the heading. */
+  description?: string;
+  /** Link at the bottom of the card, such as an email address or a phone number. */
+  link: { label: string; href: string };
+  /** Icon at the top of the card, in a tinted box. Pass a component. Without it the card has no icon. */
+  icon?: (props: any) => any;
+}
+
+const strokeProps = {
+  "aria-hidden": "true",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": 1.5,
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+} as const;
+const sampleChannels: ContactChannel[] = [
+  {
+    title: "Sales",
+    description: "Questions about plans, pricing or a custom quote.",
+    link: { label: "sales@example.com", href: "mailto:sales@example.com" },
+  },
+  {
+    title: "Support",
+    description: "Help with your account, orders or anything that isn't working.",
+    link: { label: "support@example.com", href: "mailto:support@example.com" },
+  },
+  {
+    title: "Visit us",
+    description: "Monday to Friday, 9 AM to 5 PM.",
+    link: { label: "123 Main Street, City", href: "#" },
+  },
+];
+
+// Icons of the samples, in the same order.
+const sampleIcons = [
+  '<rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />',
+  '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />',
+  '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />',
+];
+
+interface Props {
+  /** Small label above the heading. Shows sample text when left out. */
+  eyebrow?: string;
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Ways to reach you, as cards. Each channel is described below. Shows three sample channels when left out. */
+  channels?: ContactChannel[];
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  eyebrow = "Contact",
+  title = "We're here to help",
+  description = "Choose the best way to reach us and we'll get back to you soon.",
+  channels = sampleChannels,
+  class: className,
+} = Astro.props;
+---
+
+<section
+  id="contact"
+  data-slot="contact"
+
+  class={cn("w-full bg-background py-16 md:py-24", className)}
+>
+  <Container class="flex flex-col gap-12">
+    <div class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+      {eyebrow && <p class="text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+      <Heading class="text-balance">{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <ul class="grid gap-6 md:grid-cols-3">
+      {channels.map((channel, index) => (
+        <li class={"flex flex-col gap-4 rounded-xl border border-border p-6 shadow-(--surface-shadow) bg-surface"}>
+          {(channel.icon || channels === sampleChannels) && (
+            <IconBox>
+              {channel.icon ? <channel.icon /> : <svg {...strokeProps} set:html={sampleIcons[index]} />}
+            </IconBox>
+          )}
+          <div class="flex flex-col gap-1.5">
+            <Heading as="h3" class="text-lg">
+              {channel.title}
+            </Heading>
+            {channel.description && <p class="text-sm text-muted-foreground">{channel.description}</p>}
+          </div>
+          <a
+            href={channel.link.href}
+            class="mt-auto text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
+          >
+            {channel.link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <slot name="media">
+      <Placeholder class="aspect-21/9" />
+    </slot>
+  </Container>
+</section>

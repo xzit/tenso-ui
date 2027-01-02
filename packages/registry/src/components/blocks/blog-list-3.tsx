@@ -1,7 +1,6 @@
-import * as React from "react";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
 
 export interface BlogPostSummary {
@@ -17,8 +16,8 @@ export interface BlogPostSummary {
   date?: string;
   /** Reading time, as text, such as `"5 min read"`. */
   readingTime?: string;
-  /** Cover image on the side of the row. It fills its box, so give it `size-full object-cover`. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Cover image on the side of the row: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface BlogList3Props {
@@ -85,7 +84,9 @@ export function BlogList3({
           {posts.map((post) => (
             <li key={post.title} className="py-8">
               <article className="group relative grid gap-6 sm:grid-cols-[1fr_2fr] sm:gap-8">
-                <div className="overflow-hidden rounded-lg">{post.image ?? <Placeholder className="aspect-4/3" />}</div>
+                <div className="overflow-hidden rounded-lg">
+                  <Media source={post.image} className="aspect-4/3" />
+                </div>
                 <div className="flex flex-col justify-center gap-3">
                   {post.category && <p className="text-sm font-medium text-muted-foreground">{post.category}</p>}
                   <Heading as="h3" className="text-xl text-balance sm:text-2xl">

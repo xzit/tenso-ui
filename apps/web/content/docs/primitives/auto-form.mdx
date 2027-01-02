@@ -13,7 +13,7 @@ seoDescription: "A form that sends itself when one of its fields changes. A free
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { AutoForm } from "@/components/ui/auto-form";
 import { Select } from "@/components/ui/select";
 
@@ -27,6 +27,20 @@ export default function Page() {
     </AutoForm>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import AutoForm from "@/components/ui/auto-form.astro";
+import Select from "@/components/ui/select.astro";
+---
+
+<AutoForm method="get">
+  <Select name="sort" aria-label="Sort">
+    <option value="featured">Featured</option>
+    <option value="newest">Newest</option>
+  </Select>
+</AutoForm>
 ```
 
 Use it for sort menus and filters, which send their fields in the URL. It waits a moment after a change. Without JavaScript it shows a button instead.

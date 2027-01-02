@@ -14,7 +14,7 @@ seoDescription: "Order confirmation in two columns, with the items and totals in
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Order2 } from "@/components/blocks/order-2";
 
 export default function Page() {
@@ -28,6 +28,20 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Order2 from "@/components/blocks/order-2.astro";
+---
+
+<Order2
+  reference="Order #1024"
+  items={[{ name: "Linen shirt", variant: "Sand / M", quantity: 2, total: "$96.00" }]}
+  summary={[{ label: "Subtotal", value: "$96.00" }]}
+  total="$96.00"
+  details={[{ title: "Payment method", lines: ["Card ending in 4242"] }]}
+/>
 ```
 
 It takes the same props as [Order 1](/docs/blocks/order-1), so it can also tell that a payment is pending or failed with `status`.

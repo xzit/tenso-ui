@@ -13,7 +13,7 @@ seoDescription: "A control with its label, help text and error, joined for scree
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
@@ -26,15 +26,24 @@ export default function Page() {
 }
 ```
 
-Put one control inside: [Input](/docs/primitives/input), [Textarea](/docs/primitives/textarea), [Select](/docs/primitives/select) or [Number Field](/docs/primitives/number-field). You don't write any `id`: a press on the label focuses the control, and screen readers say the help and the error with it.
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Field from "@/components/ui/field.astro";
+import Input from "@/components/ui/input.astro";
+---
 
-In Astro, use it inside a React component, as the blocks do: written straight in an `.astro` page, it can't reach its control.
+<Field id="email" label="Email" description="We only use it to reply." error="Write an email such as name@example.com.">
+  {(control: object) => <Input {...control} name="email" type="email" value="name@" />}
+</Field>
+```
+
+Put one control inside: [Input](/docs/primitives/input), [Textarea](/docs/primitives/textarea), [Select](/docs/primitives/select) or [Number Field](/docs/primitives/number-field). A press on the label focuses it, and screen readers say the help and the error with it.
 
 With `error`, the control and the text turn to the theme's `destructive` color. Leave it out when the value is right. Checks such as `required` and `type="email"` run in the browser first; `error` is for what only your server knows, and [Contact 1](/docs/blocks/contact-1#say-how-it-went) has a whole example.
 
 `end` puts something in the same row, such as a button:
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -46,6 +55,21 @@ export default function Page() {
     </Field>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { Button } from "@/components/ui/button";
+import Field from "@/components/ui/field.astro";
+import Input from "@/components/ui/input.astro";
+---
+
+<Field id="code" label="Discount code">
+  {(control: object) => <Input {...control} name="code" />}
+  <Button slot="end" variant="outline">
+    Apply
+  </Button>
+</Field>
 ```
 
 `hideLabel` leaves the label for screen readers only, for a field whose placeholder already says it, as in the [newsletter](/docs/blocks/newsletter) blocks.

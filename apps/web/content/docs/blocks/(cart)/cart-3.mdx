@@ -14,7 +14,7 @@ seoDescription: "Shopping cart with a card for each item and checkout always in 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Cart3 } from "@/components/blocks/cart-3";
 import { startCheckout, updateCart } from "./actions";
 
@@ -39,6 +39,30 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Cart3 from "@/components/blocks/cart-3.astro";
+---
+
+<Cart3
+  items={[
+    {
+      id: "line-1",
+      name: "Linen shirt",
+      href: "/shop/linen-shirt",
+      variant: "Sand / M",
+      price: "$48.00",
+      total: "$96.00",
+      quantity: 2,
+    },
+  ]}
+  summary={[{ label: "Subtotal", value: "$96.00" }]}
+  total="$96.00"
+  action="/api/cart"
+  checkoutAction="/api/checkout"
+/>
 ```
 
 The bar with the total and the button follows the reader down a long cart. It takes the same props and sends the same fields as [Cart 1](/docs/blocks/cart-1#usage), and works [in a side sheet](/docs/blocks/cart-1#in-a-side-sheet) too.

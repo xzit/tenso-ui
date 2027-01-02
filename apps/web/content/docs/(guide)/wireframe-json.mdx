@@ -35,13 +35,13 @@ seoDescription: "The tenso/ui config file: the framework, the CSS file with the 
 
 | Field | Values | Default |
 | --- | --- | --- |
-| `ui` | `react` | `react`, or set by `create --ui` |
+| `ui` | `react`, `astro` | detected by `init`, or set by `--ui` |
 | `app` | `next`, `react-router`, `tanstack`, `astro`, `spa` | detected by `init`, or set by `create --app` |
 
 - `tanstack` is TanStack Start, or TanStack Router with file routes (its Vite plugin). Both place pages the same way.
 - `spa` is a single-page app with no router, such as Vite + React. [`create`](/docs/cli#create) calls it `vite` in `--app`, and stores `spa`. TanStack Router with routes in code, without the plugin, is a `spa` too.
-- Astro projects use React components through `@astrojs/react` for now.
-- Other `ui` values (Vue, Svelte, Solid, native Astro) are reserved for later. The CLI refuses to install React files into a project that sets one.
+- An Astro project takes either `ui`: `astro` for [native components](/docs/astro), or `react` for React ones through `@astrojs/react`. Components you already have stay as they are when you change it, so add them again.
+- Other `ui` values (Vue, Svelte, Solid) are reserved. The CLI refuses to install files into a project that sets one.
 
 ## tailwind
 

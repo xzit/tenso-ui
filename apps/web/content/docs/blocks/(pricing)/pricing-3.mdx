@@ -14,7 +14,7 @@ seoDescription: "Single offer card with what is included, a price with the old p
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Pricing3 } from "@/components/blocks/pricing-3";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Pricing3 from "@/components/blocks/pricing-3.astro";
+---
+
+<Pricing3
+  title="Learn to sell online"
+  name="The complete course"
+  includes={["12 video lessons", "Templates to copy", "Lifetime updates"]}
+  price="$149"
+  compareAtPrice="$249"
+  cta={{ label: "Get instant access", href: "/checkout" }}
+/>
 ```
 
 Made for one product, such as a course or a digital download.

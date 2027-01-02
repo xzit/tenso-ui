@@ -1,0 +1,36 @@
+---
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
+import { choiceState, type Product } from "./product";
+
+/** One row of buttons per option. A choice nobody can buy is disabled; one sold out only in this combination is not. */
+interface Props {
+  /** The product, from `getProduct`. The same in every part. */
+  product: Product;
+}
+
+const { options, variants, selection } = Astro.props.product;
+---
+
+{options.map((option) => (
+  <fieldset data-slot="product-form-option">
+    <legend class="mb-3 text-sm font-medium text-foreground">{option.label}</legend>
+    <ToggleGroup>
+      {option.values.map((value) => {
+        const state = variants ? choiceState(variants, selection, option.name, value) : "available";
+        return (
+          <ToggleGroupItem
+            name={option.name}
+            value={value}
+            checked={selection[option.name] === value}
+            disabled={state === "sold-out"}
+            data-stock={variants && state}
+            class={cn(state !== "available" && "text-muted-foreground line-through")}
+          >
+            {value}
+          </ToggleGroupItem>
+        );
+      })}
+    </ToggleGroup>
+  </fieldset>
+))}

@@ -1,0 +1,105 @@
+---
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import { cn } from "@/lib/utils";
+import Badge from "@/components/ui/badge.astro";
+import Media, { type MediaSource } from "@/components/ui/media.astro";
+
+export interface BlogPostSummary {
+  /** Title of the post. */
+  title: string;
+  /** Short summary under the title. Shown on the featured post only. */
+  excerpt?: string;
+  /** URL of the post. The whole item links to it. */
+  href: string;
+  /** Shown as a badge above the title. */
+  category?: string;
+  /** Publish date, as text. */
+  date?: string;
+  /** Cover image: `{ src, alt }`, or a component of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
+}
+
+const samplePosts: BlogPostSummary[] = Array.from({ length: 4 }, (_, i) => ({
+  title: i === 0 ? "A featured story that deserves the spotlight" : `Blog post title goes here ${i + 1}`,
+  excerpt: "A short summary of the post that makes people want to read the rest of it.",
+  href: "#",
+  category: "Category",
+  date: "Jan 11, 2027",
+}));
+
+interface Props {
+  /** Heading of the section. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /** Posts, newest first. The first one is featured large and the rest are listed beside it. Each post is described below. Shows four sample posts when left out. */
+  posts?: BlogPostSummary[];
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Latest from the blog",
+  description = "Ideas, guides and news from our team.",
+  posts = samplePosts,
+  class: className,
+} = Astro.props;
+const [featured, ...rest] = posts;
+---
+
+<section id="blog" data-slot="blog-list" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container class="flex flex-col gap-12">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <Heading class="text-balance">{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    {featured && (
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <article class="group relative flex flex-col gap-5">
+          <div class="overflow-hidden rounded-lg">
+            <Media source={featured.image} class="aspect-video" />
+          </div>
+          {(featured.category || featured.date) && (
+            <div class="flex items-center gap-3 text-xs text-muted-foreground">
+              {featured.category && <Badge>{featured.category}</Badge>}
+              {featured.date && <time>{featured.date}</time>}
+            </div>
+          )}
+          <Heading as="h3" size="subtitle" class="text-balance">
+            <a href={featured.href} class="after:absolute after:inset-0 group-hover:underline">
+              {featured.title}
+            </a>
+          </Heading>
+          {featured.excerpt && <p class="text-muted-foreground">{featured.excerpt}</p>}
+        </article>
+        {rest.length > 0 && (
+          <ul class="flex flex-col divide-y divide-border">
+            {rest.map((post) => (
+              <li class="py-5 first:pt-0 last:pb-0">
+                <article class="group relative grid grid-cols-[8rem_1fr] items-center gap-5 sm:grid-cols-[10rem_1fr]">
+                  <div class="overflow-hidden rounded-md">
+                    <Media source={post.image} class="aspect-4/3 rounded-md" />
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    {(post.category || post.date) && (
+                      <div class="flex items-center gap-3 text-xs text-muted-foreground">
+                        {post.category && <Badge>{post.category}</Badge>}
+                        {post.date && <time>{post.date}</time>}
+                      </div>
+                    )}
+                    <Heading as="h3" class="text-base sm:text-lg">
+                      <a href={post.href} class="after:absolute after:inset-0 group-hover:underline">
+                        {post.title}
+                      </a>
+                    </Heading>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )}
+  </Container>
+</section>

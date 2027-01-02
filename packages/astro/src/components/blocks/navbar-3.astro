@@ -1,0 +1,156 @@
+---
+import Badge from "@/components/ui/badge.astro";
+import { buttonClass } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
+
+export interface NavLink {
+  /** Text of the link. */
+  label: string;
+  /** URL of the link. */
+  href: string;
+}
+
+export interface NavAction {
+  /** Name of the action, read by screen readers since the button shows only its icon. */
+  label: string;
+  /** URL the icon links to, such as the search page, the account or the cart. */
+  href: string;
+  /** Icon of the link. Pass a component. */
+  icon?: (props: any) => any;
+  /** Number shown in a small badge over the icon, such as the items in the cart. Hidden when 0 or left out. */
+  count?: number;
+}
+
+const iconProps = {
+  "aria-hidden": "true",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": 2,
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+} as const;
+const sampleActions: NavAction[] = [
+  {
+    label: "Search",
+    href: "#search",
+  },
+  {
+    label: "Account",
+    href: "#account",
+  },
+  {
+    label: "Cart",
+    href: "#cart",
+    count: 2,
+  },
+];
+
+// Icons of the samples, in the same order.
+const sampleIcons = [
+  '<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />',
+  '<circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" />',
+  '<path d="M6 7h12l-1 13H7L6 7Z" /><path d="M9 10V6a3 3 0 0 1 6 0v4" />',
+];
+
+interface Props {
+  /** Where the logo links to. Defaults to the home page. */
+  logoHref?: string;
+  /** Links in the middle, each with a `label` and an `href`. Shows sample links when left out. */
+  links?: NavLink[];
+  /** Icon links at the end, such as search, account and cart. They stay visible on phones. Shows the three samples when left out. */
+  actions?: NavAction[];
+  /** Classes added to the header. */
+  class?: string;
+}
+
+const {
+  logoHref = "/",
+  links = [
+    { label: "Shop", href: "#shop" },
+    { label: "New in", href: "#new" },
+    { label: "Collections", href: "#collections" },
+    { label: "About", href: "#about" },
+  ],
+  actions = sampleActions,
+  class: className,
+} = Astro.props;
+---
+
+<header data-slot="navbar" class={cn("sticky top-0 z-40 w-full border-b border-border bg-background", className)}>
+  <Container class="flex h-16 items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr]">
+    <div class="flex items-center gap-1">
+      <Dialog>
+        <DialogTrigger
+          aria-label="Open menu"
+          class={buttonClass({ variant: "ghost", size: "icon", class: "-ms-2 md:hidden" })}
+        >
+          <slot name="menuIcon">
+            <svg {...iconProps}>
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </slot>
+        </DialogTrigger>
+        <DialogContent side="left" aria-label="Menu">
+          <div class="flex items-center justify-between">
+            <DialogTitle class="text-base">Menu</DialogTitle>
+            <DialogClose aria-label="Close menu" class={buttonClass({ variant: "ghost", size: "icon" })}>
+              <slot name="closeIcon">
+                <svg {...iconProps}>
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </slot>
+            </DialogClose>
+          </div>
+          <nav aria-label="Mobile" class="flex flex-col gap-1">
+            {links.map((link) => (
+              <a
+                href={link.href}
+                class="rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </DialogContent>
+      </Dialog>
+      <a href={logoHref} class="text-foreground">
+        <slot name="logo">
+          <span class="font-heading text-lg font-(--heading-weight) tracking-(--heading-tracking)">Logo</span>
+        </slot>
+      </a>
+    </div>
+
+    <nav aria-label="Main" class="hidden items-center gap-8 md:flex">
+      {links.map((link) => (
+        <a href={link.href} class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div data-slot="navbar-actions" class="-me-2 flex items-center justify-self-end">
+      {actions.map((action, index) => (
+        <a
+          href={action.href}
+          aria-label={action.count ? `${action.label} (${action.count})` : action.label}
+          class={buttonClass({ variant: "ghost", size: "icon", class: "relative [&_svg]:size-5" })}
+        >
+          {action.icon ? (
+            <action.icon />
+          ) : (
+            actions === sampleActions && <svg {...iconProps} set:html={sampleIcons[index]} />
+          )}
+          {action.count ? (
+            <Badge aria-hidden="true" variant="primary" size="count" class="absolute end-1 top-1">
+              {action.count}
+            </Badge>
+          ) : null}
+        </a>
+      ))}
+      <slot />
+    </div>
+  </Container>
+</header>

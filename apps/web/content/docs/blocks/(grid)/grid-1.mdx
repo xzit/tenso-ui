@@ -14,7 +14,7 @@ seoDescription: "Grid of cards with an image, a title and a subtitle, for people
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Grid1 } from "@/components/blocks/grid-1";
 
 export default function Page() {
@@ -30,6 +30,22 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Grid1 from "@/components/blocks/grid-1.astro";
+---
+
+<Grid1
+  eyebrow="Our team"
+  title="Meet the people behind the shop"
+  columns={4}
+  items={[
+    { title: "Ana López", subtitle: "Founder", image: { src: "/team/ana.jpg", alt: "" } },
+    { title: "Luis García", subtitle: "Design", href: "/team/luis" },
+  ]}
+/>
 ```
 
 For a team, projects, places or any set of items with a picture.

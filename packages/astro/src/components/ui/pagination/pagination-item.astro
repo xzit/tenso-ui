@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"li">;
+---
+
+<li data-slot="pagination-item" {...Astro.props}>
+  <slot />
+</li>

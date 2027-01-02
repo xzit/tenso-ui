@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+interface Props extends HTMLAttributes<"div"> {
+  /**
+   * Direction of the line.
+   * @defaultValue "horizontal"
+   */
+  orientation?: "horizontal" | "vertical";
+  /**
+   * Hides the line from screen readers. Set it to `false` when the line separates content for them too.
+   * @defaultValue true
+   */
+  decorative?: boolean;
+}
+
+const { orientation = "horizontal", decorative = true, class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="separator"
+  data-orientation={orientation}
+  role={decorative ? "none" : "separator"}
+  aria-orientation={decorative ? undefined : orientation}
+  class={cn("shrink-0 bg-border", orientation === "horizontal" ? "h-px w-full" : "h-full w-px self-stretch", className)}
+  {...props}
+>
+  <slot />
+</div>

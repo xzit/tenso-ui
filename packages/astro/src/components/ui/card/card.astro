@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="card"
+  class={cn(
+    "flex flex-col gap-4 rounded-lg border border-border bg-surface shadow-(--surface-shadow) p-6 text-foreground",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</div>

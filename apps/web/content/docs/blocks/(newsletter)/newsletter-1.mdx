@@ -14,7 +14,7 @@ seoDescription: "Band with text on one side and an email signup form on the othe
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Newsletter1 } from "@/components/blocks/newsletter-1";
 import { subscribe } from "./actions";
 
@@ -29,11 +29,19 @@ export default function Page() {
 }
 ```
 
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Newsletter1 from "@/components/blocks/newsletter-1.astro";
+---
+
+<Newsletter1 title="Get our weekly notes" description="One email every Friday." action="/api/subscribe" />
+```
+
 ### Say how it went
 
 The browser checks that it is an email. For what only your server knows, `error` shows a message under the field, and `value` gives back what the reader wrote. Once it works, change the `note`:
 
-```tsx title="components/newsletter.tsx"
+```tsx title="components/newsletter.tsx" tab="React" tab-group="ui"
 "use client";
 
 import { useActionState } from "react";
@@ -53,7 +61,7 @@ export default function Newsletter() {
 }
 ```
 
-```ts title="components/actions.ts"
+```ts title="components/actions.ts" tab="React"
 "use server";
 
 const subscribed = new Set(["ana@example.com"]);
@@ -70,6 +78,38 @@ export async function submitEmail(_: State, form: FormData): Promise<State> {
   // Save the email here.
   return { done: true };
 }
+```
+
+```astro title="src/pages/newsletter.astro" tab="Astro"
+---
+import Newsletter1 from "@/components/blocks/newsletter-1.astro";
+
+export const prerender = false;
+
+const subscribed = new Set(["ana@example.com"]);
+let error: string | undefined;
+let value: string | undefined;
+let done = false;
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const email = String(form.get("email"));
+  if (subscribed.has(email)) {
+    error = "This email is already subscribed.";
+    value = email;
+  } else {
+    // Save the email here.
+    done = true;
+  }
+}
+---
+
+<Newsletter1
+  action="/newsletter"
+  error={error}
+  value={value}
+  note={done ? "Thanks! You're on the list." : "Unsubscribe at any time."}
+/>
 ```
 
 ## Props

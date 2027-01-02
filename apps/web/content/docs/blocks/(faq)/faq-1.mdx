@@ -14,7 +14,7 @@ seoDescription: "Centered list of questions using the accordion. Built with Tail
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Faq1 } from "@/components/blocks/faq-1";
 
 export default function Page() {
@@ -27,6 +27,19 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Faq1 from "@/components/blocks/faq-1.astro";
+---
+
+<Faq1
+  items={[
+    { question: "Do I need an account?", answer: "No." },
+    { question: "Can I cancel anytime?", answer: "Yes." },
+  ]}
+/>
 ```
 
 Built on the [Accordion](/docs/primitives/accordion) primitive, so it works without JavaScript.

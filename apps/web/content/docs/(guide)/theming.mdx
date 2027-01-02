@@ -86,7 +86,7 @@ In a project you already have, install it, or add Theme Toggle, which brings it:
 
 Then put it in the `<head>` of your site, with `suppressHydrationWarning` on `<html>`:
 
-<Tabs items={["Next.js", "React Router", "TanStack Start", "Astro", "Vite"]}>
+<Tabs items={["Next.js", "React Router", "TanStack Start", "Vite", "Astro", "Astro + React"]}>
   <Tab value="Next.js">
 
 ```tsx title="app/layout.tsx"
@@ -172,27 +172,6 @@ function RootDocument({ children }: { children: ReactNode }) {
 ```
 
   </Tab>
-  <Tab value="Astro">
-
-```astro title="src/layouts/Layout.astro"
----
-import { ThemeScript } from "@/lib/theme-script";
-import "../styles/global.css";
----
-
-<html lang="en">
-  <head>
-    <ThemeScript />
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-  </head>
-  <body>
-    <slot />
-  </body>
-</html>
-```
-
-  </Tab>
   <Tab value="Vite">
 
 ```html title="index.html"
@@ -214,7 +193,49 @@ import "../styles/global.css";
 ```
 
   </Tab>
+  <Tab value="Astro">
+
+```astro title="src/layouts/Layout.astro"
+---
+import ThemeScript from "@/lib/theme-script.astro";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <ThemeScript />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+  </Tab>
+  <Tab value="Astro + React">
+
+```astro title="src/layouts/Layout.astro"
+---
+import { ThemeScript } from "@/lib/theme-script";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <ThemeScript />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+  </Tab>
 </Tabs>
 
 - **Content Security Policy:** when yours blocks inline scripts, pass its `nonce` to `<ThemeScript />`.
-- **Astro:** leave the `client:` directive out of `<ThemeScript />`, but [give one to the toggle](/docs/primitives/theme-toggle#in-astro). With `<ClientRouter />`, run the script again on the `astro:after-swap` event.
+- **Astro + React:** the script takes no `client:` directive, and [the toggle does](/docs/react#in-an-astro-project). With `<ClientRouter />`, run the script again on the `astro:after-swap` event.

@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+interface Props extends Omit<HTMLAttributes<"button">, "name" | "value"> {
+  /** Name of the group, the same in every trigger and panel. Use each one once per page. */
+  name: string;
+  /** Names the tab. Its panel is the `TabsContent` with the same `value`. */
+  value: string;
+  /** Whether the tab is open on load. Set it on one trigger and on its panel. */
+  selected?: boolean;
+}
+
+const { name, value, selected = false, type = "button", class: className, ...props } = Astro.props;
+---
+
+<button
+  data-slot="tabs-trigger"
+  data-state={selected ? "active" : "inactive"}
+  type={type}
+  role="tab"
+  id={`${name}-tab-${value}`}
+  aria-selected={selected ? "true" : "false"}
+  aria-controls={`${name}-panel-${value}`}
+  tabindex={selected ? 0 : -1}
+  class={cn(
+    "inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground",
+    "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4",
+    "group-data-[variant=pills]/tabs-list:h-8 group-data-[variant=pills]/tabs-list:rounded-md group-data-[variant=pills]/tabs-list:px-3",
+    "group-data-[variant=pills]/tabs-list:aria-selected:bg-background group-data-[variant=pills]/tabs-list:aria-selected:shadow-(--surface-shadow)",
+    "group-data-[variant=underline]/tabs-list:h-10 group-data-[variant=underline]/tabs-list:border-b-2 group-data-[variant=underline]/tabs-list:border-transparent",
+    "group-data-[variant=underline]/tabs-list:aria-selected:border-primary",
+    "aria-selected:text-foreground",
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</button>

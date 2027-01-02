@@ -456,7 +456,7 @@
       "name": "blog-list-1",
       "type": "registry:block",
       "title": "Blog list 1",
-      "description": "Grid of blog post cards with image, category, title, excerpt and date.",
+      "description": "Grid of blog posts with image, category, date, title and excerpt.",
       "category": "blog-list",
       "files": ["src/components/blocks/blog-list-1.tsx"]
     },

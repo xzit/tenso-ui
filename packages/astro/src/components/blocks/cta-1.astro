@@ -1,0 +1,52 @@
+---
+import { ButtonLink } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Heading from "@/components/ui/heading.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** Heading of the banner. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /**
+   * Main button.
+   * @defaultValue { label: "Get started", href: "#" }
+   */
+  primaryCta?: { label: string; href: string };
+  /**
+   * Second button, next to the main one. `false` hides it.
+   * @defaultValue { label: "Learn more", href: "#" }
+   */
+  secondaryCta?: { label: string; href: string } | false;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Medium length heading goes here",
+  description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros.",
+  primaryCta = { label: "Get started", href: "#" },
+  secondaryCta = { label: "Learn more", href: "#" },
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="cta" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container>
+    <div class="flex flex-col items-center gap-6 rounded-xl border border-border px-6 py-12 text-center shadow-(--surface-shadow) md:px-12 md:py-16 bg-surface">
+      <Heading class="max-w-2xl text-balance">{title}</Heading>
+      {description && <p class="max-w-xl text-muted-foreground">{description}</p>}
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href={primaryCta.href} size="lg">
+          {primaryCta.label}
+        </ButtonLink>
+        {secondaryCta && (
+          <ButtonLink href={secondaryCta.href} variant="outline" size="lg">
+            {secondaryCta.label}
+          </ButtonLink>
+        )}
+      </div>
+    </div>
+  </Container>
+</section>

@@ -311,11 +311,32 @@ describe("init run again", () => {
 });
 
 describe("init and missing packages", () => {
+  test("an Astro project gets native components, or React ones when it has React or asks for them", async () => {
+    const cases: [dependencies: object, ui: string | undefined, expected: string, missing: RegExp][] = [
+      [{ astro: "7" }, undefined, "astro", /has no tailwindcss,[\s\S]*astro add tailwind/],
+      [{ astro: "7", react: "19" }, undefined, "react", /has no @astrojs\/react, tailwindcss/],
+      [{ astro: "7", react: "19" }, "astro", "astro", /has no tailwindcss,/],
+    ];
+    for (const [dependencies, ui, expected, missing] of cases) {
+      const dir = project();
+      writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies }));
+      const output = await captureLog(() => initCommand(dir, { yes: true, ui }));
+      assert.equal(loadConfig(dir).ui, expected);
+      assert.match(output, missing);
+      rmSync(dir, { recursive: true, force: true });
+    }
+    const dir = project();
+    writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { next: "16", react: "19" } }));
+    await assert.rejects(() => initCommand(dir, { yes: true, ui: "astro" }), /needs an Astro project/);
+    await assert.rejects(() => initCommand(dir, { yes: true, ui: "vue" }), /Unknown ui "vue"/);
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   test("names what an Astro project lacks to build the React components, with the astro add command", async () => {
     const dir = project();
     try {
       writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { astro: "5" } }));
-      const output = await captureLog(() => initCommand(dir, { yes: true }));
+      const output = await captureLog(() => initCommand(dir, { yes: true, ui: "react" }));
       assert.match(output, /package\.json has no react, @astrojs\/react, tailwindcss/);
       assert.match(output, /Add them with: \S+ astro add react tailwind/);
     } finally {
@@ -471,6 +492,22 @@ describe("diff", () => {
 });
 
 describe("items with files for several component languages", () => {
+  test("add warns about a file that takes the import of a component folder", async () => {
+    const dir = project();
+    await initProject(dir);
+    saveConfig(dir, { ...loadConfig(dir), ui: "astro" });
+    const ui = path.join(dir, "components/ui");
+    assert.doesNotMatch(await captureLog(() => addCommand(["button"], dir, { dryRun: true })), /same import/);
+
+    mkdirSync(ui, { recursive: true });
+    writeFileSync(path.join(ui, "button.tsx"), "mine");
+    for (const opts of [{ dryRun: true }, { skipInstall: true }]) {
+      const output = await captureLog(() => addCommand(["button"], dir, opts));
+      assert.match(output, /components\/ui\/button\.tsx has the same import/);
+    }
+    assert.equal(readFileSync(path.join(ui, "button.tsx"), "utf8"), "mine");
+  });
+
   test("add, view and diff only read the project's own", async () => {
     const dir = project();
     await initProject(dir);
@@ -1282,8 +1319,8 @@ describe("create", () => {
     );
     await assert.rejects(createCommand("site", dir, { app: "next", ui: "angular", yes: true }), /Unknown ui "angular"/);
     await assert.rejects(
-      createCommand("site", dir, { app: "astro", ui: "astro", yes: true }),
-      /--ui astro isn't supported with --app astro\. Use: react\./,
+      createCommand("site", dir, { app: "next", ui: "astro", yes: true }),
+      /--ui astro isn't supported with --app next\. Use: react\./,
     );
     await assert.rejects(createCommand("site", dir, { ui: "vue", yes: true }), /--ui vue isn't supported yet/);
     assert.equal(existsSync(path.join(dir, "site")), false, "nothing runs before the pair is checked");
@@ -1302,6 +1339,14 @@ describe("create", () => {
     assert.equal(findStarter("spa", "react").title, "Vite + React (single page, no router)");
     assert.equal(parseApp("tanstack"), "tanstack");
     assert.equal(findStarter("tanstack", "react").title, "TanStack Start");
+  });
+
+  test("without --ui, Astro gets native components and the rest get React", async () => {
+    const { APP_NAMES, findStarter } = await import("../src/commands/create.js");
+    for (const app of Object.keys(APP_NAMES) as (keyof typeof APP_NAMES)[]) {
+      assert.equal(findStarter(app).ui, app === "astro" ? "astro" : "react", app);
+    }
+    assert.equal(findStarter("astro", "react").title, "Astro + React");
   });
 
   test("checks the theme id before running the starter, leaving no folder behind", async () => {

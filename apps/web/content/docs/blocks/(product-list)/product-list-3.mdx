@@ -14,7 +14,7 @@ seoDescription: "Row of featured product cards you swipe on phones, a grid of fo
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ProductList3 } from "@/components/blocks/product-list-3";
 
 const featured = [
@@ -31,6 +31,19 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import ProductList3 from "@/components/blocks/product-list-3.astro";
+
+const featured = [
+  { name: "Linen shirt", href: "/shop/linen-shirt", price: "$48.00" },
+  { name: "Canvas tote", href: "/shop/canvas-tote", price: "$24.00", badge: "New" },
+];
+---
+
+<ProductList3 title="New this week" products={featured} viewAll={{ label: "Shop new arrivals", href: "/shop/new" }} />
 ```
 
 For the home page, or under a product as related items.

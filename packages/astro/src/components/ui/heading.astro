@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+
+export type HeadingSize = keyof typeof sizes;
+
+// Arbitrary values, not the text-display / text-title / text-subtitle utilities:
+// cn() reads those unknown names as a text color and drops one of them next to text-foreground.
+const sizes = {
+  display: "text-(length:--text-display)/(--text-display--line-height)",
+  title: "text-(length:--text-title)/(--text-title--line-height)",
+  subtitle: "text-(length:--text-subtitle)/(--text-subtitle--line-height)",
+};
+
+interface Props extends HTMLAttributes<"h2"> {
+  /**
+   * Size role, which grows with the screen and follows the theme's heading size: `display` for hero and page
+   * titles, `title` for section titles, `subtitle` for smaller headings. A Tailwind size in `class` (`text-lg`)
+   * replaces it.
+   * @defaultValue "title"
+   */
+  size?: HeadingSize;
+  /**
+   * Heading level to render. Pick it by the page outline, not by the size.
+   * @defaultValue "h2"
+   */
+  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+}
+
+const { as: Tag = "h2", size = "title", class: className, ...props } = Astro.props;
+---
+
+<Tag
+  data-slot="heading"
+  data-size={size}
+  class={cn(
+    "font-heading font-(--heading-weight) tracking-(--heading-tracking) text-foreground",
+    sizes[size],
+    className,
+  )}
+  {...props}
+>
+  <slot />
+</Tag>

@@ -1,0 +1,27 @@
+{
+  "name": "@tenso-ui/astro",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Native Astro source of the tenso/ui components. The registry build adds it to each item.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs-examples": "tsx test/write-docs-examples.ts",
+    "typecheck": "pnpm docs-examples && astro check && tsc -p test",
+    "test": "pnpm docs-examples && astro build --silent && tsx --tsconfig test/tsconfig.json --test test/*.test.tsx"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@lucide/astro": "^1.96.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.3",
+    "cn": "^0.5.2",
+    "parse5": "^8.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Label from "@/components/ui/label.astro";
+import { cn } from "@/lib/utils";
+
+/**
+ * A control with its label, help and error. It joins them by `id`, so a press on the label focuses the control and
+ * screen readers say the help and the error along with it. The control goes inside a function that takes its props:
+ *
+ *   <Field id="email" label="Email">{(control) => <Input {...control} name="email" />}</Field>
+ */
+interface Props extends HTMLAttributes<"div"> {
+  /** `id` of the control. Use each one once per page. */
+  id: string;
+  /** Name of the field, over it. */
+  label: string;
+  /** Hides the label from view, for a field whose placeholder already says it. Screen readers still say it. */
+  hideLabel?: boolean;
+  /** Short help under the field, such as what the value is for. */
+  description?: string;
+  /** What is wrong with the value. Turns the field red and shows under it. */
+  error?: string;
+}
+
+const { id, label, hideLabel = false, description, error, class: className, ...props } = Astro.props;
+const describedBy = [description && `${id}-description`, error && `${id}-error`].filter(Boolean).join(" ");
+const control = await Astro.slots.render("default", [
+  { id, "aria-invalid": error ? "true" : undefined, "aria-describedby": describedBy || undefined },
+]);
+---
+
+<div data-slot="field" data-invalid={error ? "" : undefined} class={cn("flex flex-col gap-2", className)} {...props}>
+  <Label for={id} class={hideLabel ? "sr-only" : undefined}>
+    {label}
+  </Label>
+  {Astro.slots.has("end") ? (
+    <div class="flex gap-2">
+      <Fragment set:html={control} />
+      <slot name="end" />
+    </div>
+  ) : (
+    <Fragment set:html={control} />
+  )}
+  {description && (
+    <p id={`${id}-description`} data-slot="field-description" class="text-sm text-muted-foreground">
+      {description}
+    </p>
+  )}
+  {error && (
+    <p id={`${id}-error`} data-slot="field-error" role="alert" class="text-sm text-destructive-muted-foreground">
+      {error}
+    </p>
+  )}
+</div>

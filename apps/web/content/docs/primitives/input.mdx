@@ -13,12 +13,20 @@ seoDescription: "Native text input styled with tokens. A free Tailwind CSS compo
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Input } from "@/components/ui/input";
 
 export default function Page() {
   return <Input type="email" name="email" placeholder="you@example.com" />;
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Input from "@/components/ui/input.astro";
+---
+
+<Input type="email" name="email" placeholder="you@example.com" />
 ```
 
 ## Props

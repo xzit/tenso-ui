@@ -14,7 +14,7 @@ seoDescription: "Compact footer with logo, one row of links, social links and a 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Footer2 } from "@/components/blocks/footer-2";
 import { InstagramIcon } from "./icons";
 
@@ -31,6 +31,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Footer2 from "@/components/blocks/footer-2.astro";
+import InstagramIcon from "../icons/instagram.svg";
+---
+
+<Footer2
+  links={[
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+  ]}
+  social={[{ label: "Instagram", href: "https://instagram.com/yourshop", icon: InstagramIcon }]}
+/>
 ```
 
 Until you pass an `icon`, each social link shows a dashed circle. Use an inline SVG that draws with `currentColor`, such as one from [Simple Icons](https://simpleicons.org), so it takes the link's color on hover.

@@ -1,0 +1,127 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Avatar, AvatarGroup } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import Container from "@/components/ui/container.astro";
+import Field from "@/components/ui/field.astro";
+import Heading from "@/components/ui/heading.astro";
+import IconBox from "@/components/ui/icon-box.astro";
+import Input from "@/components/ui/input.astro";
+import { cn } from "@/lib/utils";
+
+export interface NewsletterReader {
+  /** Reader's name, used as the image's alternative text. */
+  name: string;
+  /** Photo URL. Shows `initials` when left out. */
+  image?: string;
+  /** Shown when there is no photo. */
+  initials?: string;
+}
+
+const sampleReaders: NewsletterReader[] = [
+  { name: "Reader one", initials: "AL" },
+  { name: "Reader two", initials: "MR" },
+  { name: "Reader three", initials: "JK" },
+  { name: "Reader four", initials: "SO" },
+];
+
+interface Props {
+  /** Heading. Shows sample text when left out. */
+  title?: string;
+  /** Text under the heading. Shows sample text when left out. */
+  description?: string;
+  /**
+   * Placeholder of the email field, also its accessible name.
+   * @defaultValue "Enter your email"
+   */
+  placeholder?: string;
+  /**
+   * Label of the submit button.
+   * @defaultValue "Subscribe"
+   */
+  buttonLabel?: string;
+  /** URL or Astro action the form sends its `email` field to. It gets a POST request. Without it the form submits to the current page. */
+  action?: HTMLAttributes<"form">["action"];
+  /** What is wrong with the email, from your action, such as `"This email is already subscribed."`. Shows under the field. */
+  error?: string;
+  /** What the field starts with. Give back what the reader wrote along with `error`. */
+  value?: string;
+  /** A few readers shown as overlapping avatars under the form. Each reader is described below. Pass an empty list to hide them. */
+  readers?: NewsletterReader[];
+  /** Text next to the avatars. Shows sample text when left out. With an empty string and no `readers`, the row is hidden. */
+  proof?: string;
+  /** Classes added to the section. */
+  class?: string;
+}
+
+const {
+  title = "Get the best of the week in your inbox",
+  description = "One short email every Friday with what we wrote, built and read. No spam, ever.",
+  placeholder = "Enter your email",
+  buttonLabel = "Subscribe",
+  action,
+  error,
+  value,
+  readers = sampleReaders,
+  proof = "Join 12,000+ readers",
+  class: className,
+} = Astro.props;
+---
+
+<section data-slot="newsletter" class={cn("w-full bg-background py-16 md:py-24", className)}>
+  <Container size="sm" class="flex flex-col items-center gap-6 text-center">
+    <IconBox size="lg" shape="circle">
+      <slot name="icon">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-6"
+        >
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      </slot>
+    </IconBox>
+    <div class="flex flex-col gap-3">
+      <Heading class="text-balance">{title}</Heading>
+      {description && <p class="text-muted-foreground">{description}</p>}
+    </div>
+    <form
+      action={action}
+      method={action ? "post" : undefined}
+      class="flex w-full max-w-md flex-col gap-3 text-start sm:flex-row sm:items-start"
+    >
+      <Field id="newsletter-2-email" label={placeholder} hideLabel error={error} class="flex-1">
+        {(control: object) => (
+          <Input
+            {...control}
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder={placeholder}
+            value={value}
+          />
+        )}
+      </Field>
+      <Button type="submit">{buttonLabel}</Button>
+    </form>
+    {(readers.length > 0 || proof) && (
+      <div class="flex items-center gap-3">
+        {readers.length > 0 && (
+          <AvatarGroup>
+            {readers.map((reader) => (
+              <Avatar size="sm" src={reader.image} alt={reader.name} fallback={reader.initials} />
+            ))}
+          </AvatarGroup>
+        )}
+        {proof && <p class="text-sm text-muted-foreground">{proof}</p>}
+      </div>
+    )}
+  </Container>
+</section>

@@ -13,7 +13,7 @@ seoDescription: "Page links with previous and next, for lists that span several 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import {
   Pagination,
   PaginationEllipsis,
@@ -52,6 +52,45 @@ export default function Page() {
     </Pagination>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import {
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+---
+
+<Pagination>
+  <PaginationList>
+    <PaginationItem>
+      <PaginationPrevious href="?page=1" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=1">1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=2" active>
+        2
+      </PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=8">8</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="?page=3" />
+    </PaginationItem>
+  </PaginationList>
+</Pagination>
 ```
 
 Every page is a plain link, so it works with server-rendered pages. Pass your own words as children, such as `<PaginationNext href="?page=3">Older posts</PaginationNext>`.

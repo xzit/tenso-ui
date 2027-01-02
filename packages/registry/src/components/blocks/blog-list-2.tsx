@@ -1,8 +1,7 @@
-import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
 
 export interface BlogPostSummary {
@@ -16,8 +15,8 @@ export interface BlogPostSummary {
   category?: string;
   /** Publish date, as text. */
   date?: string;
-  /** Cover image. It fills its box, so give it `size-full object-cover`. Shows a placeholder when left out. */
-  image?: React.ReactNode;
+  /** Cover image: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  image?: MediaSource;
 }
 
 export interface BlogList2Props {
@@ -67,7 +66,7 @@ export function BlogList2({
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
             <article className="group relative flex flex-col gap-5">
               <div className="overflow-hidden rounded-lg">
-                {featured.image ?? <Placeholder className="aspect-video" />}
+                <Media source={featured.image} className="aspect-video" />
               </div>
               <Meta post={featured} />
               <Heading as="h3" size="subtitle" className="text-balance">
@@ -83,7 +82,7 @@ export function BlogList2({
                   <li key={post.title} className="py-5 first:pt-0 last:pb-0">
                     <article className="group relative grid grid-cols-[8rem_1fr] items-center gap-5 sm:grid-cols-[10rem_1fr]">
                       <div className="overflow-hidden rounded-md">
-                        {post.image ?? <Placeholder className="aspect-4/3 rounded-md" />}
+                        <Media source={post.image} className="aspect-4/3 rounded-md" />
                       </div>
                       <div className="flex flex-col gap-2">
                         <Meta post={post} />

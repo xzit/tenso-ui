@@ -2,6 +2,7 @@ import path from "node:path";
 import { highlight } from "fumadocs-core/highlight";
 import { createFileSystemGeneratorCache, createGenerator, type RawTag } from "fumadocs-typescript";
 import type { ReactNode } from "react";
+import { getRegistryItem } from "~/lib/registry";
 
 /** Registry sources, which the docs describe. */
 const REGISTRY_SRC = path.join(process.cwd(), "../../packages/registry/src");
@@ -39,6 +40,15 @@ function defaultValue(tags: RawTag[]) {
   return tags.find((tag) => tag.name === "defaultValue" || tag.name === "default")?.text.trim();
 }
 
+/** What a prop that holds an element in React is in the native Astro version, read from its source. */
+function inAstro(name: string, source: string) {
+  if (name === "children") return /<slot\s*(?:\/>|>)/.test(source) ? "The default slot in Astro." : "";
+  if (source.includes(`<slot name="${name}"`)) return "A slot in Astro.";
+  const type = new RegExp(`^  ${name}\\??: (.*)\\(props: any\\) => any`, "m").exec(source)?.[1];
+  if (type === undefined) return "";
+  return type.startsWith("string") ? "Text or a component in Astro." : "A component in Astro.";
+}
+
 interface Row {
   name: string;
   type: ReactNode;
@@ -55,6 +65,11 @@ interface Row {
  */
 export async function AutoTypeTable({ path: file, name }: { path: string; name: string }) {
   const docs = await generator.generateTypeTable({ path: path.join(REGISTRY_SRC, file), name });
+  const item = await getRegistryItem(path.basename(file, ".tsx"));
+  const astro = item.files
+    .filter((source) => source.ui === "astro")
+    .map((source) => source.content)
+    .join("\n");
   return docs.map(async (doc) => {
     const rows = await Promise.all(
       doc.entries.map(async (entry): Promise<Row> => {
@@ -62,7 +77,11 @@ export async function AutoTypeTable({ path: file, name }: { path: string; name: 
         return {
           name: entry.name,
           type: await code(entry.type.replace(/ \| undefined$/, "")),
-          description: text(entry.description),
+          description: text(
+            [entry.description, entry.type.includes("ReactNode") && inAstro(entry.name, astro)]
+              .filter(Boolean)
+              .join(" "),
+          ),
           default: fallback ? await code(fallback) : undefined,
           required: entry.required,
           deprecated: entry.deprecated,

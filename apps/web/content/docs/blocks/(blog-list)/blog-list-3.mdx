@@ -14,7 +14,7 @@ seoDescription: "Category links above a list of posts with the image beside the 
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { BlogList3 } from "@/components/blocks/blog-list-3";
 
 export default function Page() {
@@ -30,6 +30,28 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import BlogList3 from "@/components/blocks/blog-list-3.astro";
+---
+
+<BlogList3
+  categories={[
+    { label: "All", href: "/blog", current: true },
+    { label: "Guides", href: "/blog/guides" },
+  ]}
+  posts={[
+    {
+      title: "Five tips for product photos",
+      href: "/blog/photos",
+      category: "Guides",
+      date: "Jan 8, 2027",
+      readingTime: "4 min read",
+    },
+  ]}
+/>
 ```
 
 ## Props

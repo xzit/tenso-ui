@@ -14,7 +14,7 @@ seoDescription: "Long-form page with a sticky index of its sections in a sidebar
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { LongForm2 } from "@/components/blocks/long-form-2";
 
 export default function Page() {
@@ -29,6 +29,21 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import LongForm2 from "@/components/blocks/long-form-2.astro";
+---
+
+<LongForm2
+  title="Terms of service"
+  updated="Last updated: March 2, 2027"
+  sections={[
+    { title: "Using our service", content: "Your terms go here." },
+    { title: "Payments", content: "Your terms go here." },
+  ]}
+/>
 ```
 
 Each section gets an anchor from its title, such as `#your-rights`. The sidebar lists every section and stays in view while reading.

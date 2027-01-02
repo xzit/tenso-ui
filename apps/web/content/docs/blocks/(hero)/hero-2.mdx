@@ -14,7 +14,7 @@ seoDescription: "Centered hero with headline, description, two buttons and a wid
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Hero2 } from "@/components/blocks/hero-2";
 
 export default function Page() {
@@ -26,6 +26,16 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Hero2 from "@/components/blocks/hero-2.astro";
+---
+
+<Hero2 title="Everything your store needs, in one place" primaryCta={{ label: "Start free", href: "/signup" }}>
+  <img slot="media" src="/dashboard.png" alt="" class="rounded-lg border" />
+</Hero2>
 ```
 
 ## Props

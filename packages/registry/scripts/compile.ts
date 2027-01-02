@@ -47,7 +47,7 @@ const IMPORT_ALIASES: [from: string, to: string][] = [
 
 const ALLOWED_PEERS = new Set(["react", "react-dom"]);
 
-function targetFor(path: string) {
+export function targetFor(path: string) {
   if (path === "src/lib/utils.ts") return "{{utils}}.ts";
   // Next to utils, wherever the project keeps it. A "{{lib}}" of its own would break CLIs already installed.
   if (path.startsWith("src/lib/")) return `{{utils}}/../${path.slice("src/lib/".length)}`;
@@ -68,7 +68,7 @@ function packageName(specifier: string) {
   return specifier.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
 }
 
-function rewriteImports(source: string) {
+export function rewriteImports(source: string) {
   let out = source.replaceAll(`"@/lib/utils"`, `"{{utils}}"`);
   for (const [from, to] of IMPORT_ALIASES) out = out.replaceAll(`"${from}`, `"${to}`);
   return out;

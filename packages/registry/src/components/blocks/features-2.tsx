@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { IconBox } from "@/components/ui/icon-box";
-import { Placeholder } from "@/components/ui/placeholder";
+import { Media, type MediaSource } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
 
 export interface FeatureRow {
@@ -17,8 +17,8 @@ export interface FeatureRow {
   points?: string[];
   /** Link with a `label` and an `href`. Shown after the text. */
   link?: { label: string; href: string };
-  /** Image or other media next to the text. Shows a placeholder when left out. */
-  media?: React.ReactNode;
+  /** Image or other media next to the text: `{ src, alt }`, or an element of your own. Shows a placeholder when left out. */
+  media?: MediaSource;
 }
 
 export interface Features2Props {
@@ -84,7 +84,7 @@ export function Features2({ pointIcon = defaultPointIcon, rows = sampleRows, cla
                 </ButtonLink>
               )}
             </div>
-            {row.media ?? <Placeholder className="aspect-4/3" />}
+            <Media source={row.media} className="aspect-4/3" />
           </div>
         ))}
       </Container>

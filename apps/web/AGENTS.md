@@ -86,6 +86,7 @@ Each behavior is explained on one page; every other page says it in one line and
 | Names kept stable between versions                                   | `(guide)/contract.mdx`, which links to Theming for the tokens instead of listing them                                                                     |
 | Installing the agent skill and what its files cover                  | `(guide)/skills.mdx`                                                                                                                                      |
 | MCP setup and tools                                                  | `(guide)/mcp.mdx`: one line per tool, naming the CLI command it matches                                                                                   |
+| Frameworks: what changes in each one                                 | `(guide)/react.mdx` and `(guide)/astro.mdx`, under Frameworks in the sidebar; what one component does differently shows in the tabs of its examples       |
 | Behavior every block shares                                          | `blocks/index.mdx` and the contract                                                                                                                       |
 
 - When a CLI command or option changes, update `cli.mdx` and the topic page that explains its behavior.
@@ -105,13 +106,25 @@ Each behavior is explained on one page; every other page says it in one line and
 Registered in `src/components/mdx.tsx`:
 
 - `<Steps>` / `<Step>` for a sequence the reader follows in order, such as a setup.
-- `<Tabs>` / `<Tab>` only for code, when the reader needs one of three or more versions, such as the config of each MCP client. Text goes outside, and two alternatives are two sections.
+- `<Tabs>` / `<Tab>` only for code, when the reader needs one of three or more versions, such as the config of each MCP client. Text goes outside, and two alternatives are two sections. Examples of the frameworks don't need them: see Code examples.
 - `<Callout type="warn">` for a pitfall that stops the reader (a file to move first); a plain `<Callout>` for a short set of rules. Not for ordinary notes.
 - `<Accordions>` / `<Accordion title="...">` for reference most readers skip: token tables, full JSON outputs.
 
 ### Code examples
 
-- **Code examples match the components.** A `tsx` block with a file title (`title="app/page.tsx"`) is a whole file a reader can paste: imports, a default export, and only props the component has. `test/snippets.test.ts` compiles every one against the registry source, with stubs for `./actions`, `./icons` and `.mdx` imports (add a stub there for a new local import). A fragment, such as one element, goes in a `tsx` block without a title. When a component's props or exports change, update the examples that use it in the same change. The Code tab shows the registry file itself, so it never needs editing.
+- **Code examples match the components.** A `tsx` block with a file title (`title="app/page.tsx"`) is a whole file a reader can paste: imports, a default export, and only props the component has. `test/snippets.test.ts` compiles every one against the registry source, with stubs for `./actions`, `./icons` and `.mdx` imports (add a stub there for a new local import). A fragment, such as one element, goes in a `tsx` block without a title. When a component's props or exports change, update the examples that use it in the same change. An `astro` block titled `src/pages/…` or `src/components/…` is checked the same way by the tests of `packages/astro`. The React and Astro tabs of the preview show the registry files themselves, so they never need editing.
+
+- **A framework is a tab, not a paragraph.** Blocks of code in a row with `tab` become tabs, and `tab-group="ui"` on the first one makes every example of the site follow the reader's pick. A new framework is one more block with its `tab`. Every component example has a tab for each framework, unless its code is the same in all of them. Prose says what is true in every tab; a rule of one framework goes in its guide.
+
+  ````md
+  ```tsx title="app/page.tsx" tab="React" tab-group="ui"
+
+  ```
+
+  ```astro title="src/pages/index.astro" tab="Astro"
+
+  ```
+  ````
 
 ### Changelog
 

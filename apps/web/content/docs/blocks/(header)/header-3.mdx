@@ -14,7 +14,7 @@ seoDescription: "Page heading with a tagline and description next to an image. B
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Header3 } from "@/components/blocks/header-3";
 
 export default function Page() {
@@ -26,6 +26,16 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Header3 from "@/components/blocks/header-3.astro";
+---
+
+<Header3 eyebrow="Our story" title="Made by hand since 2014">
+  <img slot="media" src="/workshop.jpg" alt="Our workshop" class="aspect-[4/3] w-full rounded-lg object-cover" />
+</Header3>
 ```
 
 ## Props

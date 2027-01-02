@@ -13,7 +13,7 @@ seoDescription: "Collapsible items built on native <details>. Items with the sam
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export default function Page() {
@@ -28,7 +28,20 @@ export default function Page() {
 }
 ```
 
-Built on `<details>` and `<summary>`, so it works without JavaScript and is a server component. Items that share a `name` open one at a time.
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+---
+
+<Accordion>
+  <AccordionItem name="faq">
+    <AccordionTrigger>Question</AccordionTrigger>
+    <AccordionContent>Answer</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+Built on `<details>` and `<summary>`, so it works without JavaScript. Items that share a `name` open one at a time.
 
 ## Props
 

@@ -1,0 +1,108 @@
+---
+import {
+  CartCheckout,
+  CartDiscount,
+  CartEmpty,
+  CartItemText,
+  CartQuantity,
+  CartRemove,
+} from "@/components/ui/cart-form";
+import type { CartItem } from "@/components/ui/cart-form";
+import Heading from "@/components/ui/heading.astro";
+import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia } from "@/components/ui/item";
+import Media from "@/components/ui/media.astro";
+import Summary from "@/components/ui/summary.astro";
+import { cn } from "@/lib/utils";
+import type { CartProps } from "@/components/ui/cart-form";
+
+const sampleItems: CartItem[] = [
+  { id: "1", name: "Product name", href: "#", variant: "Black / M", price: "$48.00", total: "$48.00", quantity: 1 },
+  {
+    id: "2",
+    name: "Another product",
+    href: "#",
+    variant: "Sand",
+    price: "$36.00",
+    compareAtPrice: "$48.00",
+    total: "$72.00",
+    quantity: 2,
+    maxQuantity: 3,
+    note: "Only 3 left",
+  },
+];
+
+type Props = CartProps;
+
+const {
+  title = "Your cart",
+  items = sampleItems,
+  summary = [
+    { label: "Subtotal", value: "$120.00" },
+    { label: "Shipping", value: "$8.00" },
+  ],
+  total = "$128.00",
+  totalLabel = "Total",
+  action,
+  discount = { label: "Discount code", applyLabel: "Apply" },
+  checkoutLabel = "Checkout",
+  checkoutAction,
+  checkoutHref,
+  checkoutId,
+  note = "Taxes are calculated at checkout.",
+  empty = { text: "Your cart is empty.", link: { label: "Continue shopping", href: "/" } },
+  class: className,
+} = Astro.props;
+---
+
+<section
+  data-slot="cart"
+  class={cn(
+    "w-full bg-background py-12 text-foreground md:py-16",
+    "in-data-[slot=dialog-content]:flex in-data-[slot=dialog-content]:min-h-0 in-data-[slot=dialog-content]:flex-1 in-data-[slot=dialog-content]:flex-col in-data-[slot=dialog-content]:p-0!",
+    className,
+  )}
+>
+  <div class="@container mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 in-data-[slot=dialog-content]:min-h-0 in-data-[slot=dialog-content]:flex-1 in-data-[slot=dialog-content]:px-0! sm:px-6 lg:px-8">
+    {title && <Heading as="h1">{title}</Heading>}
+    {items.length === 0 ? (
+      <CartEmpty {...empty} />
+    ) : (
+      <div class="flex flex-col gap-6 in-data-[slot=dialog-content]:min-h-0 in-data-[slot=dialog-content]:flex-1 @3xl:grid @3xl:grid-cols-[minmax(0,1fr)_20rem] @3xl:items-start @3xl:gap-12 @5xl:grid-cols-[minmax(0,1fr)_22rem] @5xl:gap-16">
+        <ItemGroup
+          data-slot="cart-items"
+          class="-mx-1 px-1 in-data-[slot=dialog-content]:min-h-0 in-data-[slot=dialog-content]:flex-1 in-data-[slot=dialog-content]:overflow-y-auto @3xl:mx-0 @3xl:border-y @3xl:border-border @3xl:px-0"
+        >
+          {items.map((item) => (
+            <Item as="li" data-slot="cart-item" class="first:pt-0 @3xl:gap-6 @3xl:py-6 @3xl:first:pt-6">
+              <ItemMedia size="lg" class="@3xl:size-28">
+                <Media source={item.image} />
+              </ItemMedia>
+              <ItemContent class="gap-3 @3xl:min-h-28 @3xl:justify-between">
+                <div class="flex justify-between gap-4">
+                  <div class="flex min-w-0 flex-col gap-0.5">
+                    <CartItemText item={item} />
+                  </div>
+                  <span class="font-medium">{item.total}</span>
+                </div>
+                <ItemActions class="justify-between">
+                  <CartQuantity item={item} action={action} />
+                  <CartRemove item={item} action={action} />
+                </ItemActions>
+              </ItemContent>
+            </Item>
+          ))}
+        </ItemGroup>
+        <div
+          data-slot="cart-checkout"
+          class="flex shrink-0 flex-col gap-4 border-t border-border pt-4 @3xl:sticky @3xl:top-24 @3xl:gap-6 @3xl:rounded-lg @3xl:border @3xl:bg-surface @3xl:p-6 @3xl:shadow-(--surface-shadow)"
+        >
+          {discount && <CartDiscount discount={discount} action={action} />}
+          <slot />
+          <Summary rows={summary} total={total} totalLabel={totalLabel} />
+          <CartCheckout label={checkoutLabel} action={checkoutAction} href={checkoutHref} id={checkoutId} />
+          {note && <p class="text-center text-xs text-muted-foreground">{note}</p>}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

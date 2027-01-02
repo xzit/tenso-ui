@@ -3,8 +3,8 @@
 tenso/ui is a CLI and a set of wireframe components for building websites, in the spirit of shadcn/ui. The `tenso` CLI copies the source of primitives (button, card, dialog…) and website blocks (navbar, hero, pricing, footer…) into the user's project. It is not a runtime library: once copied, the code belongs to the user.
 
 - npm package: `tenso-ui` (command `tenso`). Display name: **tenso/ui**. Site and registry: https://ui.tenso.co
-- Stage 1 (current): working CLI + docs site to browse components, create projects and add components, page presets (`tenso add page <route> <code>`, codes are sqids of permanent registry ids) a local MCP server (`tenso mcp`) for AI agents, and two editors on the site: /themes (theme generator that hands out theme ids) and /builder (page builder that hands out layout and page preset codes). React only, for Next.js, React Router, TanStack Start, Astro (through its React integration) and Vite apps. No behavior engine and no third-party UI dependencies.
-- Later stages: paid blocks served from an auth-gated registry route, native Astro and other frameworks.
+- Stage 1 (current): working CLI + docs site to browse components, create projects and add components, page presets (`tenso add page <route> <code>`, codes are sqids of permanent registry ids) a local MCP server (`tenso mcp`) for AI agents, and two editors on the site: /themes (theme generator that hands out theme ids) and /builder (page builder that hands out layout and page preset codes). React for Next.js, React Router, TanStack Start, Astro and Vite apps, and native Astro (experimental). No behavior engine and no third-party UI dependencies.
+- Later stages: paid blocks served from an auth-gated registry route, other frameworks (Vue and Nuxt next).
 
 Each part of the repo has its own AGENTS.md with the details. The closest one to the file you are editing wins.
 
@@ -12,6 +12,7 @@ Each part of the repo has its own AGENTS.md with the details. The closest one to
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
 | `packages/core`     | `@tenso-ui/core`: zod schemas (wireframe.json, registry items, themes), Radix Colors palette, token layer, theme catalog | [packages/core/AGENTS.md](packages/core/AGENTS.md)         |
 | `packages/registry` | `@tenso-ui/registry`: component source and the build to static JSON                                                      | [packages/registry/AGENTS.md](packages/registry/AGENTS.md) |
+| `packages/astro`    | `@tenso-ui/astro`: native Astro version of every component (experimental), added to the registry build                   | [packages/astro/AGENTS.md](packages/astro/AGENTS.md)       |
 | `packages/cli`      | `tenso-ui`: the CLI, bundled with esbuild                                                                                | [packages/cli/AGENTS.md](packages/cli/AGENTS.md)           |
 | `apps/web`          | Docs site (Next.js 16 + Fumadocs). Serves the registry at `/r` and previews at `/preview`                                | [apps/web/AGENTS.md](apps/web/AGENTS.md)                   |
 | `skills/tenso-ui`   | The agent skill: `SKILL.md`, `rules/`, `evals/`. Copied into `packages/cli/skills` by the CLI build                      | [skills section](#agent-skill)                             |
@@ -25,7 +26,7 @@ pnpm workspace, Node 22.12+. Run everything from the repo root.
 pnpm install
 pnpm build          # core → registry → CLI (in that order; later packages read the earlier builds)
 pnpm typecheck      # core build + every package
-pnpm test           # build + core, CLI and site tests (node:test via tsx)
+pnpm test           # build + core, Astro, CLI and site tests (node:test via tsx)
 pnpm dev            # build + docs at http://localhost:3000
 pnpm build:web      # build + production build of the site
 pnpm previews       # build:web + Playwright screenshots of every block and page template
@@ -49,7 +50,7 @@ Dependency order matters: the registry build and the CLI import `@tenso-ui/core`
 - **Language:** all code, comments, docs, commit messages, CLI output and package descriptions are in English.
 - **TypeScript:** strict mode, ESM everywhere (`"type": "module"`). In Node packages (`core`, `cli`) local imports use the `.js` extension (`./config.js`), as NodeNext requires.
 - **Zod v4** for every schema that crosses a boundary (wireframe.json, registry JSON, theme JSON). Parse at the edge, then trust the types.
-- **Dependencies:** keep them minimal. Components use only React and the `cn` package. Don't add a UI or behavior library (Radix, Zag.js, Base UI…) without the owner's decision; stage 1 is dependency-free on purpose. `colorjs.io` and `bezier-easing` in core and the CLI are the owner's choice, for the port of Radix's custom palette generator.
+- **Dependencies:** keep them minimal. Components use only React, or nothing in Astro, and the `cn` package. Don't add a UI or behavior library (Radix, Zag.js, Base UI…) without the owner's decision; stage 1 is dependency-free on purpose. `colorjs.io` and `bezier-easing` in core and the CLI are the owner's choice, for the port of Radix's custom palette generator.
 - **Names:** registry items are kebab-case (`hero-1`), their React exports are PascalCase (`Hero1`). The config file is `wireframe.json`.
 - **Comments:** explain why, not what. Keep JSDoc on exported functions and schemas.
 - **Formatting:** Prettier (`.prettierrc.json`: 120 columns, double quotes, semicolons, trailing commas, 2-space indent). `.prettierignore` skips generated files and `*.mdx` (Prettier only parses MDX 1 and can break the docs' JSX), so format MDX by hand in the same style. Claude Code runs Prettier on every file it edits through the hook in `.claude/settings.json`; other agents run `pnpm format` before finishing. There is no linter yet.

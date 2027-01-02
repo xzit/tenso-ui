@@ -2,14 +2,14 @@ import { z } from "zod";
 
 /**
  * Component language: which flavor of each registry item the CLI copies.
- * Only "react" ships today; the rest are reserved so wireframe.json and
+ * "react" and "astro" ship today; the rest are reserved so wireframe.json and
  * registry items won't need a new field when they arrive.
  */
 export const uiSchema = z.enum(["react", "vue", "svelte", "solid", "astro"]);
 export type Ui = z.infer<typeof uiSchema>;
 
 /** Component languages the CLI can install today. */
-export const SUPPORTED_UI: Ui[] = ["react"];
+export const SUPPORTED_UI: Ui[] = ["react", "astro"];
 
 /**
  * App framework: where `tenso add page` writes pages and layouts.

@@ -14,7 +14,7 @@ seoDescription: "Three quote cards with star rating, avatar, name and role. Buil
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { Testimonials1 } from "@/components/blocks/testimonials-1";
 
 export default function Page() {
@@ -32,6 +32,23 @@ export default function Page() {
     />
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import Testimonials1 from "@/components/blocks/testimonials-1.astro";
+---
+
+<Testimonials1
+  testimonials={[
+    {
+      quote: "We had our store online in a weekend.",
+      name: "Ana López",
+      role: "Owner, Café Luna",
+      rating: 5,
+    },
+  ]}
+/>
 ```
 
 ## Props

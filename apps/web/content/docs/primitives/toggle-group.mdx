@@ -13,7 +13,7 @@ seoDescription: "A row of buttons where one is selected, built on native radio i
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 export default function Page() {
@@ -30,6 +30,29 @@ export default function Page() {
     </form>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+---
+
+<form>
+  <fieldset>
+    <legend class="mb-3 text-sm font-medium">Size</legend>
+    <ToggleGroup>
+      <ToggleGroupItem name="size" value="S">
+        S
+      </ToggleGroupItem>
+      <ToggleGroupItem name="size" value="M" checked>
+        M
+      </ToggleGroupItem>
+      <ToggleGroupItem name="size" value="L">
+        L
+      </ToggleGroupItem>
+    </ToggleGroup>
+  </fieldset>
+</form>
 ```
 
 Each item is a real `<input type="radio">`, so the choice is sent with the form, and arrow keys move between items. Name the group with a `<fieldset>` and `<legend>`, or pass `aria-label` and `role="radiogroup"`.

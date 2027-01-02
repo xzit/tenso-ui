@@ -14,7 +14,7 @@ seoDescription: "Article with a sticky sidebar for the author, date, reading tim
 
 ## Usage
 
-```tsx title="app/page.tsx"
+```tsx title="app/page.tsx" tab="React" tab-group="ui"
 import { BlogPost3 } from "@/components/blocks/blog-post-3";
 import Content from "./post.mdx";
 
@@ -32,6 +32,22 @@ export default function Page() {
     </BlogPost3>
   );
 }
+```
+
+```astro title="src/pages/index.astro" tab="Astro"
+---
+import BlogPost3 from "@/components/blocks/blog-post-3.astro";
+import { Content } from "../posts/second-store.md";
+---
+
+<BlogPost3
+  title="How we opened our second store"
+  author={{ name: "Ana López", role: "Founder", image: "/team/ana.jpg" }}
+  date="Jan 15, 2027"
+  share={[{ label: "Share on X", href: "https://x.com/intent/post?url=https://example.com/blog/second-store" }]}
+>
+  <Content />
+</BlogPost3>
 ```
 
 The body in `children` is styled through the `prose` part, with no typography plugin. On wide screens the sidebar stays in view while the article scrolls.

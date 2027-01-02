@@ -1,0 +1,88 @@
+---
+import Container from "@/components/ui/container.astro";
+import Separator from "@/components/ui/separator.astro";
+import { cn } from "@/lib/utils";
+
+export interface FooterColumn {
+  /** Heading of the column. */
+  title: string;
+  /** Links in the column, each with a `label` and an `href`. */
+  links: { label: string; href: string }[];
+}
+
+const sampleColumns: FooterColumn[] = ["Product", "Company", "Resources"].map((title) => ({
+  title,
+  links: ["Link one", "Link two", "Link three", "Link four"].map((label) => ({ label, href: "#" })),
+}));
+
+interface Props {
+  /** Where the logo links to. Defaults to the home page. */
+  logoHref?: string;
+  /** Text under the logo. Shows sample text when left out. */
+  tagline?: string;
+  /** Columns of links. Each column is described below. Shows sample columns when left out. */
+  columns?: FooterColumn[];
+  /** Legal links in the bottom row. Shows privacy and terms links when left out. */
+  legal?: { label: string; href: string }[];
+  /** Copyright line in the bottom row. Shows sample text when left out. */
+  copyright?: string;
+  /** Classes added to the footer. */
+  class?: string;
+}
+
+const {
+  logoHref = "/",
+  tagline = "Short description of the company or product, one or two lines long.",
+  columns = sampleColumns,
+  legal = [
+    { label: "Privacy policy", href: "#" },
+    { label: "Terms of service", href: "#" },
+  ],
+  copyright = "© Company. All rights reserved.",
+  class: className,
+} = Astro.props;
+---
+
+<footer data-slot="footer" class={cn("w-full border-t border-border bg-background py-12 md:py-16", className)}>
+  <Container class="flex flex-col gap-10">
+    <div class="grid gap-10 md:grid-cols-[2fr_3fr]">
+      <div class="flex max-w-xs flex-col gap-4">
+        <a href={logoHref} class="text-foreground">
+          <slot name="logo">
+            <span class="font-heading text-lg font-(--heading-weight) tracking-(--heading-tracking)">Logo</span>
+          </slot>
+        </a>
+        {tagline && <p class="text-sm text-muted-foreground">{tagline}</p>}
+      </div>
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        {columns.map((column) => (
+          <nav aria-label={column.title} class="flex flex-col gap-3">
+            <h2 class="text-sm font-semibold text-foreground">{column.title}</h2>
+            <ul class="flex flex-col gap-2">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class="text-sm text-muted-foreground hover:text-foreground">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    </div>
+    <Separator />
+    <div class="flex flex-col-reverse justify-between gap-4 text-sm text-muted-foreground md:flex-row">
+      <p>{copyright}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {legal.map((link) => (
+          <li>
+            <a href={link.href} class="underline-offset-4 hover:underline">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</footer>

@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import type { Product } from "./product";
+
+interface Props extends HTMLAttributes<"p"> {
+  /** The product, from `getProduct`. The same in every part. */
+  product: Product;
+  /** Price shown when the picked variant has none of its own. */
+  price?: string;
+  /** Price before a discount shown next to `price`. */
+  compareAtPrice?: string;
+}
+
+const { product, price, compareAtPrice, class: className, ...props } = Astro.props;
+const { variant, plan } = product;
+const shown = plan?.price ? plan : variant?.price ? variant : { price, compareAtPrice };
+---
+
+<p
+  data-slot="product-form-price"
+  data-price={price}
+  data-compare-at-price={compareAtPrice}
+  aria-live="polite"
+  class={cn("flex flex-wrap items-baseline gap-3 text-xl", className)}
+  {...props}
+>
+  <span class="font-medium text-foreground">{shown.price}</span>
+  <s class="text-base text-muted-foreground" hidden={!shown.compareAtPrice}>
+    {shown.compareAtPrice}
+  </s>
+</p>
